@@ -146,7 +146,7 @@ namespace sbsearch
                 else if (key == "n")
                     orbit.n = value;
                 else
-                    throw OrbitError("Invalid orbit parameter input \"" + line + '"');
+                    throw OrbitError("invalid orbit parameter input \"" + line + '"');
             }
         }
         return is;

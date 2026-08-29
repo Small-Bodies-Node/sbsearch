@@ -15,6 +15,7 @@
 #include <boost/program_options.hpp>
 #include <curl/curl.h>
 
+#include "cli.h"
 #include "date.h"
 #include "ephemeris/ephemeris.h"
 #include "exceptions.h"
@@ -178,7 +179,7 @@ namespace sbsearch
               << "\n"
               << "N=" << orbit.n.value();
         else
-            throw OrbitError("One of [TP, QR], [MA, A], or [MA, N] is required");
+            throw OrbitError("one of [TP, QR], [MA, A], or [MA, N] is required");
 
         return s.str();
     }
@@ -283,21 +284,20 @@ namespace sbsearch
 
             const string api_version = "API VERSION: 1.0";
             if (table.find(api_version) == string::npos)
-                throw HorizonsError("Expected version string: " + api_version);
+                throw HorizonsError("expected version string: " + api_version);
             // test for an ephemeris before writing to the cache
             int pos = table.find("$$SOE\n");
             if (pos == string::npos)
-                throw HorizonsError("Start of ephemeris string ($$SOE) not found in data table.");
+                throw HorizonsError("start of ephemeris string ($$SOE) not found in data table");
 
             pos = table.find("$$EOE\n");
             if (pos == string::npos)
-                throw HorizonsError("End of ephemeris string ($$EOE) not found in data table.");
+                throw HorizonsError("end of ephemeris string ($$EOE) not found in data table");
         }
         catch (std::exception &e)
         {
-            std::cerr << parameters << "\n\n"
-                      << table;
-            throw;
+            cli::message::error(string(parameters) + "\n\n" + table);
+            throw HorizonsError(string(e.what()));
         }
 
         if (cache)
@@ -318,12 +318,12 @@ namespace sbsearch
         // find the start of the data
         int data_start = table.find("$$SOE\n");
         if (data_start == string::npos)
-            throw HorizonsError("Start of ephemeris string ($$SOE) not found in data table.");
+            throw HorizonsError("start of ephemeris string ($$SOE) not found in data table.");
         data_start += 6;
 
         const int data_end = table.find("$$EOE\n");
         if (data_end == string::npos)
-            throw HorizonsError("End of ephemeris string ($$EOE) not found in data table.");
+            throw HorizonsError("end of ephemeris string ($$EOE) not found in data table.");
 
         // Find the period and time of perihelion for T-Tp calculations
         double period = 0, Tp = 0;
@@ -336,7 +336,7 @@ namespace sbsearch
             }
             catch (std::invalid_argument &e)
             {
-                throw std::invalid_argument("Error parsing perihelion date (TP) from Horizons result (" + string(e.what()) + ")");
+                throw HorizonsError("error parsing perihelion date (TP) from Horizons result (" + string(e.what()) + ")");
             }
         }
 
@@ -348,7 +348,7 @@ namespace sbsearch
             }
             catch (std::invalid_argument &e)
             {
-                throw std::invalid_argument("Error parsing orbital period (PER) from Horizons result (" + string(e.what()) + ")");
+                throw HorizonsError("error parsing orbital period (PER) from Horizons result (" + string(e.what()) + ")");
             }
 
             period *= 365.25;
@@ -390,7 +390,7 @@ namespace sbsearch
         {
             auto i = std::find(column_names.begin(), column_names.end(), name);
             if (i == column_names.end())
-                throw HorizonsError("Column " + name + " not found in data table.");
+                throw HorizonsError("column " + name + " not found in data table");
             columns[name] = i - column_names.begin();
         }
 
@@ -404,7 +404,7 @@ namespace sbsearch
             magnitude_column_indices.push_back(i - column_names.begin());
         }
         if (magnitude_column_indices.size() == 0)
-            throw HorizonsError("No magnitude columns found, searched for T-mag, N-mag, and APmag.");
+            throw HorizonsError("no magnitude columns found, searched for T-mag, N-mag, and APmag");
 
         // iterate over rows of data
         int row_start = data_start;

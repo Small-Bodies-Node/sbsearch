@@ -133,7 +133,7 @@ namespace sbsearch::sbsdb::update
                         << (observation_ids.size() == 1 ? "" : "s") << "." << endl;
 
         if (observation_ids.size() != observation_terms.size())
-            throw ObservationError("Size of observation_ids does not match size of observation_terms");
+            throw ObservationError("size of observation_ids does not match size of observation_terms");
 
         const bool use_transaction = db->template begin();
         int updated = 0;

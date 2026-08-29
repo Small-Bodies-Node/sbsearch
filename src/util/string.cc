@@ -8,6 +8,7 @@
 #include <s2/s2polygon.h>
 
 #include "config.h"
+#include "exceptions.h"
 #include "string.h"
 
 using std::string;
@@ -53,8 +54,8 @@ namespace sbsearch::util
         if (ec != std::errc())
         {
             std::error_code error_code = std::make_error_code(ec);
-            throw std::invalid_argument("Cannot parse string as double: " +
-                                        error_code.message());
+            throw ValueError("cannot parse string as double: " +
+                             error_code.message());
         }
         return d;
     }
@@ -67,8 +68,8 @@ namespace sbsearch::util
         if (ec != std::errc())
         {
             std::error_code error_code = std::make_error_code(ec);
-            throw std::invalid_argument("Cannot convert double to stringdouble: " +
-                                        error_code.message());
+            throw ValueError("cannot convert double to string: " +
+                             error_code.message());
         }
         return string(buf, ptr - buf);
     }

@@ -3,6 +3,7 @@
 #include <s2/s2region_term_indexer.h>
 
 #include "config.h"
+#include "exceptions.h"
 #include "indexer.h"
 #include "logging.h"
 #include "sbsdb.h"
@@ -23,7 +24,7 @@ namespace sbsearch
             db_.setup_tables();
 
         if ((options.threads < 1) or (options.threads > MAX_THREADS))
-            throw SBSException("Number of threads must be 1 to " + std::to_string(MAX_THREADS) + ".");
+            throw CliError("number of threads must be 1 to " + std::to_string(MAX_THREADS));
         threads_ = options.threads;
 
         indexer_ = Indexer(sbsdb::get::indexer_options(&db_));

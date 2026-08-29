@@ -7,6 +7,7 @@
 #include <string_view>
 
 #include "config.h"
+#include "exceptions.h"
 #include "progress_widgets.h"
 
 namespace sbsearch
@@ -121,7 +122,7 @@ namespace sbsearch
         }
     }
 
-    void ProgressTriangle::base(int b)
+    void ProgressTriangle::base(const int b)
     {
         switch (b)
         {
@@ -130,7 +131,7 @@ namespace sbsearch
             base_ = b;
             break;
         default:
-            throw std::invalid_argument("Base must be 2 or 10.");
+            throw SBSException("base must be 2 or 10");
         }
     }
 }

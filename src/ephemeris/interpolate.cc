@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "config.h"
+#include "exceptions.h"
 #include "vertices.h"
 #include "ephemeris/ephemeris.h"
 #include "ephemeris/interpolate.h"
@@ -20,13 +21,13 @@ namespace sbsearch::ephemeris
     Ephemeris::Datum interpolate(const Ephemeris::Data &data, const double mjd0)
     {
         if ((mjd0 < data.front().mjd) || (mjd0 > data.back().mjd))
-            throw std::runtime_error("Interpolation beyond ephemeris time range not supported");
+            throw EphemerisError("interpolation beyond ephemeris time range not supported");
 
         // order of polynomial interpolation is n - 1
         const gsl_interp_type *interp_type;
         int n = std::min(4, (int)data.size());
         if (n < 2)
-            throw std::runtime_error("Cannot interpolate with an ephemeris of length " + std::to_string(n));
+            throw EphemerisError("cannot interpolate with an ephemeris of length " + std::to_string(n));
         else if (n == 2)
             interp_type = gsl_interp_linear;
         else
@@ -57,7 +58,7 @@ namespace sbsearch::ephemeris
         }
 
         if ((left < data.cbegin()) || right >= data.cend())
-            throw std::runtime_error("Interpolation range is out of bounds.");
+            throw EphemerisError("interpolation range is out of bounds");
 
         // use the limits to define the segment that we will interpolate
         const Ephemeris segment({}, {left, right + 1});

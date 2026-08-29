@@ -183,19 +183,19 @@ namespace sbsearch::sbs_ephemeris
         option_dependency(vm, "start", "stop");
 
         if ((args.action == "add") && (args.observer != "500@399"))
-            throw std::logic_error("add action and --observer are not compatible");
+            throw CliError("add action and --observer are not compatible");
 
         if ((args.action == "get") && (args.input_file))
-            throw std::logic_error("get action and --input-file are not compatible");
+            throw CliError("get action and --input-file are not compatible");
 
         if ((args.action == "list") && (args.input_file))
-            throw std::logic_error("list action and --input-file are not compatible");
+            throw CliError("list action and --input-file are not compatible");
 
         if ((args.action == "remove") && (!args.remove_all) && (!vm.count("start")))
-            throw std::logic_error("remove action requires a date range or --all");
+            throw CliError("remove action requires a date range or --all");
 
         if (args.start_date && args.stop_date && (args.start_date.value() >= args.stop_date.value()))
-            throw std::logic_error("start_date must be before stop_date");
+            throw CliError("start_date must be before stop_date");
 
         return args;
     }

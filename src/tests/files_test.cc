@@ -116,15 +116,8 @@ namespace sbsearch::testing
         write_to_cache(fs::path("/tmp/sbsearch-testing/unwritable/cache-test"), "asdf");
 
         string messages = capture.str();
-        std::cerr << messages << "\n";
-        EXPECT_TRUE(
-            std::regex_search(
-                messages,
-                std::regex(DATE_PATTERN
-                           "::ERROR::"
-                           "Could not write cache file /tmp/sbsearch-testing/unwritable/cache-test: "
-                           "Unable to open file for writing\\.")));
-        capture.str("");
+        EXPECT_EQ(messages.substr(messages.size() - 126),
+                  "::ERROR::Could not write cache file /tmp/sbsearch-testing/unwritable/cache-test: File error (unable to open file for writing)\n");
 
         fs::remove_all("/tmp/sbsearch-testing");
     }

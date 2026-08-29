@@ -55,7 +55,7 @@ namespace sbsearch::sbsdb::remove
             for (auto const found : founds)
             {
                 if (!found.ephemeris.target().moving_target_id())
-                    throw MovingTargetError("Cannot remove found items for a moving target without an ID.");
+                    throw MovingTargetError("cannot remove found items for a moving target without an ID");
 
                 db->template execute(
                     "DELETE FROM found WHERE moving_target_id=$1 and observation_id=$2",
@@ -175,7 +175,7 @@ namespace sbsearch::sbsdb::remove
             int count = db->template get_one<int>(statement, observations_.observation_ids());
             if (count != observations_.size())
                 throw ObservationError("only found " + std::to_string(count) + " of " +
-                                       std::to_string(observations_.size()) + " observation_ids.");
+                                       std::to_string(observations_.size()) + " observation_ids");
             if (use_transaction)
                 db->template commit();
         }

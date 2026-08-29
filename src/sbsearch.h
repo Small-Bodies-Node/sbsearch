@@ -82,7 +82,7 @@ namespace sbsearch
         void validate() const
         {
             if (mjd_start > mjd_stop)
-                throw SBSException("Find start date is after stop date.");
+                throw SearchError("start date is after stop date");
         };
 
         // Convert to a SearchOptions object.

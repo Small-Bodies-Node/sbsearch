@@ -85,7 +85,7 @@ int main(int argc, char **argv)
         if (database.substr(0, 8) == "postgres")
             sbs_configure::sbs_configure<sbsdb::Postgresql>(argc, argv);
         else
-            throw DatabaseError("Cannot determine database type from string " + database);
+            throw CliError("cannot determine database type from string " + database);
     }
     catch (std::exception &e)
     {

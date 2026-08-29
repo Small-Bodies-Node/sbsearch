@@ -9,6 +9,7 @@
 #include <boost/program_options.hpp>
 
 #include "config.h"
+#include "exceptions.h"
 #include "date.h"
 #include "util/string.h"
 #include "sofa/sofa.h"
@@ -39,7 +40,7 @@ namespace sbsearch
             }
             catch (std::invalid_argument)
             {
-                throw std::invalid_argument("Invalid date: does not look like calendar or MJD format.");
+                throw DateError("does not look like calendar or MJD format");
             }
 
             iso_ = Date::MJDToCalendar(mjd_);
@@ -76,13 +77,11 @@ namespace sbsearch
         double djm0, djm, mjd;
         int status = iauCal2jd(y, m, d, &djm0, &mjd);
         if (status == -1)
-            throw std::range_error("Invalid year.");
+            throw DateError("invalid year");
         else if (status == -2)
-            throw std::range_error("Invalid month.");
+            throw DateError("invalid month");
         else if (status == -3)
-            throw std::range_error("Invalid day.");
-        else if (status != 0)
-            throw std::runtime_error("Unexpected status from calendar conversion.");
+            throw DateError("invalid day");
 
         return mjd + fracday;
     }
@@ -93,7 +92,7 @@ namespace sbsearch
         double fd;
         int status = iauJd2cal(2400000.5, mjd, &y, &m, &d, &fd);
         if (status || mjd > 2400000)
-            throw std::range_error("Invalid modified Julian date.");
+            throw DateError("invalid modified Julian date");
 
         char sign;
         int ihmsf[4];

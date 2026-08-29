@@ -16,7 +16,6 @@
 
 using namespace sbsearch;
 using namespace sbsearch::cli;
-namespace json = boost::json;
 
 using std::cout;
 using std::string;
@@ -77,7 +76,7 @@ namespace sbsearch::sbs_found
         if (output_format == TABLE)
             *os << founds;
         else
-            *os << json::value_from(founds);
+            *os << boost::json::value_from(founds);
     }
 
     template void list_found(SBSearch<sbsdb::Postgresql> &, const double, const double, const vector<string> &sources, const string, const OutputFormat);

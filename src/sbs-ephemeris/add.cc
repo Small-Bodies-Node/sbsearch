@@ -32,7 +32,7 @@ namespace sbsearch::sbs_ephemeris
         // ephemeris date range is from command line or observations date range
         auto range = sbsdb::get::observations_date_range(sbs.db());
         if ((args.action != "remove") && (!args.start_date || !args.stop_date) && (!range.first || !range.second))
-            throw EphemerisError("Observations database is empty: --start and --stop are required.");
+            throw CliError("observations database is empty: --start and --stop are required");
 
         const Date start_date = args.start_date ? args.start_date.value() : range.first.value();
         const Date stop_date = args.stop_date ? args.stop_date.value() : range.second.value();
@@ -60,7 +60,7 @@ namespace sbsearch::sbs_ephemeris
         }
 
         if (count == 0)
-            throw std::runtime_error("Empty ephemeris data.");
+            throw EphemerisError("empty ephemeris data");
         else
             cout << "Added " << count << " ephemeris epochs.\n\n";
     }

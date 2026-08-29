@@ -50,8 +50,8 @@ namespace sbsearch
         // it is an error to read partial or too much data
         if (csv.cells_.size() != csv.columns_.size())
         {
-            throw SBSException("Invalid data on CSV line " + std::to_string(csv.line()));
             csv.setstate(std::ios_base::failbit);
+            throw CsvError("invalid data on line " + std::to_string(csv.line()));
         }
 
         cells = {csv.cells_.begin(), csv.cells_.end()};
@@ -104,7 +104,7 @@ namespace sbsearch
         }
         catch (std::invalid_argument &exc)
         {
-            throw SBSException("Invalid Observation data on CSV line " + std::to_string(csv.line()) + ": " + exc.what());
+            throw CsvError("invalid observation data on line " + std::to_string(csv.line()) + ": " + exc.what());
         }
 
         return csv;
@@ -148,7 +148,7 @@ namespace sbsearch
         }
 
         if (cell.size() > 1024)
-            throw std::runtime_error("CSV cell length must be <=1024 characters.");
+            throw CsvError("cell length must be <=1024 characters.");
 
         return cell;
     }

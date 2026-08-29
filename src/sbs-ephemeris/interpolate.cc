@@ -27,9 +27,9 @@ namespace sbsearch::sbs_ephemeris
 
         // range validation
         if (interp_range.first >= interp_range.second)
-            throw std::runtime_error("Reqested time period is outside of the ephemeris range: " +
-                                     std::to_string(eph_range.first) + " to " +
-                                     std::to_string(eph_range.second));
+            throw EphemerisError("interpolation time period is outside of the ephemeris range: " +
+                                 std::to_string(eph_range.first) + " to " +
+                                 std::to_string(eph_range.second));
 
         if (args_range.first < eph_range.first)
             cout << "Interpolation beyond ephemeris not supported, start date set to "

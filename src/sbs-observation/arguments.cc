@@ -156,7 +156,7 @@ Notes:
     action_dependency(vm, "add", "file");
 
     if ((args.file == "-") && (args.file_format == AUTO))
-      throw std::runtime_error("When reading from stdin, use --format.");
+      throw CliError("when reading from stdin, use --format");
 
     return args;
   }

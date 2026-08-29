@@ -11,6 +11,7 @@
 #include "cli.h"
 #include "date.h"
 #include "env.h"
+#include "exceptions.h"
 #include "util/string.h"
 
 namespace po = boost::program_options;
@@ -26,7 +27,7 @@ namespace sbsearch
                                  const char *opt1, const char *opt2)
         {
             if (vm.count(opt1) && !vm[opt1].defaulted() && vm.count(opt2) && !vm[opt2].defaulted())
-                throw std::logic_error(string("Conflicting options '") + opt1 + "' and '" + opt2 + "'.");
+                throw CliError(string("conflicting options '") + opt1 + "' and '" + opt2 + "'.");
         }
 
         void action_is(string_view action, const std::set<string> &actions)
@@ -34,7 +35,7 @@ namespace sbsearch
             if (actions.count(string(action)) == 0)
             {
                 string action_list = util::join(vector<string>{actions.begin(), actions.end()}, ", ");
-                throw std::range_error("Action must be one of " + action_list);
+                throw CliError("action must be one of " + action_list);
             }
         }
 
@@ -45,7 +46,7 @@ namespace sbsearch
                 return;
 
             if ((vm["action"].as<string>() == action) && vm.count(option) && !vm[option].defaulted())
-                throw std::logic_error(string("Action '") + action + "' does not use option '" + option + "'.");
+                throw CliError(string("action '") + action + "' does not use option '" + option + "'.");
         }
 
         void option_dependency(const po::variables_map &vm,
@@ -53,7 +54,7 @@ namespace sbsearch
         {
             if (vm.count(for_what) && !vm[for_what].defaulted())
                 if (vm.count(required_option) == 0 || vm[required_option].defaulted())
-                    throw std::logic_error(string("Option '") + for_what + "' requires option '" + required_option + "'.");
+                    throw CliError(string("option '") + for_what + "' requires option '" + required_option + "'.");
         }
 
         void action_dependency(const po::variables_map &vm,
@@ -63,7 +64,7 @@ namespace sbsearch
                 return;
 
             if ((vm["action"].as<string>() == action) && !vm.count(required_option))
-                throw std::logic_error(string("Action '") + action + "' requires option '" + required_option + "'.");
+                throw CliError(string("action '") + action + "' requires option '" + required_option + "'.");
         }
 
         std::ostream *get_console(bool quiet)

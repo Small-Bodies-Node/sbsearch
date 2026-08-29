@@ -57,10 +57,10 @@ namespace sbsearch
         // ensures that stop >= start
         vector<S2Point> vertices = make_vertices(fov_);
         if (vertices.size() < 3)
-            throw std::runtime_error("FOV must be parsable into at least three vertices.");
+            throw ObservationError("FOV must be parsable into at least three vertices");
 
         if (mjd_stop_ < mjd_start_)
-            throw std::runtime_error("Observation stops before it starts.");
+            throw ObservationError("stop is before start");
 
         return true;
     }

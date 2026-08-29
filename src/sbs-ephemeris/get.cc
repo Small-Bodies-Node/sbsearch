@@ -42,7 +42,7 @@ namespace sbsearch::sbs_ephemeris
         // default time range is from the database start/stop dates
         auto range = sbsdb::get::observations_date_range(sbs.db());
         if ((args.action != "remove") && (!args.start_date || !args.stop_date) && (!range.first || !range.second))
-            throw EphemerisError("Observations database is empty: --start and --stop are required.");
+            throw EphemerisError("observations database is empty: --start and --stop are required");
 
         const Date start_date = args.start_date ? args.start_date.value() : range.first.value();
         const Date stop_date = args.stop_date ? args.stop_date.value() : range.second.value();

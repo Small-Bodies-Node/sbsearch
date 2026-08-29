@@ -74,7 +74,7 @@ public:
         }
         catch (std::invalid_argument &exc)
         {
-            throw SBSException("Invalid Observation data on CSV line " + std::to_string(csv.line()) + ": " + exc.what());
+            throw CsvError("invalid Observation data on line " + std::to_string(csv.line()) + ": " + exc.what());
         }
 
         return csv;
@@ -144,7 +144,7 @@ int main(int argc, char *argv[])
         Logger::info() << "Reading observations from " << filename << std::endl;
         std::ifstream input(filename);
         if (!input)
-            throw std::runtime_error("Error opening file: " + filename);
+            throw FileError("error opening file: " + filename);
         add(sbs, input);
     }
     catch (std::exception &e)

@@ -69,7 +69,7 @@ namespace sbsearch::sbs_observation
             size_t n = parser.write_some(buffer, input->gcount(), error);
             buffered += n;
             if (error)
-                throw std::runtime_error("Error parsing JSON:" + error.message());
+                throw ObservationError("error parsing JSON:" + error.message());
 
             int remainder = input->gcount() - n; // number of unconsumed characters
 
@@ -103,7 +103,7 @@ namespace sbsearch::sbs_observation
         if (buffered > 0)
             // input is done, and parser was done parsing objects, but there is
             // still data in the buffer, this is an error:
-            throw std::runtime_error("Processing complete, but " + std::to_string(buffered) + " bytes remain in the buffer.");
+            throw SBSException("processing complete, but " + std::to_string(buffered) + " bytes remain in the buffer");
 
         string action = (args.action == "update") ? "Updated " : "Added ";
         cout << (args.noop ? "Read in " : action) << progress.count() << " observations.\n\n";
@@ -180,7 +180,7 @@ namespace sbsearch::sbs_observation
             cout << "Reading observations from \"" + args.file + "\".\n";
             inf.open(args.file);
             if (!inf)
-                throw std::runtime_error("Error opening file: " + args.file);
+                throw FileError("error opening file: " + args.file);
             input = &inf;
         }
 

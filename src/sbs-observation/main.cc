@@ -13,6 +13,7 @@
 #include "sbs-observation/arguments.h"
 #include "sbs-observation/summarize.h"
 
+using namespace sbsearch;
 using namespace sbsearch::sbs_observation;
 using sbsearch::sbsdb::Postgresql;
 using std::cerr;
@@ -56,9 +57,9 @@ int main(int argc, char *argv[])
         // get basic CLI stuff first to tell us which flavor of database to use
         string database = get_arguments(argc, argv).database;
         if (database.substr(0, 8) == "postgres")
-            sbs_observation<Postgresql>(argc, argv);
+            sbs_observation::sbs_observation<sbsdb::Postgresql>(argc, argv);
         else
-            throw sbsearch::DatabaseError("Cannot determine database type from string " + database);
+            throw CliError("cannot determine database type from string " + database);
     }
     catch (std::exception &e)
     {

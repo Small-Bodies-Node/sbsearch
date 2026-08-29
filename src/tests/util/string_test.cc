@@ -7,6 +7,7 @@
 #include <s2/s2point.h>
 
 #include "config.h"
+#include "exceptions.h"
 #include "util/string.h"
 
 using std::string;
@@ -63,7 +64,7 @@ namespace sbsearch::util
         EXPECT_FLOAT_EQ(svtod("1.234567"sv), 1.234567);
         EXPECT_FLOAT_EQ(svtod("1.2345678"sv), 1.2345678);
 
-        EXPECT_THROW(svtod("asdf"sv), std::invalid_argument);
+        EXPECT_THROW(svtod("asdf"sv), ValueError);
     }
 
     TEST(UtilStringTests, DoubleToString)

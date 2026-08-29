@@ -147,7 +147,7 @@ void query_test_db(string url)
     // get date range for query
     const auto date_range = sbsdb::get::observations_date_range(sbs.db(), "test source");
     if (!date_range.first)
-        throw std::runtime_error("No observations in database to search.\n");
+        throw DatabaseError("no observations in database to search\n");
 
     if (FIXED_SEARCH)
     {

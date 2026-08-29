@@ -90,7 +90,7 @@ namespace sbsearch
     void Queue<T>::put(T const &item)
     {
         if (finish_)
-            throw SBSException("Cannot add items to a finished queue.");
+            throw QueueError("cannot add items to a finished queue");
 
         std::lock_guard lock{access};
         items.push(std::move(item));
@@ -129,7 +129,7 @@ namespace sbsearch
     bool UniqueQueue<K, T>::put(K const &key, T const &item)
     {
         if (finished())
-            throw SBSException("Cannot add items to a finished queue.");
+            throw QueueError("cannot add items to a finished queue");
 
         std::lock_guard lock{access};
 

@@ -9,6 +9,7 @@
 #include <s2/s2polygon.h>
 
 #include "config.h"
+#include "exceptions.h"
 #include "logging.h"
 #include "util/string.h"
 
@@ -69,7 +70,7 @@ namespace sbsearch
             if (values.size() < 2)
             {
                 Logger::error() << "fov error on vertex \"" << coord << "\" from string \"" << fov << '"' << std::endl;
-                throw std::runtime_error("Not enough vertices");
+                throw SBSException("not enough vertices");
             }
 
             try
@@ -80,7 +81,7 @@ namespace sbsearch
             catch (std::invalid_argument const &err)
             {
                 Logger::error() << "fov error on " << coord << " from " << fov << std::endl;
-                throw std::runtime_error("Could not parse fov into vertices");
+                throw SBSException("could not parse fov into vertices");
             }
         }
         return vertices;

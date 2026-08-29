@@ -16,10 +16,28 @@ namespace sbsearch
         }
     };
 
+    class CliError : public SBSException
+    {
+    public:
+        CliError(const std::string &what_arg) : SBSException("Command-line interface error (" + what_arg + ")") {}
+    };
+
+    class CsvError : public SBSException
+    {
+    public:
+        CsvError(const std::string &what_arg) : SBSException("CSV error (" + what_arg + ")") {}
+    };
+
     class DatabaseError : public SBSException
     {
     public:
         DatabaseError(const std::string &what_arg) : SBSException("Database error (" + what_arg + ")") {}
+    };
+
+    class DateError : public SBSException
+    {
+    public:
+        DateError(const std::string &what_arg) : SBSException("Date error (" + what_arg + ")") {}
     };
 
     class EphemerisError : public SBSException
@@ -28,10 +46,22 @@ namespace sbsearch
         EphemerisError(const std::string &what_arg) : SBSException("Ephemeris error (" + what_arg + ")") {}
     };
 
+    class FileError : public SBSException
+    {
+    public:
+        FileError(const std::string &what_arg) : SBSException("File error (" + what_arg + ")") {}
+    };
+
     class HorizonsError : public SBSException
     {
     public:
         HorizonsError(const std::string &what_arg) : SBSException("Horizons error (" + what_arg + ")") {}
+    };
+
+    class KeyError : public SBSException
+    {
+    public:
+        KeyError(const std::string &what_arg) : SBSException("Key error (" + what_arg + ")") {}
     };
 
     class MovingTargetError : public SBSException
@@ -58,10 +88,22 @@ namespace sbsearch
         OrbitError(const std::string &what_arg) : SBSException("Orbit error (" + what_arg + ")") {}
     };
 
-    class KeyError : public SBSException
+    class QueueError : public SBSException
     {
     public:
-        KeyError(const std::string &what_arg) : SBSException("Key error (" + what_arg + ")") {}
+        QueueError(const std::string &what_arg) : SBSException("Queue error (" + what_arg + ")") {}
+    };
+
+    class SearchError : public SBSException
+    {
+    public:
+        SearchError(const std::string &what_arg) : SBSException("Search error (" + what_arg + ")") {}
+    };
+
+    class TableError : public SBSException
+    {
+    public:
+        TableError(const std::string &what_arg) : SBSException("Table error (" + what_arg + ")") {}
     };
 
     class ValueError : public SBSException

@@ -55,7 +55,7 @@ namespace sbsearch::ephemeris
     bool Ephemeris::isValid() const
     {
         if (!util::is_monotonically_increasing(mjd()))
-            throw std::runtime_error("mjd must be monotonically increasing.");
+            throw EphemerisError("mjd must be monotonically increasing.");
 
         return true;
     }
@@ -300,25 +300,25 @@ namespace sbsearch::ephemeris
     int Ephemeris::normalize_index(const int k, const int max)
     {
         if ((k < -max) || (k >= max))
-            throw std::runtime_error("Invalid index " + std::to_string(k) +
-                                     " given number of elements: " + std::to_string(max));
+            throw EphemerisError("invalid index " + std::to_string(k) +
+                                 " given number of elements: " + std::to_string(max));
         return k + ((k >= 0) ? 0 : max);
     }
 
     void Ephemeris::check_target_id(const Ephemeris &a, const Ephemeris &b)
     {
         if (a.target().moving_target_id() != b.target().moving_target_id())
-            throw std::runtime_error("Attempted to append an ephemeris with a different object ID: " +
-                                     a.target().to_string() + " and " + b.target().to_string());
+            throw EphemerisError("attempted to append an ephemeris with a different object ID: " +
+                                 a.target().to_string() + " and " + b.target().to_string());
     }
 
     void Ephemeris::check_relative_time(const Ephemeris &a, const Ephemeris::Data &b)
     {
         // check that b's time axis follows a
         if (a.num_vertices() > 0 && (a.data().back().mjd > b[0].mjd))
-            throw std::runtime_error("Attempting to append ephemeris data with an earlier mjd. Compare" +
-                                     to_string(a.data().back().mjd) + " to " +
-                                     to_string(b[0].mjd));
+            throw EphemerisError("attempting to append ephemeris data with an earlier mjd: compare" +
+                                 to_string(a.data().back().mjd) + " to " +
+                                 to_string(b[0].mjd));
 
         // check that b's time axis is in order
         if (b.size() > 1)
@@ -327,7 +327,7 @@ namespace sbsearch::ephemeris
                                         [](const auto &left, const auto &right)
                                         { return left.mjd > right.mjd; });
             if (i != b.end())
-                throw std::runtime_error("mjd must be monotonically increasing.");
+                throw EphemerisError("mjd must be monotonically increasing");
         }
     }
 

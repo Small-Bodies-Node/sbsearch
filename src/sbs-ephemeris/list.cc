@@ -28,11 +28,9 @@ namespace sbsearch::sbs_ephemeris
     template <typename DB>
     void list(const Arguments &args, SBSearch<DB> &sbs)
     {
-        namespace json = boost::json;
-
         MovingTarget target = sbsdb::get::moving_target(sbs.db(), args.target, !args.major_body);
         if (!target.moving_target_id())
-            throw MovingTargetError("Target not found.");
+            throw MovingTargetError("target not found");
 
         Ephemeris eph;
         if (args.interpolate > 0)
@@ -76,7 +74,7 @@ namespace sbsearch::sbs_ephemeris
         if (args.output_format == TABLE)
             *os << eph;
         else
-            *os << json::value_from(eph);
+            *os << boost::json::value_from(eph);
 
         // close file stream
         if (outf.is_open())

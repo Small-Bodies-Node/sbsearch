@@ -9,6 +9,8 @@
 #include <string_view>
 #include <openssl/evp.h>
 
+#include "config.h"
+#include "exceptions.h"
 #include "files.h"
 #include "logging.h"
 
@@ -61,7 +63,7 @@ namespace sbsearch
         }
 
         if (!inf.is_open())
-            throw std::runtime_error("failed to open " + string{file});
+            throw FileError("failed to open " + string{file});
 
         string contents;
 
@@ -86,8 +88,10 @@ namespace sbsearch
         }
         catch (std::exception &e)
         {
-            cerr << "Cannot reserve string capacity " << contents->size() + realsize << ", capacity is already " << contents->capacity() << "\n";
-            throw;
+            throw SBSException("cannot reserve string capacity " +
+                               std::to_string(contents->size() + realsize) +
+                               ", capacity is already " +
+                               std::to_string(contents->capacity()));
         }
         contents->append((char *)buffer, realsize);
         return realsize;
@@ -126,7 +130,7 @@ namespace sbsearch
         {
             std::ofstream out(filename.string());
             if (!out)
-                throw std::runtime_error("Unable to open file for writing.");
+                throw FileError("unable to open file for writing");
             out << contents;
             out.close();
 

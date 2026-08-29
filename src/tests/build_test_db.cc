@@ -10,6 +10,7 @@
 #include "s2/s2latlng.h"
 #include "s2/s2latlng_rect.h"
 
+#include "exceptions.h"
 #include "indexer.h"
 #include "logging.h"
 #include "observation.h"
@@ -143,7 +144,7 @@ void build_test_db(string url)
 
         // If they do not match and there are observations in the database, throw an error.
         if (date_range.first)
-            throw std::runtime_error("Configuration does not match database: re-index before adding more data.");
+            throw DatabaseError("configuration does not match database: re-index before adding more data");
 
         // otherwise, quietly update them
         Logger::debug() << "Updating database configuration." << std::endl;

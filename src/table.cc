@@ -6,6 +6,7 @@
 #include <type_traits>
 #include <vector>
 
+#include "exceptions.h"
 #include "table.h"
 #include "util/string.h"
 
@@ -61,7 +62,7 @@ namespace sbsearch
         void Table::add(Column column)
         {
             if ((columns.size() > 0) && (column.length() != columns[0].length()))
-                throw std::range_error("Refusing to create a table with inconsistent column lengths.");
+                throw TableError("refusing to create a table with inconsistent column lengths");
             columns.push_back(column);
         }
 

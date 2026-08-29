@@ -19,10 +19,11 @@
 
 #include "config.h"
 #include "constants.h"
-#include "ephemeris/ephemeris.h"
+#include "exceptions.h"
 #include "logging.h"
 #include "polygons.h"
 #include "vertices.h"
+#include "ephemeris/ephemeris.h"
 #include "util/math.h"
 #include "util/spherical.h"
 
@@ -64,7 +65,7 @@ namespace sbsearch
         if (!error.ok())
         {
             Logger::error() << error.code() << " " << error.text() << std::endl;
-            throw std::runtime_error("Polygon build error: " + error.text());
+            throw SBSException("polygon build error: " + error.text());
         }
     }
 
@@ -92,7 +93,7 @@ namespace sbsearch
         if (!op.Build(&error))
         {
             Logger::error() << error.code() << " " << error.text() << std::endl;
-            throw std::runtime_error("Polygon buffer error: " + error.text());
+            throw SBSException("polygon buffer error: " + error.text());
         }
 
         vector<S2Point> vertices;

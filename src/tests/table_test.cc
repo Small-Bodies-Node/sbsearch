@@ -6,6 +6,7 @@
 #include <vector>
 #include <gtest/gtest.h>
 
+#include "exceptions.h"
 #include "table.h"
 
 using std::optional;
@@ -96,6 +97,6 @@ namespace sbsearch::table::testing
 
         Table table;
         table.add(Column("int", "%02d", vi));
-        EXPECT_THROW(table.add(Column("double", "%lf", vd)), std::range_error);
+        EXPECT_THROW(table.add(Column("double", "%lf", vd)), TableError);
     }
 }

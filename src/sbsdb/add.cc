@@ -319,7 +319,7 @@ namespace sbsearch::sbsdb::add
 
         // do not add anything if this name is already in the database
         if (verify::observatory(db, location.name))
-            throw ObservatoryError(location.name + " already exists.");
+            throw ObservatoryError(location.name + " already exists");
 
         db->template execute(
             "INSERT INTO observatories (name, longitude, rho_cos_phi, rho_sin_phi) "

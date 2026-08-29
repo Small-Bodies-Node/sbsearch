@@ -17,6 +17,7 @@
 #include "ephemeris/ephemeris.h"
 #include "util/string.h"
 
+using namespace sbsearch;
 using sbsearch::ephemeris::Ephemeris;
 using std::optional;
 using std::string;
@@ -119,7 +120,7 @@ namespace sbsearch::sbsdb
             }
             catch (pqxx::argument_error &e)
             {
-                throw SBSException(e.what());
+                throw DatabaseError(e.what());
             }
         }
 
@@ -268,7 +269,7 @@ struct pqxx::string_traits<vector<string>>
     {
         // psql array format is "{a,b,c}"
         if ((text[0] != '{') || (text[text.length() - 1] != '}'))
-            throw pqxx::conversion_error("text does not appear to be a PSQL array");
+            throw DatabaseError("text does not appear to be a PSQL array");
 
         return sbsearch::util::split(text.substr(1, text.length() - 2), ',');
     }

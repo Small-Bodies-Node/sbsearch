@@ -5,6 +5,7 @@
 #include <gtest/gtest.h>
 
 #include "date.h"
+#include "exceptions.h"
 
 using std::string;
 
@@ -47,7 +48,7 @@ namespace sbsearch::testing
         EXPECT_EQ(date.iso(), "2024-03-23 00:00:00");
         EXPECT_EQ(date.mjd(), 60391.999999);
 
-        EXPECT_THROW(Date(2e9), std::range_error);
+        EXPECT_THROW(Date(2e9), DateError);
     }
 
     TEST(DateTests, TestStreamIO)

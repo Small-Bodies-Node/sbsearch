@@ -6,6 +6,7 @@
 #include "cli.h"
 #include "config.h"
 #include "constants.h"
+#include "exceptions.h"
 #include "sbs-configure/arguments.h"
 
 using namespace sbsearch;
@@ -94,7 +95,7 @@ namespace sbsearch::sbs_configure
         args.indexer_options.verify();
 
         if ((args.threads < 1) || (args.threads > MAX_THREADS))
-            throw std::range_error("Number of threads must be between 1 and " + std::to_string(MAX_THREADS) + ".");
+            throw CliError("number of threads must be between 1 and " + std::to_string(MAX_THREADS));
 
         return args;
     }
