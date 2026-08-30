@@ -12,17 +12,17 @@
 
 namespace sbsearch
 {
-    int64 ProgressWidget::total_count()
+    int64_t ProgressWidget::total_count()
     {
         return total_count_;
     };
 
-    void ProgressWidget::total_count(int64 n)
+    void ProgressWidget::total_count(int64_t n)
     {
         total_count_ = n;
     };
 
-    int64 ProgressWidget::count()
+    int64_t ProgressWidget::count()
     {
         return count_;
     }
@@ -43,7 +43,7 @@ namespace sbsearch
         suffix_ = s;
     }
 
-    ProgressWidget &ProgressWidget::operator+=(const int64 increment)
+    ProgressWidget &ProgressWidget::operator+=(const int64_t increment)
     {
         update(increment);
         return *this;
@@ -81,7 +81,7 @@ namespace sbsearch
         log << std::flush;
     }
 
-    void ProgressFraction::update(int64 increment)
+    void ProgressFraction::update(int64_t increment)
     {
         count_ += increment;
     }
@@ -97,7 +97,7 @@ namespace sbsearch
         log << std::flush;
     }
 
-    void ProgressPercent::update(int64 increment)
+    void ProgressPercent::update(int64_t increment)
     {
         count_ += increment;
     }
@@ -109,7 +109,7 @@ namespace sbsearch
             log << std::endl;
     }
 
-    void ProgressTriangle::update(int64 increment)
+    void ProgressTriangle::update(int64_t increment)
     {
         count_ += increment;
         float x = (base_ == 2) ? std::log2(count_) : std::log10(count_);

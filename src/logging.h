@@ -10,7 +10,6 @@
 #include <streambuf>
 #include <string>
 #include <vector>
-#include <s2/base/integral_types.h>
 
 using std::cerr;
 

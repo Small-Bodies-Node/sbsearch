@@ -18,7 +18,7 @@ cd build
 
 CXX_STANDARD=17
 
-ABSEIL_TAG=20240116.0
+ABSEIL_TAG=20250814.1
 if [ ! -e ${PREFIX}/lib/libabsl_base.a ]; then
     test ! -e ${ABSEIL_TAG}.tar.gz && wget https://github.com/abseil/abseil-cpp/archive/refs/tags/${ABSEIL_TAG}.tar.gz
     test ! -e abseil-cpp-${ABSEIL_TAG} && tar xzf ${ABSEIL_TAG}.tar.gz
@@ -32,7 +32,7 @@ if [ ! -e ${PREFIX}/lib/libabsl_base.a ]; then
     cd ../..
 fi
 
-S2_TAG=v0.11.1
+S2_TAG=v0.14.0
 if [ ! -e ${PREFIX}/lib/libs2.so ]; then
     test ! -e ${S2_TAG}.tar.gz && wget https://github.com/google/s2geometry/archive/refs/tags/${S2_TAG}.tar.gz
     test ! -e s2geometry-${S2_TAG} && tar xzf ${S2_TAG}.tar.gz
@@ -42,7 +42,7 @@ if [ ! -e ${PREFIX}/lib/libs2.so ]; then
     cd s2geometry-${S2_TAG:1}
     mkdir -p build
     cd build
-    cmake -DGOOGLETEST_ROOT=/usr/src/googletest -DWITH_PYTHON=ON -DCMAKE_PREFIX_PATH=${PREFIX} -DCMAKE_CXX_STANDARD=${CXX_STANDARD} -DCMAKE_INSTALL_PREFIX=${PREFIX} -Wno-dev -DPython3_FIND_STRATEGY=LOCATION -DPython3_ROOT_DIR=${PYTHON_ROOT} ..
+    cmake -DWITH_PYTHON=ON -DCMAKE_PREFIX_PATH=${PREFIX} -DCMAKE_CXX_STANDARD=${CXX_STANDARD} -DCMAKE_INSTALL_PREFIX=${PREFIX} -Wno-dev -DPython3_FIND_STRATEGY=LOCATION -DPython3_ROOT_DIR=${PYTHON_ROOT} ..
     make -j $(nproc)
     make install
 fi

@@ -1,8 +1,12 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.22)
 project(sbsearch)
-include(GoogleTest)
-include(CTest)
-find_package(Boost 1.81.0 REQUIRED COMPONENTS program_options json filesystem)
+
+# set(CMAKE_CXX_FLAGS "-Wall -Wextra")
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_FLAGS_DEBUG "-g")
+set(CMAKE_CXX_FLAGS_RELEASE "-O3")
+
+find_package(Boost 1.81.0 REQUIRED COMPONENTS program_options json)
 find_package(GSL REQUIRED)
 
 # use, i.e. don't skip the full RPATH for the build tree
@@ -37,6 +41,15 @@ find_path(S2INCLUDE NAME s2/s2polygon.h
 )
 message(STATUS "Found s2 include directory (${S2INCLUDE})")
 
+# Get gtest
+include(FetchContent)
+FetchContent_Declare(
+  googletest
+  GIT_REPOSITORY https://github.com/google/googletest.git
+  GIT_TAG        063de7e9578f82b369302001269680b4b1553359 # release-1.18.0
+)
+FetchContent_MakeAvailable(googletest)
+
 include_directories(
     src/
     ${S2INCLUDE}
@@ -51,11 +64,6 @@ endif()
 if(Boost_FOUND)
   include_directories(${Boost_INCLUDE_DIRS})
 endif()
-
-# set(CMAKE_CXX_FLAGS "-Wall -Wextra")
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_FLAGS_DEBUG "-g")
-set(CMAKE_CXX_FLAGS_RELEASE "-O3")
 
 # handy to avoid excessive warnings due to s2 version
 add_definitions(-Wno-deprecated-declarations)
@@ -131,7 +139,6 @@ add_dependencies(sbsearch version)
 set(SBSEARCHLIBS
     sbsearch
     Boost::program_options
-    Boost::filesystem
     Boost::json
     GSL::gsl
     curl
@@ -282,6 +289,7 @@ target_compile_options(sbs-test PUBLIC
 target_link_libraries(sbs-test
     ${SBSEARCHLIBS}
     gtest
+    gtest_main
     -lgcov
 )
 
@@ -369,4 +377,7 @@ add_custom_target(cov-clean
 
 # Testing
 enable_testing()
+include(GoogleTest)
+include(CTest)
+
 gtest_discover_tests(sbs-test)

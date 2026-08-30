@@ -64,8 +64,8 @@ namespace sbsearch
         builder.Build(&error);
         if (!error.ok())
         {
-            Logger::error() << error.code() << " " << error.text() << std::endl;
-            throw SBSException("polygon build error: " + error.text());
+            Logger::error() << error.code() << " " << error.message() << std::endl;
+            throw SBSException("polygon build error: " + string(error.message()));
         }
     }
 
@@ -92,8 +92,8 @@ namespace sbsearch
         S2Error error;
         if (!op.Build(&error))
         {
-            Logger::error() << error.code() << " " << error.text() << std::endl;
-            throw SBSException("polygon buffer error: " + error.text());
+            Logger::error() << error.code() << " " << error.message() << std::endl;
+            throw SBSException("polygon buffer error: " + string(error.message()));
         }
 
         vector<S2Point> vertices;

@@ -7,7 +7,7 @@ namespace sbsearch::ephemeris
 {
     // For ephemeris extrapolation: BACKWARDS to extrapolate before the
     // first vertex, FORWARDS to extrapolate beyond the last vertex.
-    enum class Extrapolate : uint8
+    enum class Extrapolate : int
     {
         BACKWARDS,
         FORWARDS

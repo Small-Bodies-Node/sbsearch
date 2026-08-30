@@ -6,7 +6,6 @@
 #include <string>
 #include <string_view>
 #include <vector>
-#include <s2/base/integral_types.h>
 
 using std::cerr;
 
@@ -16,17 +15,17 @@ namespace sbsearch
     class ProgressWidget
     {
     public:
-        ProgressWidget(int64 n, std::ostream &stream = std::cout)
+        ProgressWidget(int64_t n, std::ostream &stream = std::cout)
             : total_count_(n), t0(std::chrono::steady_clock::now()), log(stream) {};
 
         // total count
-        int64 total_count();
+        int64_t total_count();
 
         // set total_count
-        void total_count(int64 n);
+        void total_count(int64_t n);
 
         // counter count
-        int64 count();
+        int64_t count();
 
         // reset the counter
         void reset();
@@ -41,9 +40,9 @@ namespace sbsearch
         virtual void status(const bool end_line = true) = 0;
 
         // update counter
-        virtual void update(const int64 increment) = 0;
+        virtual void update(const int64_t increment) = 0;
 
-        ProgressWidget &operator+=(const int64 increment);
+        ProgressWidget &operator+=(const int64_t increment);
         ProgressWidget &operator++();
 
         // elapsed time, seconds
@@ -56,8 +55,8 @@ namespace sbsearch
         void done();
 
     protected:
-        int64 total_count_;
-        int64 count_ = 0;
+        int64_t total_count_;
+        int64_t count_ = 0;
         std::chrono::time_point<std::chrono::steady_clock> t0;
         std::ostream &log;
         std::string prefix_, suffix_;
@@ -67,18 +66,18 @@ namespace sbsearch
     class ProgressFraction : public ProgressWidget
     {
     public:
-        ProgressFraction(int64 n, std::ostream &stream = std::cerr) : ProgressWidget(n, stream) {};
+        ProgressFraction(int64_t n, std::ostream &stream = std::cerr) : ProgressWidget(n, stream) {};
         void status(const bool end_line = true) override;
-        void update(int64 increment = 1) override;
+        void update(int64_t increment = 1) override;
     };
 
     // Show progress with a percentage value.
     class ProgressPercent : public ProgressWidget
     {
     public:
-        ProgressPercent(int64 n, std::ostream &stream = std::cerr) : ProgressWidget(n, stream) {};
+        ProgressPercent(int64_t n, std::ostream &stream = std::cerr) : ProgressWidget(n, stream) {};
         void status(const bool end_line = true) override;
-        void update(int64 increment = 1) override;
+        void update(int64_t increment = 1) override;
     };
 
     // Show progress with a growing set of dots.
@@ -87,7 +86,7 @@ namespace sbsearch
     public:
         ProgressTriangle(std::ostream &stream = std::cerr) : ProgressWidget(0, stream) {};
         void status(const bool end_line = true) override;
-        void update(int64 increment = 1) override;
+        void update(int64_t increment = 1) override;
 
         // Set the logarithm base for output steps: 2 (default) or 10
         void base(int b);
