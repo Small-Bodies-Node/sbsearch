@@ -5,11 +5,14 @@
 #include <iostream>
 #include <memory>
 #include <boost/json.hpp>
+#include <s2/mutable_s2shape_index.h>
 #include <s2/s1angle.h>
 #include <s2/s1chord_angle.h>
+#include <s2/s2boolean_operation.h>
 #include <s2/s2buffer_operation.h>
 #include <s2/s2builder.h>
 #include <s2/s2builderutil_lax_polygon_layer.h>
+#include <s2/s2builderutil_s2polygon_layer.h>
 #include <s2/s2builderutil_snap_functions.h>
 #include <s2/s2cap.h>
 #include <s2/s2latlng.h>
@@ -19,10 +22,12 @@
 #include <s2/s2region.h>
 
 #include "constants.h"
+#include "intersection.h"
 #include "json.h"
 #include "polygons.h"
 #include "vertices.h"
 #include "ephemeris/ephemeris.h"
+#include "ephemeris/subsample.h"
 #include "util/string.h"
 #include "util/spherical.h"
 
@@ -287,8 +292,45 @@ void polygon_test_benching()
     std::ifstream inf("2p-query-info.json");
     boost::json::value jv = boost::json::parse(inf);
 
-    Ephemeris eph = value_to<Ephemeris>(jv.at_pointer("/ephemeris/segments/0"));
+    Ephemeris ephemeris = value_to<Ephemeris>(jv.at_pointer("/ephemeris/segments/0"));
     Observations observations = value_to<Observations>(jv.at_pointer("/observations/data"));
+
+    cerr << "intersects()\n";
+    auto start = std::chrono::steady_clock::now();
+    Founds founds;
+    for (auto const &obs : observations.data)
+    {
+        Ephemeris eph = ephemeris::subsample(ephemeris, obs.mjd_start(), obs.mjd_stop());
+        if (intersects(obs, eph, false, 0))
+            founds.append(Found(obs, eph));
+    }
+    auto end = std::chrono::steady_clock::now();
+    std::chrono::duration<double> elapsed{end - start};
+    cerr << elapsed.count() << "s elapsed\n";
+
+    cerr << "shape index\n";
+    start = std::chrono::steady_clock::now();
+    MutableS2ShapeIndex a;
+    S2Polygon *polygon = new S2Polygon();
+    for (auto const &obs : observations.data)
+    {
+        make_polygon(obs, *polygon);
+        a.Add(std::make_unique<S2Polygon::Shape>(polygon));
+    }
+
+    S2Polygon result; // Output geometry.
+    S2BooleanOperation op(S2BooleanOperation::OpType::INTERSECTION,
+                          std::make_unique<s2builderutil::S2PolygonLayer>(&result));
+    S2Error error;
+    vector<std::unique_ptr<S2Polygon>> polygons = make_polygons(ephemeris, false);
+    for (auto const &poly : polygons)
+    {
+        op.Build(a, poly->index(), &error);
+        // auto b = poly->index();
+    }
+    end = std::chrono::steady_clock::now();
+    elapsed = {end - start};
+    cerr << elapsed.count() << "s elapsed\n";
 }
 
 int main(int argc, char *argv[])
