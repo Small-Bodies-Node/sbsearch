@@ -57,26 +57,26 @@ namespace sbsearch
         using boost::json::array;
         using boost::json::object;
         data.emplace_object() = {
-            {"observations", {{"polygons", object()}, {"terms", object()}}},
+            {"ephemeris", {{"segments", array()}, {"polygons", array()}, {"cells", object()}}},
+            {"observations", {{"data", array()}, {"cells", object()}}},
             {"matches", array()},
-            {"ephemeris", {{"polygons", array()}, {"segments", array()}, {"terms", object()}}}};
+        };
     }
 
     void QueryInfo::approximate_matches(const Observations &observations)
     {
         using boost::json::value_from;
+
+        std::lock_guard lock{access};
+
         for (auto const &observation : observations)
         {
-            auto const obsid = observation.observation_id();
+            const optional<int64_t> obsid = observation.observation_id();
             if (!obsid)
                 continue;
 
-            {
-                std::lock_guard lock{access};
-                auto &polygons = data.at_pointer("/observations/polygons").as_object();
-                polygons[std::to_string(obsid.value())] = value_from(Polygon(observation.fov()));
-            }
-            save_terms(observation.terms(), data.at_pointer("/observations/terms").as_object());
+            data.at_pointer("/observations/data").as_array().push_back(value_from(observation));
+            save_cells(observation.terms(), data.at_pointer("/observations/cells").as_object());
         }
     }
 
@@ -100,36 +100,24 @@ namespace sbsearch
                                       const vector<string> &query_terms)
     {
         using boost::json::value_from;
-        {
-            std::lock_guard lock{access};
-
-            auto &polygons = data.at("ephemeris").at("polygons").as_array();
-            for (auto const &polygon : make_polygons(segment, use_uncertainty, padding))
-                polygons.emplace_back(value_from(Polygon(polygon)));
-
-            // save ephemeris positions and uncertainty ellipse
-            boost::json::array eph_data;
-            for (auto const &point : segment.data())
-            {
-                boost::json::object eph;
-                eph["ra"] = point.ra;
-                eph["dec"] = point.dec;
-                eph["unc a"] = point.unc_a.value_or(1e99);
-                eph["unc b"] = point.unc_b.value_or(1e99);
-                eph["unc theta"] = point.unc_theta.value_or(1e99);
-                eph_data.emplace_back(eph);
-            }
-            data.at("ephemeris").at("segments").as_array().emplace_back(std::move(eph_data));
-        }
-
-        save_terms(query_terms, data.at_pointer("/ephemeris/terms").as_object());
-    }
-
-    void QueryInfo::save_terms(const vector<string> &terms, boost::json::object &dest)
-    {
-        using boost::json::value_from;
 
         std::lock_guard lock{access};
+
+        // save ephemeris data
+        data.at("ephemeris").at("segments").as_array().emplace_back(value_from(segment));
+
+        // save ephemeris polygons
+        auto &polygons = data.at("ephemeris").at("polygons").as_array();
+        for (auto const &polygon : make_polygons(segment, use_uncertainty, padding))
+            polygons.emplace_back(value_from(Polygon(polygon)));
+
+        // save cell polygons
+        save_cells(query_terms, data.at_pointer("/ephemeris/cells").as_object());
+    }
+
+    void QueryInfo::save_cells(const vector<string> &terms, boost::json::object &dest)
+    {
+        using boost::json::value_from;
 
         for (auto const &term : terms)
         {

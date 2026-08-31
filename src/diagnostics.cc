@@ -1,8 +1,10 @@
 #include "config.h"
 
+#include <chrono>
 #include <fstream>
 #include <iostream>
 #include <memory>
+#include <boost/json.hpp>
 #include <s2/s1angle.h>
 #include <s2/s1chord_angle.h>
 #include <s2/s2buffer_operation.h>
@@ -17,6 +19,7 @@
 #include <s2/s2region.h>
 
 #include "constants.h"
+#include "json.h"
 #include "polygons.h"
 #include "vertices.h"
 #include "ephemeris/ephemeris.h"
@@ -67,7 +70,7 @@ void buffering()
     S2Error error;
     if (!op.Build(&error))
     {
-        std::cerr << error.text() << std::endl;
+        std::cerr << error.message() << std::endl;
         return;
     }
 
@@ -85,7 +88,7 @@ void buffering()
 
     if (!op2.Build(&error))
     {
-        std::cerr << error.text() << std::endl;
+        std::cerr << error.message() << std::endl;
         return;
     }
 
@@ -103,7 +106,7 @@ void buffering()
 
     if (!op4.Build(&error))
     {
-        std::cerr << error.text() << std::endl;
+        std::cerr << error.message() << std::endl;
         return;
     }
 
@@ -122,7 +125,7 @@ void buffering()
 
     if (!op3.Build(&error))
     {
-        std::cerr << error.text() << std::endl;
+        std::cerr << error.message() << std::endl;
         return;
     }
 
@@ -276,11 +279,24 @@ void ellipse_tests()
     }
 }
 
+void polygon_test_benching()
+{
+    using boost::json::value_to;
+
+    // compare polygon intersection testing to S2ShapeIndex intersection testing
+    std::ifstream inf("2p-query-info.json");
+    boost::json::value jv = boost::json::parse(inf);
+
+    Ephemeris eph = value_to<Ephemeris>(jv.at_pointer("/ephemeris/segments/0"));
+    Observations observations = value_to<Observations>(jv.at_pointer("/observations/data"));
+}
+
 int main(int argc, char *argv[])
 {
+    polygon_test_benching();
     // snapping();
     // buffering();
-    ellipse_tests();
+    // ellipse_tests();
     // S2LatLng center = S2LatLng::FromDegrees(0, 0);
     // for (int i = 0; i < 8; i++)
     // {

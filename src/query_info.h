@@ -86,7 +86,9 @@ namespace sbsearch
 
     private:
         std::mutex access;
-        void save_terms(const vector<string> &terms, boost::json::object &dest);
+
+        // Save s2 cell data to dest.  This function does not lock access.
+        void save_cells(const vector<string> &terms, boost::json::object &dest);
     };
 
     std::ostream &operator<<(std::ostream &os, const sbsearch::QueryInfo &info);

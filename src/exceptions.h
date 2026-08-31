@@ -88,6 +88,12 @@ namespace sbsearch
         OrbitError(const std::string &what_arg) : SBSException("Orbit error (" + what_arg + ")") {}
     };
 
+    class ParseError : public SBSException
+    {
+    public:
+        ParseError(const std::string &what_arg) : SBSException("Parse error (" + what_arg + ")") {}
+    };
+
     class QueueError : public SBSException
     {
     public:

@@ -20,30 +20,38 @@ namespace boost::json
 {
     /** Observation to JSON object.
      *
-     * Observation.format options are respected.
+     * fov and meta are always included
      *
      * {
      *   "source": string,
      *   "observatory": string,
      *   "product_id": string,
      *   "observation_id": number or null,
-     *   "mjd_start": number,
-     *   "mjd_stop": number,
+     *   "date_start": number,
+     *   "date_stop": number,
      *   "fov": string,
      *   "center": string or null,
      *   "terms": array of strings,
-     *   "meta": string or null,
-     *   "mjd_added": number,
+     *   "meta": string,
+     *   "date_added": number,
      * }
      *
      */
     void tag_invoke(const value_from_tag &, value &jv, const sbsearch::Observation &obs);
+
+    /* Observation from JSON object. */
+    sbsearch::Observation tag_invoke(const value_to_tag<sbsearch::Observation> &,
+                                     const value &jv);
 
     /** Observations to JSON array.
      *
      * Observations.format options are respected.
      */
     void tag_invoke(const value_from_tag &, value &jv, const sbsearch::Observations &observations);
+
+    /* Observations from JSON array. */
+    sbsearch::Observations tag_invoke(const value_to_tag<sbsearch::Observations> &,
+                                      const value &jv);
 
     /** OrbitalElements to JSON object.
      *
@@ -77,6 +85,9 @@ namespace boost::json
      */
     void tag_invoke(const value_from_tag &, value &jv, const sbsearch::MovingTarget &target);
 
+    // JSON object to MovingTarget
+    sbsearch::MovingTarget tag_invoke(const value_to_tag<sbsearch::MovingTarget> &, const value &jv);
+
     /** Ephemeris::Datum to JSON object.
      *
      * {
@@ -101,8 +112,14 @@ namespace boost::json
      */
     void tag_invoke(const value_from_tag &, value &jv, const Ephemeris::Datum &datum);
 
+    // JSON array to Ephemeris::Datum.
+    Ephemeris::Datum tag_invoke(const value_to_tag<Ephemeris::Datum> &, const value &jv);
+
     /** Ephemeris::Data to JSON array. */
     void tag_invoke(const value_from_tag &, value &jv, const Ephemeris::Data &data);
+
+    // JSON array to Ephemeris::Data.
+    Ephemeris::Data tag_invoke(const value_to_tag<Ephemeris::Data> &, const value &jv);
 
     /** Ephemeris to JSON object.
      *
@@ -113,6 +130,9 @@ namespace boost::json
      *
      */
     void tag_invoke(const value_from_tag &, value &jv, const Ephemeris &eph);
+
+    // JSON object to Ephemeris.
+    Ephemeris tag_invoke(const value_to_tag<Ephemeris> &, const value &jv);
 
     /** Found to JSON object.
      *
@@ -129,6 +149,9 @@ namespace boost::json
 
 namespace sbsearch::json
 {
+    // Get a string representation of a JSON value kind.
+    string_view to_string(boost::json::kind k);
+
     // Get a string value from obj[key] and convert it to a long double.
     //
     // Optionally try other keys if the first is not present.

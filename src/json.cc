@@ -5,6 +5,7 @@
 
 #include "config.h"
 #include "exceptions.h"
+#include "json.h"
 #include "found.h"
 #include "moving_target.h"
 #include "observation.h"
@@ -34,18 +35,66 @@ namespace boost::json
             {"observation_id", value_from(obs.observation_id())},
             {"date_start", format_date(obs.mjd_start())},
             {"date_stop", format_date(obs.mjd_stop())},
+            {"fov", obs.fov()},
+            {"center", value_from(obs.center())},
+            {"terms", value_from(obs.terms())},
+            {"meta", value_from(obs.meta())},
+            {"date_added", format_date(obs.mjd_added())},
+        };
+    }
+
+    Observation tag_invoke(const value_to_tag<Observation> &, const value &jv)
+    {
+        auto get_mjd = [&jv](string_view key)
+        {
+            if (const string *date = jv.at(key).if_string())
+                return Date(*date).mjd();
+            else
+                return jv.at(key).get_double();
         };
 
-        if (obs.format.show_fov)
-            jv.as_object().emplace("fov", obs.fov());
+        for (std::string_view key : {"source", "observatory", "product_id", "date_start", "date_stop", "fov"})
+            if (!jv.as_object().contains(key))
+                throw ParseError("observation object missing key " + std::string(key));
 
-        jv.as_object().emplace("center", value_from(obs.center()));
-        jv.as_object().emplace("terms", value_from(obs.terms()));
+        try
+        {
+            Observation obs(
+                jv.at("source").get_string(),
+                jv.at("observatory").get_string(),
+                jv.at("product_id").get_string(),
+                get_mjd("date_start"),
+                get_mjd("date_stop"),
+                jv.at("fov").get_string());
 
-        if (obs.format.show_meta)
-            jv.as_object().emplace("meta", value_from(obs.meta()));
+            if (jv.at("terms").is_array())
+                obs.terms(value_to<sbsearch::Observation::Terms>(jv.at("terms")));
 
-        jv.as_object().emplace("date_added", format_date(obs.mjd_added()));
+            if (jv.at("observation_id").is_array())
+                obs.observation_id(value_to<int64_t>(jv.at("observation_id")));
+
+            std::string str;
+            if (auto p = jv.at("center").if_string())
+            {
+                str = *p;
+                obs.center(str);
+            }
+
+            if (auto p = jv.at("meta").if_string())
+            {
+                str = *p;
+                obs.center(str);
+            }
+
+            obs.mjd_added(get_mjd("date_added"));
+
+            return obs;
+        }
+        catch (std::exception)
+        {
+            throw ParseError("could not read observation from JSON value: " +
+                             serialize(jv));
+        }
     }
 
     void tag_invoke(const value_from_tag &, value &jv, const Observations &observations)
@@ -56,6 +105,22 @@ namespace boost::json
             obs.format = observations.format;
             jv.as_array().emplace_back(value_from(obs));
         }
+    }
+
+    Observations tag_invoke(const value_to_tag<Observations> &, const value &jv)
+    {
+        if (!jv.if_array())
+            throw ParseError("expected an array, got " +
+                             std::string(sbsearch::json::to_string(jv.kind())));
+
+        Observations observations;
+        int n = jv.as_array().size();
+        observations.data.reserve(n);
+
+        for (int i = 0; i < n; i++)
+            observations.data.push_back(value_to<Observation>(jv.at(i)));
+
+        return observations;
     }
 
     void tag_invoke(const value_from_tag &, value &jv, const OrbitalElements &orbit)
@@ -97,6 +162,25 @@ namespace boost::json
         };
     }
 
+    MovingTarget tag_invoke(const value_to_tag<MovingTarget> &, const value &jv)
+    {
+        if (!jv.if_object())
+            throw ParseError("expected an object, got " +
+                             std::string(sbsearch::json::to_string(jv.kind())));
+
+        MovingTarget target{
+            jv.at("designation").get_string(),
+            value_to<optional<int64_t>>(jv.at("moving_target_id")),
+            jv.at("small_body").get_bool(),
+        };
+
+        std::vector<std::string> names = value_to<vector<std::string>>(jv.at("alternate_names"));
+
+        target.add_names(names.begin(), names.end());
+
+        return target;
+    }
+
     void tag_invoke(const value_from_tag &, value &jv, const Ephemeris::Datum &datum)
     {
         jv = {
@@ -120,11 +204,58 @@ namespace boost::json
         };
     }
 
+    Ephemeris::Datum tag_invoke(const value_to_tag<Ephemeris::Datum> &, const value &jv)
+    {
+        if (!jv.if_object())
+            throw ParseError("expected an object, got " +
+                             std::string(sbsearch::json::to_string(jv.kind())));
+
+        double mjd;
+        if (auto p = jv.at("date").if_string())
+            mjd = Date(*p).mjd();
+        else
+            mjd = jv.at("date").get_double();
+
+        return {
+            mjd,
+            value_to<optional<double>>(jv.at("tmtp")),
+            jv.at("ra").get_double(),
+            jv.at("dec").get_double(),
+            jv.at("mu").get_double(),
+            jv.at("mu_theta").get_double(),
+            value_to<optional<double>>(jv.at("unc_a")),
+            value_to<optional<double>>(jv.at("unc_b")),
+            value_to<optional<double>>(jv.at("unc_theta")),
+            jv.at("rh").get_double(),
+            jv.at("delta").get_double(),
+            jv.at("phase").get_double(),
+            value_to<optional<double>>(jv.at("selong")),
+            value_to<optional<double>>(jv.at("true_anomaly")),
+            value_to<optional<double>>(jv.at("sangle")),
+            value_to<optional<double>>(jv.at("vangle")),
+            value_to<optional<double>>(jv.at("vmag")),
+        };
+    }
+
     void tag_invoke(const value_from_tag &, value &jv, const Ephemeris::Data &data)
     {
         jv.emplace_array();
         for (auto const &datum : data)
             jv.as_array().emplace_back(value_from(datum));
+    }
+
+    Ephemeris::Data tag_invoke(const value_to_tag<Ephemeris::Data> &, const value &jv)
+    {
+        if (!jv.if_array())
+            throw ParseError("expected an array, got " +
+                             std::string(sbsearch::json::to_string(jv.kind())));
+
+        Ephemeris::Data data;
+        int n = jv.as_array().size();
+        data.reserve(n);
+        for (int i = 0; i < n; i++)
+            data.push_back(value_to<Ephemeris::Datum>(jv.at(i)));
+        return data;
     }
 
     void tag_invoke(const value_from_tag &, value &jv, const Ephemeris &eph)
@@ -145,7 +276,17 @@ namespace boost::json
                     jv.at("data").as_array().back().as_object().emplace(key, value);
             }
         }
-    };
+    }
+
+    Ephemeris tag_invoke(const value_to_tag<Ephemeris> &, const value &jv)
+    {
+        if (!jv.if_object())
+            throw ParseError("expected an object, got " +
+                             std::string(sbsearch::json::to_string(jv.kind())));
+
+        return Ephemeris(value_to<MovingTarget>(jv.at("target")),
+                         value_to<Ephemeris::Data>(jv.at("data")));
+    }
 
     void tag_invoke(const value_from_tag &, value &jv, const sbsearch::Found &found)
     {
@@ -192,6 +333,31 @@ namespace boost::json
 
 namespace sbsearch::json
 {
+    string_view to_string(boost::json::kind k)
+    {
+        switch (k)
+        {
+        case boost::json::kind::null:
+            return "null";
+        case boost::json::kind::bool_:
+            return "boolean";
+        case boost::json::kind::int64:
+            return "int64";
+        case boost::json::kind::uint64:
+            return "uint64";
+        case boost::json::kind::double_:
+            return "double";
+        case boost::json::kind::string:
+            return "string";
+        case boost::json::kind::array:
+            return "array";
+        case boost::json::kind::object:
+            return "object";
+        default:
+            return "unknown";
+        }
+    }
+
     long double get_string_as_long_double(boost::json::object &obj,
                                           std::initializer_list<string_view> keys)
     {
