@@ -77,7 +77,7 @@ namespace sbsearch::testing
         {
             auto obs = sbsdb::get::observations(sbs.db(), {i + 1})[0];
 
-            // terms should be different
+            // cells should be different
             EXPECT_NE(observations[i].terms(), obs.terms());
 
             // center should be the same
@@ -106,7 +106,7 @@ namespace sbsearch::testing
         // verify that the indices were added and mjd_added was set
 
         // Checked the center positions with python.  There is no guarantee that
-        // the terms will be the same in different versions of s2
+        // the cells will be the same in different versions of s2
         /*
         >>> import pywraps2 as s2
         >>> from astropy.coordinates import SkyCoord
@@ -175,7 +175,7 @@ namespace sbsearch::testing
             // check mjd_added
             EXPECT_TRUE(std::fabs(result[i].mjd_added() - now.mjd()) < 10.0 / 86400);
 
-            // check that terms and center were set
+            // check that cells and center were set
             EXPECT_FALSE(result[i].terms().empty());
             EXPECT_TRUE(result[i].center().has_value());
         }
@@ -185,7 +185,7 @@ namespace sbsearch::testing
     {
         Observations observations = sbsdb::get::observations(sbs.db(), {1, 2});
 
-        // save terms
+        // save cells
         auto terms0 = observations[0].terms();
         auto terms1 = observations[1].terms();
         auto center0 = observations[0].center();
@@ -194,11 +194,11 @@ namespace sbsearch::testing
         // swap fovs
         const string fov0(observations[0].fov());
         observations[0].fov(observations[1].fov());
-        observations[0].terms(vector<string>{});
+        observations[0].terms(Observation::Terms{});
         observations[0].center({});
 
         observations[1].fov(fov0);
-        observations[1].terms(vector<string>{});
+        observations[1].terms(Observation::Terms{});
         observations[1].center({});
 
         sbs.index_observations(observations);
@@ -366,29 +366,29 @@ namespace sbsearch::testing
 
         // check that info not saved
         Founds found = sbs.search_observations(eph, {.save_info = false});
-        EXPECT_EQ(sbs.query_info().data.at_pointer("/observations/polygons").as_object().size(), 0);
-        EXPECT_EQ(sbs.query_info().data.at_pointer("/observations/terms").as_object().size(), 0);
+        EXPECT_EQ(sbs.query_info().data.at_pointer("/observations/data").as_array().size(), 0);
+        EXPECT_EQ(sbs.query_info().data.at_pointer("/observations/cells").as_object().size(), 0);
         EXPECT_EQ(sbs.query_info().data.at("matches").as_array().size(), 0);
         EXPECT_EQ(sbs.query_info().data.at_pointer("/ephemeris/polygons").as_array().size(), 0);
         EXPECT_EQ(sbs.query_info().data.at_pointer("/ephemeris/segments").as_array().size(), 0);
-        EXPECT_EQ(sbs.query_info().data.at_pointer("/ephemeris/terms").as_object().size(), 0);
+        EXPECT_EQ(sbs.query_info().data.at_pointer("/ephemeris/cells").as_object().size(), 0);
 
         // check info saved
         found = sbs.search_observations(eph, {.save_info = true});
-        EXPECT_EQ(sbs.query_info().data.at_pointer("/observations/polygons").as_object().size(), 2);
-        EXPECT_EQ(sbs.query_info().data.at_pointer("/observations/terms").as_object().size(), 48);
+        EXPECT_EQ(sbs.query_info().data.at_pointer("/observations/data").as_array().size(), 2);
+        EXPECT_EQ(sbs.query_info().data.at_pointer("/observations/cells").as_object().size(), 48);
         EXPECT_EQ(sbs.query_info().data.at("matches").as_array().size(), 1);
         EXPECT_EQ(sbs.query_info().data.at_pointer("/ephemeris/polygons").as_array().size(), 5);
         EXPECT_EQ(sbs.query_info().data.at_pointer("/ephemeris/segments").as_array().size(), 1);
-        EXPECT_EQ(sbs.query_info().data.at_pointer("/ephemeris/terms").as_object().size(), 24);
+        EXPECT_EQ(sbs.query_info().data.at_pointer("/ephemeris/cells").as_object().size(), 24);
 
         // verifies that info is reset
         found = sbs.search_observations(eph, {.save_info = false});
-        EXPECT_EQ(sbs.query_info().data.at_pointer("/observations/polygons").as_object().size(), 0);
-        EXPECT_EQ(sbs.query_info().data.at_pointer("/observations/terms").as_object().size(), 0);
+        EXPECT_EQ(sbs.query_info().data.at_pointer("/observations/data").as_array().size(), 0);
+        EXPECT_EQ(sbs.query_info().data.at_pointer("/observations/cells").as_object().size(), 0);
         EXPECT_EQ(sbs.query_info().data.at("matches").as_array().size(), 0);
         EXPECT_EQ(sbs.query_info().data.at_pointer("/ephemeris/polygons").as_array().size(), 0);
         EXPECT_EQ(sbs.query_info().data.at_pointer("/ephemeris/segments").as_array().size(), 0);
-        EXPECT_EQ(sbs.query_info().data.at_pointer("/ephemeris/terms").as_object().size(), 0);
+        EXPECT_EQ(sbs.query_info().data.at_pointer("/ephemeris/cells").as_object().size(), 0);
     }
 }

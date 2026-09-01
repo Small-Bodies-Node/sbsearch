@@ -138,8 +138,6 @@ namespace sbsearch::testing
 
         founds.data.emplace_back(observations[0], eph.segment(0));
         founds.append(Found(observations[1], ephemeris::interpolate(eph, observations[1].mjd_mid())));
-        founds.observation_format.show_fov = false;
-        founds.observation_format.show_meta = false;
         founds.ephemeris_format.date = Date::Format::MJD;
 
         json::array array = json::value_from(founds).as_array();
@@ -150,8 +148,8 @@ namespace sbsearch::testing
         EXPECT_EQ(obj["product_id"], "a");
         EXPECT_EQ(obj["date_start"], 59252.01);
         EXPECT_EQ(obj["date_stop"], 59252.019);
-        EXPECT_TRUE(obj["fov"].is_null());
-        EXPECT_TRUE(obj["meta"].is_null());
+        EXPECT_EQ(obj["fov"], "1:3, 2:3, 2:4, 1:4");
+        EXPECT_EQ(obj["meta"], "meta a_1");
         EXPECT_FLOAT_EQ(*obj["date"].if_double(), 59252.014500);
         EXPECT_FLOAT_EQ(*obj["tmtp"].if_double(), 10.0145);
         EXPECT_FLOAT_EQ(*obj["ra"].if_double(), 0.67499578);
@@ -176,8 +174,8 @@ namespace sbsearch::testing
         EXPECT_EQ(obj["product_id"], "b");
         EXPECT_EQ(obj["date_start"], 59252.02);
         EXPECT_EQ(obj["date_stop"], 59252.029);
-        EXPECT_TRUE(obj["fov"].is_null());
-        EXPECT_TRUE(obj["meta"].is_null());
+        EXPECT_EQ(obj["fov"], "2:3, 3:3, 3:4, 2:4");
+        EXPECT_EQ(obj["meta"], "meta b_2");
         EXPECT_FLOAT_EQ(*obj["date"].if_double(), 59252.024500);
         EXPECT_FLOAT_EQ(*obj["tmtp"].if_double(), 10.0245);
         EXPECT_FLOAT_EQ(*obj["ra"].if_double(), 1.9819541);
@@ -197,8 +195,6 @@ namespace sbsearch::testing
         EXPECT_EQ(obj["vmag"], nullptr);
 
         // test formatting
-        founds.observation_format.show_fov = true;
-        founds.observation_format.show_meta = true;
         founds.observation_format.date = Date::Format::Calendar;
         founds.ephemeris_format.date = Date::Format::Calendar;
 
@@ -207,14 +203,10 @@ namespace sbsearch::testing
         EXPECT_EQ(obj["date_start"], "2021-02-07 00:14:24");
         EXPECT_EQ(obj["date_stop"], "2021-02-07 00:27:22");
         EXPECT_EQ(obj["date"], "2021-02-07 00:20:53");
-        EXPECT_EQ(obj["fov"], "1:3, 2:3, 2:4, 1:4");
-        EXPECT_EQ(obj["meta"], "meta a_1");
 
         obj = *array.at(1).if_object();
         EXPECT_EQ(obj["date_start"], "2021-02-07 00:28:48");
         EXPECT_EQ(obj["date_stop"], "2021-02-07 00:41:46");
         EXPECT_EQ(obj["date"], "2021-02-07 00:35:17");
-        EXPECT_EQ(obj["fov"], "2:3, 3:3, 3:4, 2:4");
-        EXPECT_EQ(obj["meta"], "meta b_2");
     }
 }
