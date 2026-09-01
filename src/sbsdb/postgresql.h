@@ -98,7 +98,7 @@ namespace sbsearch::sbsdb
          *
          * @tparam T The data type.  May be std::optional<int>,
          *           std::optional<int64_t>, std::optional<string>, Observation,
-         *           Observatory, Ephemeris::Datum, or MovingTargetsModel.
+         *           Observatory, Ephemeris::Point, or MovingTargetsModel.
          *
          * @param statement The statement to execute.  The "terms" column of
          *                  "observations" is optional for the Observation type.
@@ -143,7 +143,7 @@ namespace sbsearch::sbsdb
         auto get_many(string_view statement, Targs... args)
             -> std::enable_if_t<std::is_arithmetic_v<T> |
                                     std::is_same_v<T, std::string> |
-                                    std::is_same_v<T, Ephemeris::Datum> |
+                                    std::is_same_v<T, Ephemeris::Point> |
                                     std::is_same_v<T, Found::DBModel> |
                                     std::is_same_v<T, MovingTarget::DBModel> |
                                     std::is_same_v<T, Observation> |

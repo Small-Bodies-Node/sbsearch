@@ -18,10 +18,10 @@ namespace sbsearch::ephemeris
         // find any whole segments between start and end
         auto end = data.cend();
         auto next = std::lower_bound(data.cbegin(), end, mjd_start,
-                                     [](const Ephemeris::Datum &d, const double &mjd_start)
+                                     [](const Ephemeris::Point &d, const double &mjd_start)
                                      { return d.mjd < mjd_start; });
         auto last = std::upper_bound(next, end, mjd_stop,
-                                     [](const double &mjd_stop, const Ephemeris::Datum &d)
+                                     [](const double &mjd_stop, const Ephemeris::Point &d)
                                      { return mjd_stop <= d.mjd; });
 
         result.reserve(last - next + 2);

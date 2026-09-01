@@ -16,7 +16,7 @@ using std::vector;
 namespace sbsearch::ephemeris
 {
     // Interpolate ephemeris to time `mjd0`.
-    Ephemeris::Datum interpolate(const Ephemeris::Data &data, const double mjd0);
+    Ephemeris::Point interpolate(const Ephemeris::Data &data, const double mjd0);
     Ephemeris interpolate(const Ephemeris &eph, const double mjd0);
 
     // Interpolate a vector as a function of x to a specific date.

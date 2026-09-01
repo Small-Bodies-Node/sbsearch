@@ -53,7 +53,7 @@ namespace sbsearch::ephemeris
         // - vmag: an approximate visual magnitude
         //
         // mjd, ra, dec, mu, mu_theta, rh, delta, phase are required.
-        struct Datum
+        struct Point
         {
             // time
             double mjd;
@@ -93,11 +93,11 @@ namespace sbsearch::ephemeris
                 radec(S2LatLng(point));
             }
 
-            bool operator==(const Datum &other) const;
-            bool operator!=(const Datum &other) const;
+            bool operator==(const Point &other) const;
+            bool operator!=(const Point &other) const;
         };
 
-        typedef vector<Datum> Data;
+        typedef vector<Point> Data;
 
         // Output formatting.
         struct Format
@@ -152,7 +152,7 @@ namespace sbsearch::ephemeris
         inline const Data &data() const { return data_; };
 
         // If `k<0`, then the index is relative to the end.
-        const Datum &data(const int k) const;
+        const Point &data(const int k) const;
 
         // Array access
         vector<double> mjd() const;
@@ -193,8 +193,8 @@ namespace sbsearch::ephemeris
 
         // Append data.
         // mjd must follow in time.
-        void append(const Datum &new_datum);
-        void append(Datum &&new_datum);
+        void append(const Point &new_point);
+        void append(Point &&new_point);
         void append(const Data &new_data);
         void append(Data &&new_data);
 
@@ -210,7 +210,7 @@ namespace sbsearch::ephemeris
 
         // Get a vector of data member values.
         template <typename R, typename T>
-        R get_data_vector(T Datum::*member) const;
+        R get_data_vector(T Point::*member) const;
 
         // index normalization maps the range (-max, max) to [0, max).
         static int normalize_index(const int k, const int max);
@@ -225,7 +225,7 @@ namespace sbsearch::ephemeris
     /** Implementation ***********************************************/
 
     template <typename R, typename T>
-    R Ephemeris::get_data_vector(T Ephemeris::Datum::*member) const
+    R Ephemeris::get_data_vector(T Ephemeris::Point::*member) const
     {
         R v(num_vertices_);
         std::transform(data_.begin(), data_.end(), v.begin(), std::mem_fn(member));

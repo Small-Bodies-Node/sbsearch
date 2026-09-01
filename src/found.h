@@ -222,7 +222,7 @@ namespace sbsearch
 
         // Get a vector for Found::ephemeris data.
         template <typename R, typename T>
-        R get_ephemeral_vector(T Ephemeris::Datum::*member) const;
+        R get_ephemeral_vector(T Ephemeris::Point::*member) const;
 
         // Get a vector for Found::ephemeris::moving_target() data.
         template <typename R, typename T>
@@ -245,14 +245,14 @@ namespace sbsearch
     };
 
     template <typename R, typename T>
-    R Founds::get_ephemeral_vector(T Ephemeris::Datum::*member) const
+    R Founds::get_ephemeral_vector(T Ephemeris::Point::*member) const
     {
         R v(size());
         auto f = std::mem_fn(member);
 
         auto get = [&f](const Found &found)
         {
-            Ephemeris::Datum d;
+            Ephemeris::Point d;
             if (found.ephemeris.num_vertices() == 1)
                 d = found.ephemeris.data().front();
             else

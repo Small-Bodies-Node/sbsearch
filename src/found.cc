@@ -137,7 +137,7 @@ namespace sbsearch
     // Times at which the ephemerides are calculated.
     vector<double> Founds::mjd() const
     {
-        return get_ephemeral_vector<vector<double>>(&Ephemeris::Datum::mjd);
+        return get_ephemeral_vector<vector<double>>(&Ephemeris::Point::mjd);
     };
 
     vector<string> Founds::date() const
@@ -150,97 +150,97 @@ namespace sbsearch
     // Approximate time relative to perihelion (days).
     vector<optional<double>> Founds::tmtp() const
     {
-        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Datum::tmtp);
+        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Point::tmtp);
     };
 
     // Ephemeris right ascension.
     vector<double> Founds::ra() const
     {
-        return get_ephemeral_vector<vector<double>>(&Ephemeris::Datum::ra);
+        return get_ephemeral_vector<vector<double>>(&Ephemeris::Point::ra);
     };
 
     // Ephemeris declination.
     vector<double> Founds::dec() const
     {
-        return get_ephemeral_vector<vector<double>>(&Ephemeris::Datum::dec);
+        return get_ephemeral_vector<vector<double>>(&Ephemeris::Point::dec);
     };
 
     // Ephemeris uncertainty ellipse semi-major axis.
     vector<optional<double>> Founds::unc_a() const
     {
-        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Datum::unc_a);
+        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Point::unc_a);
     };
 
     // Ephemeris uncertainty ellipse semi-minor axis.
     vector<optional<double>> Founds::unc_b() const
     {
-        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Datum::unc_b);
+        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Point::unc_b);
     };
 
     // Ephemeris proper motion.
     vector<double> Founds::mu() const
     {
-        return get_ephemeral_vector<vector<double>>(&Ephemeris::Datum::mu);
+        return get_ephemeral_vector<vector<double>>(&Ephemeris::Point::mu);
     };
 
     // Ephemeris proper motion direction.
     vector<double> Founds::mu_theta() const
     {
-        return get_ephemeral_vector<vector<double>>(&Ephemeris::Datum::mu_theta);
+        return get_ephemeral_vector<vector<double>>(&Ephemeris::Point::mu_theta);
     };
 
     // Ephemeris uncertainty ellipse semi-major axis position angle (deg E of N).
     vector<optional<double>> Founds::unc_theta() const
     {
-        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Datum::unc_theta);
+        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Point::unc_theta);
     };
 
     // Heliocentric distance (au).
     vector<double> Founds::rh() const
     {
-        return get_ephemeral_vector<vector<double>>(&Ephemeris::Datum::rh);
+        return get_ephemeral_vector<vector<double>>(&Ephemeris::Point::rh);
     };
 
     // Observer-target distance (au).
     vector<double> Founds::delta() const
     {
-        return get_ephemeral_vector<vector<double>>(&Ephemeris::Datum::delta);
+        return get_ephemeral_vector<vector<double>>(&Ephemeris::Point::delta);
     };
 
     // Sun-target-observer angle (deg).
     vector<double> Founds::phase() const
     {
-        return get_ephemeral_vector<vector<double>>(&Ephemeris::Datum::phase);
+        return get_ephemeral_vector<vector<double>>(&Ephemeris::Point::phase);
     };
 
     // Solar elongation (deg).
     vector<optional<double>> Founds::selong() const
     {
-        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Datum::selong);
+        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Point::selong);
     };
 
     // Orbital true anomaly (deg).
     vector<optional<double>> Founds::true_anomaly() const
     {
-        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Datum::true_anomaly);
+        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Point::true_anomaly);
     };
 
     // Projected target-sun vector position angle (deg).
     vector<optional<double>> Founds::sangle() const
     {
-        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Datum::sangle);
+        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Point::sangle);
     };
 
     // Projected target velocity vector position angle (deg).
     vector<optional<double>> Founds::vangle() const
     {
-        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Datum::vangle);
+        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Point::vangle);
     };
 
     // Target apparent magnitude (meaning varies depending on ephemeris source).
     vector<optional<double>> Founds::vmag() const
     {
-        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Datum::vmag);
+        return get_ephemeral_vector<vector<optional<double>>>(&Ephemeris::Point::vmag);
     };
 
     vector<double> Founds::mjd_added() const
@@ -256,7 +256,7 @@ namespace sbsearch
     std::ostream &operator<<(std::ostream &os, const Found &found)
     {
         // if found.ephemeris is a segment, interpolate it to observation mid-time.
-        Ephemeris::Datum point;
+        Ephemeris::Point point;
         if (found.ephemeris.num_vertices() > 1)
         {
             double mjd = (found.observation.mjd_start() + found.observation.mjd_stop()) / 2;

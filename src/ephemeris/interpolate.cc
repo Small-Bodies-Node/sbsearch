@@ -18,7 +18,7 @@ using std::vector;
 
 namespace sbsearch::ephemeris
 {
-    Ephemeris::Datum interpolate(const Ephemeris::Data &data, const double mjd0)
+    Ephemeris::Point interpolate(const Ephemeris::Data &data, const double mjd0)
     {
         if ((mjd0 < data.front().mjd) || (mjd0 > data.back().mjd))
             throw EphemerisError("interpolation beyond ephemeris time range not supported");
@@ -35,7 +35,7 @@ namespace sbsearch::ephemeris
 
         // find the nearest segment; left and right are inclusive
         auto right = std::lower_bound(data.cbegin(), data.cend(), mjd0,
-                                      [](const Ephemeris::Datum &d, const double mjd)
+                                      [](const Ephemeris::Point &d, const double mjd)
                                       { return d.mjd < mjd; });
         auto left = right - n + 1;
 
@@ -67,7 +67,7 @@ namespace sbsearch::ephemeris
         unique_interp_accel_ptr accel(gsl_interp_accel_alloc(), &gsl_interp_accel_free);
         unique_interp_ptr interp(gsl_interp_alloc(interp_type, n), &gsl_interp_free);
 
-        Ephemeris::Datum d;
+        Ephemeris::Point d;
         d.mjd = mjd0;
         d.tmtp = interpolate_optional_vector_(mjd0, mjd, segment.tmtp(), interp.get(), accel.get());
         d.mu = interpolate_vector_(mjd0, mjd, segment.mu(), interp.get(), accel.get());

@@ -53,16 +53,16 @@ protected:
 
 namespace sbsearch::testing
 {
-    TEST(EphemerisTests, DatumEquality)
+    TEST(EphemerisTests, PointEquality)
     {
-        Ephemeris::Datum a{0, 10, 1, 0, 20, 90, 1, 0.1, 90, 0, 1, 180, 0, 0, 0, 10, -1};
-        Ephemeris::Datum b{0, 10, 1, 0, 20, 90, 1, 0.1, 90, 0, 1, 180, 0, 0, 0, 10, -1};
-        Ephemeris::Datum c{1, 11, 2, 0, 20, 100, 5, 0.5, 90, 1, 0, 0, 180, 30, 0, 20, 5};
+        Ephemeris::Point a{0, 10, 1, 0, 20, 90, 1, 0.1, 90, 0, 1, 180, 0, 0, 0, 10, -1};
+        Ephemeris::Point b{0, 10, 1, 0, 20, 90, 1, 0.1, 90, 0, 1, 180, 0, 0, 0, 10, -1};
+        Ephemeris::Point c{1, 11, 2, 0, 20, 100, 5, 0.5, 90, 1, 0, 0, 180, 30, 0, 20, 5};
         EXPECT_EQ(a, b);
         EXPECT_NE(a, c);
         EXPECT_NE(b, c);
 
-        Ephemeris::Datum d{0, 10, 1, 0, 20, 90, 1, 0.1, 90, 0, 1, 180, 0, 0, 0, 10, -1};
+        Ephemeris::Point d{0, 10, 1, 0, 20, 90, 1, 0.1, 90, 0, 1, 180, 0, 0, 0, 10, -1};
         EXPECT_EQ(a, d);
         d.mjd = d.mjd + 1;
         EXPECT_NE(a, d);
@@ -148,20 +148,20 @@ namespace sbsearch::testing
         EXPECT_NE(a, d);
     }
 
-    TEST(EphemerisTests, DatumRaDecFromPoint)
+    TEST(EphemerisTests, PointRaDecFromPoint)
     {
-        Ephemeris::Datum d;
+        Ephemeris::Point d;
         d.radec(S2LatLng::FromDegrees(0, 1).ToPoint());
         EXPECT_EQ(d.ra, 1);
         EXPECT_EQ(d.dec, 0);
     }
 
-    TEST_F(EphemerisTest, DatumAsPoint)
+    TEST_F(EphemerisTest, PointAsPoint)
     {
         EXPECT_EQ(make_point(data[0]), S2LatLng::FromDegrees(0, 1).ToPoint());
     }
 
-    TEST_F(EphemerisTest, DatumAsJSON)
+    TEST_F(EphemerisTest, PointAsJSON)
     {
         namespace json = boost::json;
         json::object obj(json::value_from(data[0]).as_object());
@@ -280,7 +280,7 @@ namespace sbsearch::testing
 
         for (int i = 0; i < eph.num_vertices(); i++)
         {
-            Ephemeris::Datum a = eph.data(i);
+            Ephemeris::Point a = eph.data(i);
             EXPECT_EQ(a, eph[i].data(0));
 
             a = eph.data(i - eph.num_vertices());
@@ -395,7 +395,7 @@ namespace sbsearch::testing
     {
         Ephemeris eph(encke, data);
 
-        Ephemeris::Datum interpolated = interpolate(eph.data(), 0.5);
+        Ephemeris::Point interpolated = interpolate(eph.data(), 0.5);
         EXPECT_EQ(interpolated.mjd, 0.5);
         EXPECT_EQ(interpolated.tmtp.value(), 10.5);
         EXPECT_NEAR(interpolated.ra * DEG, 1.0550625 * DEG, 1 * ARCSEC);
@@ -437,7 +437,7 @@ namespace sbsearch::testing
         Ephemeris eph(encke, {{0, 10, 1, 0.0, 100, 80, 1, 0.1, 90, 0, 1, 180, 0, 0, 0, 10, -1},
                               {1, 11, 2, 0.0, 90, 90, 5, 0.5, 90, 1, 0, 0, 180, 30, 0, 20, 5}});
 
-        Ephemeris::Datum extrapolated = extrapolate(eph.data(), 5 * DEG, Extrapolate::BACKWARDS);
+        Ephemeris::Point extrapolated = extrapolate(eph.data(), 5 * DEG, Extrapolate::BACKWARDS);
         EXPECT_NEAR(extrapolated.ra, -4, 1 * ARCSEC / DEG);
         EXPECT_NEAR(extrapolated.dec, 0, 1 * ARCSEC / DEG);
 

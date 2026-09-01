@@ -103,9 +103,9 @@ namespace sbsearch::sbsdb
     }
 
     template <>
-    Ephemeris::Datum Postgresql::row_as(const pqxx::row &row, const int i)
+    Ephemeris::Point Postgresql::row_as(const pqxx::row &row, const int i)
     {
-        Ephemeris::Datum d;
+        Ephemeris::Point d;
         d.mjd = row[row.column_number("mjd")].as<double>();
         d.tmtp = row[row.column_number("tmtp")].as<double>();
         d.ra = row[row.column_number("ra")].as<double>();

@@ -181,30 +181,30 @@ namespace boost::json
         return target;
     }
 
-    void tag_invoke(const value_from_tag &, value &jv, const Ephemeris::Datum &datum)
+    void tag_invoke(const value_from_tag &, value &jv, const Ephemeris::Point &point)
     {
         jv = {
-            {"date", datum.mjd},
-            {"tmtp", value_from(datum.tmtp)},
-            {"ra", datum.ra},
-            {"dec", datum.dec},
-            {"mu", datum.mu},
-            {"mu_theta", datum.mu_theta},
-            {"unc_a", value_from(datum.unc_a)},
-            {"unc_b", value_from(datum.unc_b)},
-            {"unc_theta", value_from(datum.unc_theta)},
-            {"rh", datum.rh},
-            {"delta", datum.delta},
-            {"phase", datum.phase},
-            {"selong", value_from(datum.selong)},
-            {"true_anomaly", value_from(datum.true_anomaly)},
-            {"sangle", value_from(datum.sangle)},
-            {"vangle", value_from(datum.vangle)},
-            {"vmag", value_from(datum.vmag)},
+            {"date", point.mjd},
+            {"tmtp", value_from(point.tmtp)},
+            {"ra", point.ra},
+            {"dec", point.dec},
+            {"mu", point.mu},
+            {"mu_theta", point.mu_theta},
+            {"unc_a", value_from(point.unc_a)},
+            {"unc_b", value_from(point.unc_b)},
+            {"unc_theta", value_from(point.unc_theta)},
+            {"rh", point.rh},
+            {"delta", point.delta},
+            {"phase", point.phase},
+            {"selong", value_from(point.selong)},
+            {"true_anomaly", value_from(point.true_anomaly)},
+            {"sangle", value_from(point.sangle)},
+            {"vangle", value_from(point.vangle)},
+            {"vmag", value_from(point.vmag)},
         };
     }
 
-    Ephemeris::Datum tag_invoke(const value_to_tag<Ephemeris::Datum> &, const value &jv)
+    Ephemeris::Point tag_invoke(const value_to_tag<Ephemeris::Point> &, const value &jv)
     {
         if (!jv.if_object())
             throw ParseError("expected an object, got " +
@@ -240,8 +240,8 @@ namespace boost::json
     void tag_invoke(const value_from_tag &, value &jv, const Ephemeris::Data &data)
     {
         jv.emplace_array();
-        for (auto const &datum : data)
-            jv.as_array().emplace_back(value_from(datum));
+        for (auto const &point : data)
+            jv.as_array().emplace_back(value_from(point));
     }
 
     Ephemeris::Data tag_invoke(const value_to_tag<Ephemeris::Data> &, const value &jv)
@@ -254,7 +254,7 @@ namespace boost::json
         int n = jv.as_array().size();
         data.reserve(n);
         for (int i = 0; i < n; i++)
-            data.push_back(value_to<Ephemeris::Datum>(jv.at(i)));
+            data.push_back(value_to<Ephemeris::Point>(jv.at(i)));
         return data;
     }
 
@@ -264,9 +264,9 @@ namespace boost::json
         jv.as_object().emplace("target", value_from(eph.target()));
         jv.as_object().emplace("data", array{});
 
-        for (auto const &datum : eph.data())
+        for (auto const &point : eph.data())
         {
-            object obj = value_from(datum).as_object();
+            object obj = value_from(point).as_object();
             jv.at("data").as_array().emplace_back(object{});
             for (auto const &[key, value] : obj)
             {

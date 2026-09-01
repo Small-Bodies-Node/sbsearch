@@ -15,7 +15,7 @@ namespace sbsearch::ephemeris
 
     // Linearly (on the sphere) extrapolate ephemeris by amount `distance`
     // in radians
-    Ephemeris::Datum extrapolate(const Ephemeris::Data &data,
+    Ephemeris::Point extrapolate(const Ephemeris::Data &data,
                                  const double distance,
                                  const Extrapolate direction);
     Ephemeris extrapolate(const Ephemeris &eph,

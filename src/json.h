@@ -88,7 +88,7 @@ namespace boost::json
     // JSON object to MovingTarget
     sbsearch::MovingTarget tag_invoke(const value_to_tag<sbsearch::MovingTarget> &, const value &jv);
 
-    /** Ephemeris::Datum to JSON object.
+    /** Ephemeris::Point to JSON object.
      *
      * {
      *   "mjd": number or null,
@@ -110,10 +110,10 @@ namespace boost::json
      *   "vmag": number or null,
      * }
      */
-    void tag_invoke(const value_from_tag &, value &jv, const Ephemeris::Datum &datum);
+    void tag_invoke(const value_from_tag &, value &jv, const Ephemeris::Point &point);
 
-    // JSON array to Ephemeris::Datum.
-    Ephemeris::Datum tag_invoke(const value_to_tag<Ephemeris::Datum> &, const value &jv);
+    // JSON array to Ephemeris::Point.
+    Ephemeris::Point tag_invoke(const value_to_tag<Ephemeris::Point> &, const value &jv);
 
     /** Ephemeris::Data to JSON array. */
     void tag_invoke(const value_from_tag &, value &jv, const Ephemeris::Data &data);

@@ -92,7 +92,7 @@ namespace sbsearch::sbs_ephemeris
             outf.close();
     }
 
-    bool too_long(const Ephemeris::Datum &a, const Ephemeris::Datum &b)
+    bool too_long(const Ephemeris::Point &a, const Ephemeris::Point &b)
     {
         S1Angle angle(make_point(a), make_point(b));
         double dt = std::fabs(a.mjd - b.mjd);

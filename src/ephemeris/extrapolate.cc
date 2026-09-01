@@ -8,7 +8,7 @@
 
 namespace sbsearch::ephemeris
 {
-    Ephemeris::Datum extrapolate(const Ephemeris::Data &data,
+    Ephemeris::Point extrapolate(const Ephemeris::Data &data,
                                  const double distance,
                                  const Extrapolate direction)
     {
@@ -23,8 +23,8 @@ namespace sbsearch::ephemeris
             i = data.size() - 2;
             j = data.size() - 1;
         }
-        const Ephemeris::Datum d1 = data[i];
-        const Ephemeris::Datum d2 = data[j];
+        const Ephemeris::Point d1 = data[i];
+        const Ephemeris::Point d2 = data[j];
         const S2Point p1 = make_point(d1);
         const S2Point p2 = make_point(d2);
         const double length = S1Angle(p1, p2).radians();
@@ -32,7 +32,7 @@ namespace sbsearch::ephemeris
 
         S2Point extrapolated = S2::Interpolate(p1, p2, frac).Normalize();
 
-        Ephemeris::Datum d;
+        Ephemeris::Point d;
         d.mjd = util::interp(d1.mjd, d2.mjd, frac);
         d.tmtp = util::interp(d1.tmtp, d2.tmtp, frac);
         d.radec(extrapolated);

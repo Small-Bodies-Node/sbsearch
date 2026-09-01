@@ -55,7 +55,7 @@ namespace sbsearch::sbsdb::add
                     verify::moving_target(db, found.ephemeris.target());
                 checked.insert(moving_target_id);
 
-                Ephemeris::Datum point;
+                Ephemeris::Point point;
                 if (found.ephemeris.num_segments() == 1)
                     point = found.ephemeris.data(0);
                 else

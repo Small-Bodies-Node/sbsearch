@@ -23,7 +23,7 @@ using std::vector;
 
 namespace sbsearch::ephemeris
 {
-    bool Ephemeris::Datum::operator==(const Ephemeris::Datum &other) const
+    bool Ephemeris::Point::operator==(const Ephemeris::Point &other) const
     {
         return (std::tie(mjd, tmtp, ra, dec, mu, mu_theta,
                          unc_a, unc_b, unc_theta,
@@ -35,7 +35,7 @@ namespace sbsearch::ephemeris
                          other.sangle, other.vangle, other.vmag));
     }
 
-    bool Ephemeris::Datum::operator!=(const Ephemeris::Datum &other) const
+    bool Ephemeris::Point::operator!=(const Ephemeris::Point &other) const
     {
         return !(*this == other);
     }
@@ -116,7 +116,7 @@ namespace sbsearch::ephemeris
         return ((target_ == other.target()) && (data_ == other.data()));
     }
 
-    const Ephemeris::Datum &Ephemeris::data(const int k) const
+    const Ephemeris::Point &Ephemeris::data(const int k) const
     {
         const int i = normalize_index(k, num_vertices_);
         return data_[i];
@@ -124,96 +124,96 @@ namespace sbsearch::ephemeris
 
     vector<double> Ephemeris::mjd() const
     {
-        return get_data_vector<vector<double>>(&Datum::mjd);
+        return get_data_vector<vector<double>>(&Point::mjd);
     }
 
     vector<string> Ephemeris::date() const
     {
         vector<string> result(num_vertices_);
         std::transform(data_.begin(), data_.end(), result.begin(),
-                       [](const Datum &d)
+                       [](const Point &d)
                        { return Date::MJDToCalendar(d.mjd); });
         return result;
     }
 
     vector<optional<double>> Ephemeris::tmtp() const
     {
-        return get_data_vector<vector<optional<double>>>(&Datum::tmtp);
+        return get_data_vector<vector<optional<double>>>(&Point::tmtp);
     }
 
     vector<double> Ephemeris::ra() const
     {
-        return get_data_vector<vector<double>>(&Datum::ra);
+        return get_data_vector<vector<double>>(&Point::ra);
     }
 
     vector<double> Ephemeris::dec() const
     {
-        return get_data_vector<vector<double>>(&Datum::dec);
+        return get_data_vector<vector<double>>(&Point::dec);
     }
 
     vector<double> Ephemeris::mu() const
     {
-        return get_data_vector<vector<double>>(&Datum::mu);
+        return get_data_vector<vector<double>>(&Point::mu);
     }
 
     vector<double> Ephemeris::mu_theta() const
     {
-        return get_data_vector<vector<double>>(&Datum::mu_theta);
+        return get_data_vector<vector<double>>(&Point::mu_theta);
     }
 
     vector<optional<double>> Ephemeris::unc_a() const
     {
-        return get_data_vector<vector<optional<double>>>(&Datum::unc_a);
+        return get_data_vector<vector<optional<double>>>(&Point::unc_a);
     }
 
     vector<optional<double>> Ephemeris::unc_b() const
     {
-        return get_data_vector<vector<optional<double>>>(&Datum::unc_b);
+        return get_data_vector<vector<optional<double>>>(&Point::unc_b);
     }
 
     vector<optional<double>> Ephemeris::unc_theta() const
     {
-        return get_data_vector<vector<optional<double>>>(&Datum::unc_theta);
+        return get_data_vector<vector<optional<double>>>(&Point::unc_theta);
     }
 
     vector<double> Ephemeris::rh() const
     {
-        return get_data_vector<vector<double>>(&Datum::rh);
+        return get_data_vector<vector<double>>(&Point::rh);
     }
 
     vector<double> Ephemeris::delta() const
     {
-        return get_data_vector<vector<double>>(&Datum::delta);
+        return get_data_vector<vector<double>>(&Point::delta);
     }
 
     vector<double> Ephemeris::phase() const
     {
-        return get_data_vector<vector<double>>(&Datum::phase);
+        return get_data_vector<vector<double>>(&Point::phase);
     }
 
     vector<optional<double>> Ephemeris::selong() const
     {
-        return get_data_vector<vector<optional<double>>>(&Datum::selong);
+        return get_data_vector<vector<optional<double>>>(&Point::selong);
     }
 
     vector<optional<double>> Ephemeris::true_anomaly() const
     {
-        return get_data_vector<vector<optional<double>>>(&Datum::true_anomaly);
+        return get_data_vector<vector<optional<double>>>(&Point::true_anomaly);
     }
 
     vector<optional<double>> Ephemeris::sangle() const
     {
-        return get_data_vector<vector<optional<double>>>(&Datum::sangle);
+        return get_data_vector<vector<optional<double>>>(&Point::sangle);
     }
 
     vector<optional<double>> Ephemeris::vangle() const
     {
-        return get_data_vector<vector<optional<double>>>(&Datum::vangle);
+        return get_data_vector<vector<optional<double>>>(&Point::vangle);
     }
 
     vector<optional<double>> Ephemeris::vmag() const
     {
-        return get_data_vector<vector<optional<double>>>(&Datum::vmag);
+        return get_data_vector<vector<optional<double>>>(&Point::vmag);
     }
 
     int Ephemeris::num_vertices() const
@@ -253,18 +253,18 @@ namespace sbsearch::ephemeris
         return eph;
     }
 
-    void Ephemeris::append(const Datum &new_datum)
+    void Ephemeris::append(const Point &new_point)
     {
-        check_relative_time(*this, {new_datum});
-        data_.push_back(new_datum);
+        check_relative_time(*this, {new_point});
+        data_.push_back(new_point);
         num_vertices_ = data_.size();
         num_segments_ = (num_vertices_ == 0) ? 0 : (num_vertices_ - 1);
     }
 
-    void Ephemeris::append(Datum &&new_datum)
+    void Ephemeris::append(Point &&new_point)
     {
-        check_relative_time(*this, {new_datum});
-        data_.push_back(std::move(new_datum));
+        check_relative_time(*this, {new_point});
+        data_.push_back(std::move(new_point));
         num_vertices_ = data_.size();
         num_segments_ = (num_vertices_ == 0) ? 0 : (num_vertices_ - 1);
     }

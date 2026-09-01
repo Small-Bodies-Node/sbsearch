@@ -32,8 +32,8 @@ namespace sbsearch
             {
                 cells.emplace_back(name);
                 cells.emplace_back(""); // header divider
-                for (auto const &datum : data)
-                    cells.emplace_back(format_cell(datum));
+                for (auto const &point : data)
+                    cells.emplace_back(format_cell(point));
 
                 update_width();
             };

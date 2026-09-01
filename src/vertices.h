@@ -29,14 +29,14 @@ namespace sbsearch
     // Convert string format ("RA:Dec, ...", units of degrees) to vector of points
     vector<S2Point> make_vertices(string_view str);
 
-    // Convert Ephemeris::Datum to S2LatLng.
-    inline S2LatLng make_latlng(const Ephemeris::Datum &d)
+    // Convert Ephemeris::Point to S2LatLng.
+    inline S2LatLng make_latlng(const Ephemeris::Point &d)
     {
         return S2LatLng::FromDegrees(d.dec, d.ra).Normalized();
     }
 
-    // Convert Ephemeris::Datum to S2Point
-    inline S2Point make_point(const Ephemeris::Datum &d)
+    // Convert Ephemeris::Point to S2Point
+    inline S2Point make_point(const Ephemeris::Point &d)
     {
         return make_latlng(d).ToPoint();
     }

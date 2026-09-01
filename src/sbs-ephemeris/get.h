@@ -22,7 +22,7 @@ namespace sbsearch::sbs_ephemeris
     void get(const Arguments &args, SBSearch<DB> &sbs);
 
     // Ephemeris segment length test for step_size = "auto".
-    bool too_long(const Ephemeris::Datum &a, const Ephemeris::Datum &b);
+    bool too_long(const Ephemeris::Point &a, const Ephemeris::Point &b);
 
     // get ephemeris data from horizons
     Ephemeris::Data get_from_horizons(const MovingTarget &target,

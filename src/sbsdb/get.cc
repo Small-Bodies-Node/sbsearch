@@ -96,7 +96,7 @@ namespace sbsearch::sbsdb::get
                         << endl;
 
         Ephemeris::Data data(
-            db->template get_many<Ephemeris::Datum>(
+            db->template get_many<Ephemeris::Point>(
                 "SELECT * FROM ephemerides "
                 "WHERE moving_target_id = $1 AND mjd >= $2 and mjd <= $3 "
                 "ORDER BY mjd",
