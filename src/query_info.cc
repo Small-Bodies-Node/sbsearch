@@ -140,3 +140,13 @@ namespace sbsearch
         return os << info.data;
     }
 }
+
+namespace boost::json
+{
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::QueryInfo::Polygon &polygon)
+    {
+        jv.emplace_array();
+        for (int i = 0; i < 4; i++)
+            jv.as_array().emplace_back(array{polygon[i][0], polygon[i][1]});
+    }
+}

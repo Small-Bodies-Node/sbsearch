@@ -5,6 +5,8 @@
 #include <vector>
 
 #include "config.h"
+#include "exceptions.h"
+#include "json.h"
 #include "moving_target.h"
 #include "orbital_elements.h"
 #include "util/string.h"
@@ -93,5 +95,43 @@ namespace sbsearch
         }
         else
             alternate_names_.insert(name);
+    }
+}
+
+namespace boost::json
+{
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::MovingTarget &target)
+    {
+        array alternates;
+        for (auto const &name : target.alternate_names())
+            alternates.emplace_back(name);
+
+        jv = {
+            {"designation", target.designation()},
+            {"alternate_names", std::move(alternates)},
+            {"small_body", target.small_body()},
+            {"orbit", value_from(target.orbit())},
+            {"moving_target_id", value_from(target.moving_target_id())},
+        };
+    }
+
+    sbsearch::MovingTarget tag_invoke(const value_to_tag<sbsearch::MovingTarget> &, const value &jv)
+    {
+        if (!jv.if_object())
+            throw sbsearch::ParseError("expected an object, got " +
+                                       std::string(sbsearch::json::to_string(jv.kind())));
+
+        sbsearch::MovingTarget target{
+            jv.at("designation").get_string(),
+            value_to<optional<int64_t>>(jv.at("moving_target_id")),
+            jv.at("small_body").get_bool(),
+        };
+
+        std::vector<std::string> names = value_to<vector<std::string>>(jv.at("alternate_names"));
+        target.add_names(names.begin(), names.end());
+
+        target.orbit(value_to<sbsearch::OrbitalElements>(jv.at("orbit")));
+
+        return target;
     }
 }

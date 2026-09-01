@@ -233,4 +233,56 @@ namespace sbsearch::ephemeris
     };
 }
 
+namespace boost::json
+{
+    /** Ephemeris::Point to JSON object.
+     *
+     * {
+     *   "mjd": number or null,
+     *   "tmtp": number or null,
+     *   "ra": number or null,
+     *   "dec": number or null,
+     *   "mu": number or null,
+     *   "mu_theta": number or null,
+     *   "unc_a": number or null,
+     *   "unc_b": number or null,
+     *   "unc_theta": number or null,
+     *   "rh": number or null,
+     *   "delta": number or null,
+     *   "phase": number or null,
+     *   "selong": number or null,
+     *   "true_anomaly": number or null,
+     *   "sangle": number or null,
+     *   "vangle": number or null,
+     *   "vmag": number or null,
+     * }
+     */
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::ephemeris::Ephemeris::Point &point);
+
+    // JSON array to Ephemeris::Point.
+    sbsearch::ephemeris::Ephemeris::Point tag_invoke(const value_to_tag<sbsearch::ephemeris::Ephemeris::Point> &,
+                                                     const value &jv);
+
+    /** Ephemeris::Data to JSON array. */
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::ephemeris::Ephemeris::Data &data);
+
+    // JSON array to Ephemeris::Data.
+    sbsearch::ephemeris::Ephemeris::Data tag_invoke(const value_to_tag<sbsearch::ephemeris::Ephemeris::Data> &,
+                                                    const value &jv);
+
+    /** Ephemeris to JSON object.
+     *
+     * {
+     *   "target": MovingTarget,
+     *   "data": Ephemeris::Data,
+     * }
+     *
+     */
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::ephemeris::Ephemeris &eph);
+
+    // JSON object to Ephemeris.
+    sbsearch::ephemeris::Ephemeris tag_invoke(const value_to_tag<sbsearch::ephemeris::Ephemeris> &,
+                                              const value &jv);
+}
+
 #endif // SBS_EPHEMERIS_H_

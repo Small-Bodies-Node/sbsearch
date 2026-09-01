@@ -17,7 +17,6 @@
 
 using namespace sbsearch;
 using namespace sbsearch::table;
-namespace json = boost::json;
 
 using std::cerr;
 using std::cout;
@@ -35,6 +34,8 @@ namespace sbsearch::sbs_found
                          const string output_filename,
                          const cli::OutputFormat output_format)
     {
+        namespace json = boost::json;
+
         // Set up output stream: file or stdout
         std::ostream *os;
         std::ofstream outf;

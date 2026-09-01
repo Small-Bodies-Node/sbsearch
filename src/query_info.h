@@ -94,4 +94,10 @@ namespace sbsearch
     std::ostream &operator<<(std::ostream &os, const sbsearch::QueryInfo &info);
 }
 
+namespace boost::json
+{
+    /** QueryInfo::Polygon to JSON array. */
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::QueryInfo::Polygon &polygon);
+}
+
 #endif

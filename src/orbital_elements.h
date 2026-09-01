@@ -61,4 +61,30 @@ namespace sbsearch
     std::istream &operator>>(std::istream &is, OrbitalElements &orbit);
 }
 
+namespace boost::json
+{
+    /** OrbitalElements to JSON object.
+     *
+     * All values are converted to strings to preserve long double precision.
+     *
+     * {
+     *   "description": string,
+     *   "epoch": string,
+     *   "ec": string,
+     *   "qr": string or null,
+     *   "Tp": string or null,
+     *   "om": string,
+     *   "w": string,
+     *   "in": string,
+     *   "ma": string or null,
+     *   "a": string or null,
+     *   "n": string or null,
+     * }
+     */
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::OrbitalElements &orbit);
+
+    // JSON object to OrbitalElements.
+    sbsearch::OrbitalElements tag_invoke(const value_to_tag<sbsearch::OrbitalElements> &, const value &jv);
+}
+
 #endif

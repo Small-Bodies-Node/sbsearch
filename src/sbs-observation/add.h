@@ -12,9 +12,6 @@
 
 namespace sbsearch::sbs_observation
 {
-    // Convert JSON object to Observation
-    Observation tag_invoke(json::value_to_tag<Observation>, json::value const &jv);
-
     // Get Observation object from input stream in CSV format.  The first time
     // this function is used, the CSV header line will be read in and saved.
     // Sets failbit on is if a line could not be converted to an observation.

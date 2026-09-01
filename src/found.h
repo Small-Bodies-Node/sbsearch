@@ -8,6 +8,8 @@
 #include <vector>
 
 #include "config.h"
+#include "exceptions.h"
+#include "json.h"
 #include "ephemeris/ephemeris.h"
 #include "ephemeris/interpolate.h"
 #include "observation.h"
@@ -278,6 +280,18 @@ namespace sbsearch
         std::transform(data.begin(), data.end(), v.begin(), get);
         return v;
     };
+}
+
+namespace boost::json
+{
+    /** Found to JSON object.
+     *
+     * All Observation, Ephemeris::target(), and Ephemeris::Data keys are used.
+     */
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::Found &found);
+
+    /** Founds to JSON array. */
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::Founds &founds);
 }
 
 #endif // SBS_FOUND_H_

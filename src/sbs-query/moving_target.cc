@@ -221,7 +221,7 @@ namespace sbsearch::sbs_query::moving_target
         if ((orbit_file.size() > 5) && (orbit_file.substr(orbit_file.size() - 5) == ".json"))
         {
             json::value jv = json::parse(inf);
-            orbit = OrbitalElements::from_json(jv.as_object());
+            orbit = json::value_to<OrbitalElements>(jv);
         }
         else
             inf >> orbit;

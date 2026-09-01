@@ -21,36 +21,13 @@ using std::endl;
 using std::string;
 using std::vector;
 
-namespace sbsearch
-{
-    Observation tag_invoke(json::value_to_tag<Observation>, json::value const &jv)
-    {
-        json::object const &obj = jv.as_object();
-
-        Observation obs(
-            json::value_to<string>(obj.at("source")),
-            json::value_to<string>(obj.at("observatory")),
-            json::value_to<string>(obj.at("product_id")),
-            json::value_to<double>(obj.at("mjd_start")),
-            json::value_to<double>(obj.at("mjd_stop")),
-            json::value_to<string>(obj.at("fov")));
-
-        if (obj.contains("observation_id"))
-        {
-            auto value = obj.at("observation_id");
-            if (!value.is_null())
-                obs.observation_id(json::value_to<int64_t>(value));
-        }
-
-        return obs;
-    }
-}
-
 namespace sbsearch::sbs_observation
 {
     template <typename DB>
     void add_from_json(const Arguments &args, SBSearch<DB> &sbs, std::istream *input)
     {
+        namespace json = boost::json;
+
         sbsearch::ProgressTriangle progress;
 
         Observations observations;
@@ -80,7 +57,7 @@ namespace sbsearch::sbs_observation
                 parser.reset();
                 buffered = 0;
 
-                Observations observations(json::value_to<vector<Observation>>(data));
+                Observations observations(json::value_to<Observations>(data));
                 if (!args.noop)
                 {
                     if (args.action == "update")

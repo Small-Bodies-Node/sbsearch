@@ -134,3 +134,50 @@ namespace sbsearch
         return is;
     }
 }
+
+namespace boost::json
+{
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::OrbitalElements &orbit)
+    {
+        auto to_optional_string_value = [](optional<long double> x)
+        {
+            return value_from(x.has_value()
+                                  ? std::make_optional(std::to_string(*x))
+                                  : std::nullopt);
+        };
+
+        jv = {
+            {"description", "Heliocentric ecliptic elements in J2000 reference frame, IAU76/80 obliquity.  Angles in degrees, distances in au, rates as per day, dates in TDB."},
+            {"epoch", std::to_string(orbit.epoch)},
+            {"ec", std::to_string(orbit.ec)},
+            {"qr", to_optional_string_value(orbit.qr)},
+            {"Tp", to_optional_string_value(orbit.Tp)},
+            {"om", std::to_string(orbit.om)},
+            {"w", std::to_string(orbit.w)},
+            {"in", std::to_string(orbit.in)},
+            {"ma", to_optional_string_value(orbit.ma)},
+            {"a", to_optional_string_value(orbit.a)},
+            {"n", to_optional_string_value(orbit.n)},
+        };
+    }
+
+    sbsearch::OrbitalElements tag_invoke(const value_to_tag<sbsearch::OrbitalElements> &, const value &jv)
+    {
+        using sbsearch::json::get_string_as_long_double;
+        using sbsearch::json::get_string_as_optional_long_double;
+
+        object obj = jv.as_object();
+        return {
+            get_string_as_long_double(obj, {"epoch", "EPOCH"}),
+            get_string_as_long_double(obj, {"ec", "e", "EC"}),
+            get_string_as_optional_long_double(obj, {"qr", "q", "QR"}),
+            get_string_as_optional_long_double(obj, {"Tp", "TP"}),
+            get_string_as_long_double(obj, {"om", "node", "OM"}),
+            get_string_as_long_double(obj, {"w", "peri", "W"}),
+            get_string_as_long_double(obj, {"in", "i", "IN"}),
+            get_string_as_optional_long_double(obj, {"ma", "m", "MA", "M"}),
+            get_string_as_optional_long_double(obj, {"a", "A"}),
+            get_string_as_optional_long_double(obj, {"n", "N"}),
+        };
+    }
+}

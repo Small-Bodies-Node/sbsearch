@@ -7,11 +7,13 @@
 #include <stdexcept>
 #include <string>
 #include <tuple>
+#include <boost/json.hpp>
 #include <s2/s2error.h>
 #include <s2/s2polygon.h>
 #include <s2/s2latlng.h>
 
 #include "date.h"
+#include "json.h"
 #include "observation.h"
 #include "exceptions.h"
 #include "polygons.h"
@@ -237,5 +239,110 @@ namespace sbsearch
         { return !unique_ids.insert(observation.observation_id().value_or(-1)).second; };
 
         data.erase(std::remove_if(data.begin(), data.end(), is_duplicate), data.end());
+    }
+}
+
+namespace boost::json
+{
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::Observation &obs)
+    {
+        auto format_date = [&obs](double mjd)
+        { return obs.format.date == sbsearch::Date::Format::MJD
+                     ? value_from(mjd)
+                     : value_from(sbsearch::Date(mjd).iso()); };
+
+        jv = {
+            {"source", obs.source()},
+            {"observatory", obs.observatory()},
+            {"product_id", obs.product_id()},
+            {"observation_id", value_from(obs.observation_id())},
+            {"date_start", format_date(obs.mjd_start())},
+            {"date_stop", format_date(obs.mjd_stop())},
+            {"fov", obs.fov()},
+            {"center", value_from(obs.center())},
+            {"terms", value_from(obs.terms())},
+            {"meta", value_from(obs.meta())},
+            {"date_added", format_date(obs.mjd_added())},
+        };
+    }
+
+    sbsearch::Observation tag_invoke(const value_to_tag<sbsearch::Observation> &, const value &jv)
+    {
+        auto get_mjd = [&jv](string_view key)
+        {
+            if (const string *date = jv.at(key).if_string())
+                return sbsearch::Date(*date).mjd();
+            else
+                return jv.at(key).get_double();
+        };
+
+        for (std::string_view key : {"source", "observatory", "product_id", "date_start", "date_stop", "fov"})
+            if (!jv.as_object().contains(key))
+                throw sbsearch::ParseError("observation object missing key " + std::string(key));
+
+        try
+        {
+            sbsearch::Observation obs(
+                jv.at("source").get_string(),
+                jv.at("observatory").get_string(),
+                jv.at("product_id").get_string(),
+                get_mjd("date_start"),
+                get_mjd("date_stop"),
+                jv.at("fov").get_string());
+
+            if (jv.at("terms").is_array())
+                obs.terms(value_to<sbsearch::Observation::Terms>(jv.at("terms")));
+
+            if (jv.at("observation_id").is_array())
+                obs.observation_id(value_to<int64_t>(jv.at("observation_id")));
+
+            std::string str;
+            if (auto p = jv.at("center").if_string())
+            {
+                str = *p;
+                obs.center(str);
+            }
+
+            if (auto p = jv.at("meta").if_string())
+            {
+                str = *p;
+                obs.center(str);
+            }
+
+            obs.mjd_added(get_mjd("date_added"));
+
+            return obs;
+        }
+        catch (std::exception)
+        {
+            throw sbsearch::ParseError("could not read observation from JSON value: " +
+                                       serialize(jv));
+        }
+    }
+
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::Observations &observations)
+    {
+        jv.emplace_array();
+        for (sbsearch::Observation obs : observations)
+        {
+            obs.format = observations.format;
+            jv.as_array().emplace_back(value_from(obs));
+        }
+    }
+
+    sbsearch::Observations tag_invoke(const value_to_tag<sbsearch::Observations> &, const value &jv)
+    {
+        if (!jv.if_array())
+            throw sbsearch::ParseError("expected an array, got " +
+                                       std::string(sbsearch::json::to_string(jv.kind())));
+
+        sbsearch::Observations observations;
+        int n = jv.as_array().size();
+        observations.data.reserve(n);
+
+        for (int i = 0; i < n; i++)
+            observations.data.push_back(value_to<sbsearch::Observation>(jv.at(i)));
+
+        return observations;
     }
 }

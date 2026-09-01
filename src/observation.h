@@ -6,6 +6,7 @@
 #include <ostream>
 #include <string>
 #include <vector>
+#include <boost/json.hpp>
 
 #include "date.h"
 #include "util/string.h"
@@ -255,6 +256,44 @@ namespace sbsearch
         std::transform(data.begin(), data.end(), v.begin(), std::mem_fn(member));
         return v;
     };
+}
+
+namespace boost::json
+{
+    /** Observation to JSON object.
+     *
+     * fov and meta are always included
+     *
+     * {
+     *   "source": string,
+     *   "observatory": string,
+     *   "product_id": string,
+     *   "observation_id": number or null,
+     *   "date_start": number,
+     *   "date_stop": number,
+     *   "fov": string,
+     *   "center": string or null,
+     *   "terms": array of strings,
+     *   "meta": string,
+     *   "date_added": number,
+     * }
+     *
+     */
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::Observation &obs);
+
+    /* Observation from JSON object. */
+    sbsearch::Observation tag_invoke(const value_to_tag<sbsearch::Observation> &,
+                                     const value &jv);
+
+    /** Observations to JSON array.
+     *
+     * Observations.format options are respected.
+     */
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::Observations &observations);
+
+    /* Observations from JSON array. */
+    sbsearch::Observations tag_invoke(const value_to_tag<sbsearch::Observations> &,
+                                      const value &jv);
 }
 
 // custom specialization of std::hash for unordered_set<Observation>

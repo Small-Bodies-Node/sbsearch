@@ -1,14 +1,15 @@
-#include "config.h"
-
 #include <cinttypes>
 #include <optional>
 #include <ostream>
+#include <boost/json.hpp>
 
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/interpolate.h"
+#include "config.h"
 #include "found.h"
+#include "json.h"
 #include "observation.h"
 #include "table.h"
+#include "ephemeris/ephemeris.h"
+#include "ephemeris/interpolate.h"
 
 using namespace sbsearch::table;
 
@@ -331,5 +332,43 @@ namespace sbsearch
 
         os << table;
         return os;
+    }
+}
+
+namespace boost::json
+{
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::Found &found)
+    {
+        jv.emplace_object();
+
+        json::object obj = value_from(found.observation).as_object();
+        for (auto const &[key, value] : obj)
+            jv.as_object().emplace(key, value);
+
+        obj = value_from(found.ephemeris.target()).as_object();
+        for (auto const &[key, value] : obj)
+            jv.as_object().emplace(key, value);
+
+        // if found.ephemeris is a segment, interpolate it to observation mid-time.
+        Ephemeris eph;
+        if (found.ephemeris.num_vertices() > 1)
+            eph = sbsearch::ephemeris::interpolate(found.ephemeris, found.observation.mjd_mid());
+        else
+            eph = found.ephemeris;
+
+        obj = value_from(eph).at("data").at(0).as_object();
+        for (auto const &[key, value] : obj)
+            jv.as_object().emplace(key, value);
+    }
+
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::Founds &founds)
+    {
+        jv.emplace_array();
+        for (sbsearch::Found found : founds.data)
+        {
+            found.observation.format = founds.observation_format;
+            found.ephemeris.format = founds.ephemeris_format;
+            jv.as_array().emplace_back(value_from(found));
+        }
     }
 }

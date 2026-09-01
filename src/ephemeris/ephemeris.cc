@@ -8,6 +8,7 @@
 #include "config.h"
 #include "date.h"
 #include "exceptions.h"
+#include "json.h"
 #include "moving_target.h"
 #include "table.h"
 #include "vertices.h"
@@ -330,5 +331,115 @@ namespace sbsearch::ephemeris
                 throw EphemerisError("mjd must be monotonically increasing");
         }
     }
+}
 
+namespace boost::json
+{
+    void tag_invoke(const value_from_tag &, value &jv, const Ephemeris::Point &point)
+    {
+        jv = {
+            {"date", point.mjd},
+            {"tmtp", value_from(point.tmtp)},
+            {"ra", point.ra},
+            {"dec", point.dec},
+            {"mu", point.mu},
+            {"mu_theta", point.mu_theta},
+            {"unc_a", value_from(point.unc_a)},
+            {"unc_b", value_from(point.unc_b)},
+            {"unc_theta", value_from(point.unc_theta)},
+            {"rh", point.rh},
+            {"delta", point.delta},
+            {"phase", point.phase},
+            {"selong", value_from(point.selong)},
+            {"true_anomaly", value_from(point.true_anomaly)},
+            {"sangle", value_from(point.sangle)},
+            {"vangle", value_from(point.vangle)},
+            {"vmag", value_from(point.vmag)},
+        };
+    }
+
+    Ephemeris::Point tag_invoke(const value_to_tag<Ephemeris::Point> &, const value &jv)
+    {
+        if (!jv.if_object())
+            throw sbsearch::ParseError("expected an object, got " +
+                                       std::string(sbsearch::json::to_string(jv.kind())));
+
+        double mjd;
+        if (auto p = jv.at("date").if_string())
+            mjd = sbsearch::Date(*p).mjd();
+        else
+            mjd = jv.at("date").get_double();
+
+        return {
+            mjd,
+            value_to<optional<double>>(jv.at("tmtp")),
+            jv.at("ra").get_double(),
+            jv.at("dec").get_double(),
+            jv.at("mu").get_double(),
+            jv.at("mu_theta").get_double(),
+            value_to<optional<double>>(jv.at("unc_a")),
+            value_to<optional<double>>(jv.at("unc_b")),
+            value_to<optional<double>>(jv.at("unc_theta")),
+            jv.at("rh").get_double(),
+            jv.at("delta").get_double(),
+            jv.at("phase").get_double(),
+            value_to<optional<double>>(jv.at("selong")),
+            value_to<optional<double>>(jv.at("true_anomaly")),
+            value_to<optional<double>>(jv.at("sangle")),
+            value_to<optional<double>>(jv.at("vangle")),
+            value_to<optional<double>>(jv.at("vmag")),
+        };
+    }
+
+    void tag_invoke(const value_from_tag &, value &jv, const Ephemeris::Data &data)
+    {
+        jv.emplace_array();
+        for (auto const &point : data)
+            jv.as_array().emplace_back(value_from(point));
+    }
+
+    Ephemeris::Data tag_invoke(const value_to_tag<Ephemeris::Data> &, const value &jv)
+    {
+        if (!jv.if_array())
+            throw sbsearch::ParseError("expected an array, got " +
+                                       std::string(sbsearch::json::to_string(jv.kind())));
+
+        Ephemeris::Data data;
+        int n = jv.as_array().size();
+        data.reserve(n);
+        for (int i = 0; i < n; i++)
+            data.push_back(value_to<Ephemeris::Point>(jv.at(i)));
+        return data;
+    }
+
+    void tag_invoke(const value_from_tag &, value &jv, const Ephemeris &eph)
+    {
+        jv.emplace_object();
+        jv.as_object().emplace("target", value_from(eph.target()));
+        jv.as_object().emplace("data", array{});
+
+        for (auto const &point : eph.data())
+        {
+            object obj = value_from(point).as_object();
+            jv.at("data").as_array().emplace_back(object{});
+            for (auto const &[key, value] : obj)
+            {
+                if ((eph.format.date == sbsearch::Date::Format::Calendar) && (key == "date"))
+                    jv.at("data").as_array().back().as_object().emplace(
+                        "date", sbsearch::Date::MJDToCalendar(value.as_double()));
+                else
+                    jv.at("data").as_array().back().as_object().emplace(key, value);
+            }
+        }
+    }
+
+    Ephemeris tag_invoke(const value_to_tag<Ephemeris> &, const value &jv)
+    {
+        if (!jv.if_object())
+            throw sbsearch::ParseError("expected an object, got " +
+                                       std::string(sbsearch::json::to_string(jv.kind())));
+
+        return Ephemeris(value_to<sbsearch::MovingTarget>(jv.at("target")),
+                         value_to<Ephemeris::Data>(jv.at("data")));
+    }
 }

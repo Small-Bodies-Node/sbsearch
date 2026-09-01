@@ -2,9 +2,10 @@
 #define SBS_MOVING_TARGET_H_
 
 #include <optional>
+#include <set>
 #include <string>
 #include <string_view>
-#include <set>
+#include <boost/json.hpp>
 
 #include "orbital_elements.h"
 
@@ -103,6 +104,24 @@ namespace sbsearch
         bool small_body_ = true;
         optional<OrbitalElements> orbit_ = std::nullopt;
     };
+}
+
+namespace boost::json
+{
+    /** MovingTarget to JSON object.
+     *
+     * {
+     *   "designation": string,
+     *   "alternate_names": array of strings,
+     *   "small_body": boolean,
+     *   "orbit": OrbitalElements or null,
+     *   "moving_target_id": number or null,
+     * }
+     */
+    void tag_invoke(const value_from_tag &, value &jv, const sbsearch::MovingTarget &target);
+
+    // JSON object to MovingTarget
+    sbsearch::MovingTarget tag_invoke(const value_to_tag<sbsearch::MovingTarget> &, const value &jv);
 }
 
 #endif // SBS_MOVING_TARGET_H_
