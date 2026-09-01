@@ -44,9 +44,6 @@ namespace sbsearch
 
         // Are the minimum necessary elements defined?
         bool is_complete() const;
-
-        // New OrbitalElements object from a JSON formatted string.
-        static OrbitalElements from_json(boost::json::object &obj);
     };
 
     // Test for equality between two OrbitalElements objects.

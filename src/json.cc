@@ -147,6 +147,26 @@ namespace boost::json
         };
     }
 
+    OrbitalElements tag_invoke(const value_to_tag<OrbitalElements> &, const value &jv)
+    {
+        using sbsearch::json::get_string_as_long_double;
+        using sbsearch::json::get_string_as_optional_long_double;
+
+        object obj = jv.as_object();
+        return {
+            get_string_as_long_double(obj, {"epoch", "EPOCH"}),
+            get_string_as_long_double(obj, {"ec", "e", "EC"}),
+            get_string_as_optional_long_double(obj, {"qr", "q", "QR"}),
+            get_string_as_optional_long_double(obj, {"Tp", "TP"}),
+            get_string_as_long_double(obj, {"om", "node", "OM"}),
+            get_string_as_long_double(obj, {"w", "peri", "W"}),
+            get_string_as_long_double(obj, {"in", "i", "IN"}),
+            get_string_as_optional_long_double(obj, {"ma", "m", "MA", "M"}),
+            get_string_as_optional_long_double(obj, {"a", "A"}),
+            get_string_as_optional_long_double(obj, {"n", "N"}),
+        };
+    }
+
     void tag_invoke(const value_from_tag &, value &jv, const MovingTarget &target)
     {
         array alternates;

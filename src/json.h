@@ -73,6 +73,8 @@ namespace boost::json
      */
     void tag_invoke(const value_from_tag &, value &jv, const sbsearch::OrbitalElements &orbit);
 
+    sbsearch::OrbitalElements tag_invoke(const value_to_tag<sbsearch::OrbitalElements> &, const value &jv);
+
     /** MovingTarget to JSON object.
      *
      * {

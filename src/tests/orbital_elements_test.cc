@@ -229,7 +229,7 @@ unknown = 1.0
   "n": "0.180"
 }
 )");
-        OrbitalElements orbit = OrbitalElements::from_json(jv.as_object());
+        OrbitalElements orbit = json::value_to<OrbitalElements>(jv);
         OrbitalElements expected{
             2461200.5l,
             0.082l,
@@ -260,7 +260,7 @@ unknown = 1.0
   "n": "0.180"
 }
 )");
-        orbit = OrbitalElements::from_json(jv.as_object());
+        orbit = json::value_to<OrbitalElements>(jv);
         EXPECT_EQ(orbit, expected);
 
         // repeat without nulls
@@ -276,7 +276,7 @@ unknown = 1.0
   "M": null
 }
 )");
-        orbit = OrbitalElements::from_json(jv.as_object());
+        orbit = json::value_to<OrbitalElements>(jv);
         expected = OrbitalElements{2461200.5l,
                                    0.082l,
                                    std::nullopt,
@@ -299,7 +299,7 @@ unknown = 1.0
   "i": "2.401"
 }
 )");
-        orbit = OrbitalElements::from_json(jv.as_object());
+        orbit = json::value_to<OrbitalElements>(jv);
         expected = OrbitalElements{2461200.5l,
                                    0.082l,
                                    std::nullopt,
