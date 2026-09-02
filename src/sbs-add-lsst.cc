@@ -1,17 +1,40 @@
 /*
 
-Adds LSST Data Preview 1 images to an sbsearch database.
+Adds LSST Data Preview 2 images to an sbsearch database.
 
 The input is a CSV formatted table from the Rubin Science Platform.  Query the
-CCDVisit table, and get all rows (about 16,000).  Expected column names:
+dp2.VisitDetector table, and get all rows (about 5,000,000).  Expected column
+names:
 
-ccdVisitId,expTime,llcdec,llcra,lrcdec,lrcra,ulcdec,ulcra,urcdec,urcra,obsStartMJD
+SELECT band,zenithDistance,expTime,visitId,detector,seeing,obsStartMJD,
+       llcra,llcdec,ulcra,ulcdec,urcra,urcdec,lrcra,lrcdec,magLim
+FROM dp2.VisitDetector
+
+band - Name of the band used to take the visit where this source was measured.
+Abstract filter that is not associated with a particular instrument.
+
+zenithDistance - deg - Zenith distance at observation mid-point.
+
+expTime - s - Spatially-averaged duration of visit, accurate to 10ms.
+
+visitId - Reference to the corresponding entry in the Visit table.
+
+detector - Detector ID. A detector associated with a particular instrument (not
+an observation of that detector).
+
+seeing - arcsec - Mean measured FWHM of the PSF.
+
+obsStartMJD - Start of the exposure in MJD, TAI, accurate to 10ms.
+
+llcra... - deg - Right Ascension of upper left corner...
+
+magLim - mag - 5-sigma limiting magnitude
 
 */
 
 #include <iostream>
 #include <string>
-#include "sofa/sofa.h"
+#include <boost/json.hpp>
 
 #include "csv.h"
 #include "logging.h"
@@ -19,10 +42,13 @@ ccdVisitId,expTime,llcdec,llcra,lrcdec,lrcra,ulcdec,ulcra,urcdec,urcra,obsStartM
 #include "progress_widgets.h"
 #include "sbsearch.h"
 #include "sbsdb/postgresql.h"
+#include "sofa/sofa.h"
+#include "util/string.h"
 
-#define TESTING false
+#define TESTING true
 
 using namespace sbsearch;
+using sbsearch::util::string_view_to_optional_double;
 using std::cerr;
 using std::cout;
 using std::string;
@@ -32,7 +58,9 @@ class LSSTObservation : public Observation
 public:
     friend CsvStream &operator>>(CsvStream &csv, LSSTObservation &observation)
     {
+        namespace json = boost::json;
         observation = LSSTObservation();
+        auto columns = csv.columns();
 
         // nothing to do
         if (!csv.good())
@@ -42,16 +70,14 @@ public:
         csv >> cells;
 
         // skip lines without data
-        if (cells.size() == 0)
+        if ((cells.size() == 0) || (cells[columns["llcra"]].size() == 0))
             return csv >> observation;
 
-        auto columns = csv.columns();
         try
         {
-            // ccdVisitId,expTime,llcdec,llcra,lrcdec,lrcra,ulcdec,ulcra,urcdec,urcra,obsStartMJD
-            observation.source("lsst dp1");
+            observation.source("lsst dp2");
             observation.observatory("X05");
-            observation.product_id(cells[columns["ccdVisitId"]]);
+            observation.product_id(cells[columns["visitId"]]);
 
             // convert TAI to UTC
             double mjd_start_tai = std::stod(cells[columns["obsStartMJD"]]);
@@ -71,6 +97,16 @@ public:
             observation.fov(fov.str());
 
             observation.observation_id({});
+
+            json::value jv;
+            jv = {
+                {"band", cells[columns["band"]]},
+                {"zenithDistance", cells[columns["zenithDistance"]]},
+                {"detector", cells[columns["detector"]]},
+                {"seeing", json::value_from(string_view_to_optional_double(cells[columns["seeing"]]))},
+                {"magLim", json::value_from(string_view_to_optional_double(cells[columns["magLim"]]))},
+            };
+            observation.meta(json::serialize(jv));
         }
         catch (std::invalid_argument &exc)
         {
@@ -90,7 +126,7 @@ void add(SBSearch<DB> &sbs, std::istream &input)
     sbs.drop_observations_indices();
 
     Observations observations;
-    const int batch_size = 10000;
+    const int batch_size = 10'000;
     observations.data.reserve(batch_size);
 
     CsvStream csv(input);
@@ -138,7 +174,8 @@ int main(int argc, char *argv[])
 
     try
     {
-        SBSearch<sbsdb::Postgresql> sbs("postgres:///lsst", {"lsst.log", LogLevel::INFO, true});
+        SBSearch<sbsdb::Postgresql> sbs("postgres:///lsst-dp2",
+                                        {"lsst.log", LogLevel::INFO, false, 16});
         Logger::info() << "sbs-add-lsst" << std::endl;
 
         Logger::info() << "Reading observations from " << filename << std::endl;
