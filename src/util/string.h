@@ -1,6 +1,7 @@
 #ifndef SBSEARCH_UTIL_STRING_H_
 #define SBSEARCH_UTIL_STRING_H_
 
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -9,6 +10,7 @@
 #include <s2/s2point.h>
 #include <s2/s2polygon.h>
 
+using std::optional;
 using std::string;
 using std::string_view;
 using std::vector;
@@ -26,13 +28,13 @@ namespace sbsearch::util
     string_view strip(std::string_view str);
 
     // Convert string_view to double.
-    double svtod(string_view s);
+    double string_view_to_double(string_view s);
+
+    // Convert string_view to optional double.  Blank string is nullopt.
+    optional<double> string_view_to_optional_double(string_view s);
 
     // Convert double to string.
     string dtos(double value, int precision = 7);
-
-    // Convert string_view to long;
-    // double svtod(string_view s);
 
     // Join a vector with the delimiter.
     template <typename T>

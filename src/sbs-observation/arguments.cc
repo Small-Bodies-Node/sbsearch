@@ -36,7 +36,8 @@ namespace sbsearch::sbs_observation
         "format", value<OutputFormat>(&args.file_format)->default_value(OutputFormat::AUTO), "input file format: json or csv")(
         ",i", bool_switch(&args.drop_indices), "drop observations indices before adding add, re-build indices when done")(
         "batch-size,b", value<int>(&args.batch_size)->default_value(10000), "expect up to <n> observations per JSON object, or parse <n> observations at a time from CSV files")(
-        ",n", bool_switch(&args.noop), "no-op mode, parse the file, but do not add to the database");
+        ",n", bool_switch(&args.noop), "no-op mode, parse the file, but do not add to the database")(
+        "threads", po::value<unsigned int>(&args.threads)->default_value(2), "number of threads for re-indexing");
 
     options_description source_options("Options for data sources");
     source_options.add_options()(

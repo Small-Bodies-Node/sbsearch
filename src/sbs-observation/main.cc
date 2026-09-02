@@ -34,7 +34,7 @@ namespace sbsearch::sbs_observation
         if (args.verbose)
             log_level = DEBUG;
 
-        SBSearch<DB> sbs(args.database, {args.log_file, log_level});
+        SBSearch<DB> sbs(args.database, {args.log_file, log_level, false, args.threads});
         Logger::info() << "SBSearch observation management tool." << endl;
 
         // Set log level

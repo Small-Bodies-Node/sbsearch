@@ -36,7 +36,7 @@ namespace sbsearch
         {
             try
             {
-                mjd_ = util::svtod(s);
+                mjd_ = util::string_view_to_double(s);
             }
             catch (std::invalid_argument)
             {

@@ -179,15 +179,14 @@ namespace sbsearch
             queue.put(&observation);
         queue.finish();
 
-        // number of threads to use for indexing
-        unsigned int nthreads = std::thread::hardware_concurrency();
+        unsigned int n_threads = threads();
 
         vector<std::thread> threads;
-        for (unsigned int i = 0; i < nthreads; i++)
+        for (unsigned int i = 0; i < n_threads; i++)
             threads.emplace_back(add_missing_indices_, std::ref(queue), indexer_options());
 
         // join threads
-        for (unsigned int i = 0; i < nthreads; i++)
+        for (unsigned int i = 0; i < n_threads; i++)
             threads[i].join();
     }
 

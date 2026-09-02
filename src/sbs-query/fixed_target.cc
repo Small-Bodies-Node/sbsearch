@@ -60,8 +60,8 @@ namespace sbsearch::sbs_query::fixed_target
     {
         // convert target coordinates into S2Point
         const int delimiter = coordinates.find_first_of(", ");
-        const double ra = util::svtod(coordinates.substr(0, delimiter));
-        const double dec = util::svtod(coordinates.substr(delimiter + 1));
+        const double ra = util::string_view_to_double(coordinates.substr(0, delimiter));
+        const double dec = util::string_view_to_double(coordinates.substr(delimiter + 1));
         S2Point point = S2LatLng::FromDegrees(dec, ra).Normalized().ToPoint();
 
         Observations observations;

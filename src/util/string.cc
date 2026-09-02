@@ -47,8 +47,24 @@ namespace sbsearch::util
         return str.substr(start, stop - start + 1);
     }
 
-    double svtod(string_view s)
+    double string_view_to_double(string_view s)
     {
+        double d;
+        auto [ptr, ec] = std::from_chars(s.data(), s.data() + s.size(), d);
+        if (ec != std::errc())
+        {
+            std::error_code error_code = std::make_error_code(ec);
+            throw ValueError("cannot parse string as double: " +
+                             error_code.message());
+        }
+        return d;
+    }
+
+    optional<double> string_view_to_optional_double(string_view s)
+    {
+        if (s.size() == 0)
+            return {};
+
         double d;
         auto [ptr, ec] = std::from_chars(s.data(), s.data() + s.size(), d);
         if (ec != std::errc())

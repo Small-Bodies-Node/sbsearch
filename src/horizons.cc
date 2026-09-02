@@ -332,7 +332,7 @@ namespace sbsearch
         {
             try
             {
-                Tp = util::svtod(util::strip(table.substr(i + 3, i + 21)));
+                Tp = util::string_view_to_double(util::strip(table.substr(i + 3, i + 21)));
             }
             catch (std::invalid_argument &e)
             {
@@ -344,7 +344,7 @@ namespace sbsearch
         {
             try
             {
-                period = util::svtod(util::strip(table.substr(i + 4, i + 28)));
+                period = util::string_view_to_double(util::strip(table.substr(i + 4, i + 28)));
             }
             catch (std::invalid_argument &e)
             {
@@ -411,7 +411,7 @@ namespace sbsearch
 
         // Convert cell to double, but if n.a., return 0
         auto celltod = [](string_view s)
-        { return (s.find("n.a.") == string::npos) ? util::svtod(util::strip(s)) : 0; };
+        { return (s.find("n.a.") == string::npos) ? util::string_view_to_double(util::strip(s)) : 0; };
 
         while (true)
         {

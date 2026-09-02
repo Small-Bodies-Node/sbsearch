@@ -26,6 +26,7 @@ namespace sbsearch::sbs_observation
         int batch_size;
         bool drop_indices;
         bool noop;
+        unsigned int threads;
 
         vector<string> sources;
         optional<Date> start_date, stop_date;

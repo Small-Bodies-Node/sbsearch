@@ -107,7 +107,7 @@ namespace sbsearch
             std::string log_file = "/dev/null";
             int log_level = sbsearch::LogLevel::INFO;
             bool create = false;
-            unsigned char threads = 2;
+            unsigned int threads = 2;
         };
 
         // constructor
@@ -120,7 +120,7 @@ namespace sbsearch
 
         // number of CPU threads to use for re-indexing and moving target
         // intersection testing
-        inline unsigned char threads() { return threads_; }
+        inline unsigned int threads() { return threads_; }
 
         // database maintainence
         //

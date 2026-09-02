@@ -58,13 +58,13 @@ namespace sbsearch::util
 
     TEST(UtilStringTests, StringViewToDouble)
     {
-        EXPECT_FLOAT_EQ(svtod("1.234"sv), 1.234);
-        EXPECT_FLOAT_EQ(svtod("1.2345"sv), 1.2345);
-        EXPECT_FLOAT_EQ(svtod("1.23456"sv), 1.23456);
-        EXPECT_FLOAT_EQ(svtod("1.234567"sv), 1.234567);
-        EXPECT_FLOAT_EQ(svtod("1.2345678"sv), 1.2345678);
+        EXPECT_FLOAT_EQ(string_view_to_double("1.234"sv), 1.234);
+        EXPECT_FLOAT_EQ(string_view_to_double("1.2345"sv), 1.2345);
+        EXPECT_FLOAT_EQ(string_view_to_double("1.23456"sv), 1.23456);
+        EXPECT_FLOAT_EQ(string_view_to_double("1.234567"sv), 1.234567);
+        EXPECT_FLOAT_EQ(string_view_to_double("1.2345678"sv), 1.2345678);
 
-        EXPECT_THROW(svtod("asdf"sv), ValueError);
+        EXPECT_THROW(string_view_to_double("asdf"sv), ValueError);
     }
 
     TEST(UtilStringTests, DoubleToString)
