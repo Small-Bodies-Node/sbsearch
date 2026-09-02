@@ -148,6 +148,7 @@ col1,col2,col3,col4
 a,b,"c
 c",d
 a,,c,d
+a,b,c,
 )");
 
         CsvStream csv(stream);
@@ -164,6 +165,9 @@ a,,c,d
 
         csv >> cells;
         EXPECT_EQ(cells, vector<string>({"a", "", "c", "d"}));
+
+        csv >> cells;
+        EXPECT_EQ(cells, vector<string>({"a", "b", "c", ""}));
 
         // no trailing newline after unquoted cell
         stream = std::stringstream("col1,col2,col3\naa,bb,cc");

@@ -135,13 +135,8 @@ namespace sbsearch
         {
             // this cell is not a quoted string, get all characters up to ,
             // or \n
-            while ((peek() != '\n') && good()) // peek first to set eof as needed
-            {
-                char next = get();
-                if (next == ',')
-                    break;
-                cell.push_back(next);
-            }
+            while ((peek() != ',') && (peek() != '\n') && good()) // peek first to set eof as needed
+                cell.push_back(get());
 
             // only strip spaces around an unquoted cell
             cell = string(strip(cell));
@@ -187,6 +182,13 @@ namespace sbsearch
         {
             string cell = get_cell();
             cells.emplace_back(cell);
+
+            // if the next character is a comma, there is more to process
+            if (peek() == ',')
+            {
+                get();
+                continue;
+            }
 
             // if the next character is a newline, then the line is done
             if (peek() == '\n')
