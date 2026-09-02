@@ -394,7 +394,7 @@ CREATE TABLE IF NOT EXISTS observations (
   fov VARCHAR(1024) NOT NULL,
   center VARCHAR(16) NOT NULL,
   terms TEXT[] NOT NULL,
-  meta TEXT[],
+  meta TEXT,
   mjd_added DOUBLE PRECISION NOT NULL
 );
 )");
