@@ -45,7 +45,7 @@ magLim - mag - 5-sigma limiting magnitude
 #include "sofa/sofa.h"
 #include "util/string.h"
 
-#define TESTING true
+#define TESTING false
 
 using namespace sbsearch;
 using sbsearch::util::string_view_to_optional_double;
