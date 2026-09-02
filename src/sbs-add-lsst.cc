@@ -77,7 +77,7 @@ public:
         {
             observation.source("lsst dp2");
             observation.observatory("X05");
-            observation.product_id(cells[columns["visitId"]]);
+            observation.product_id(cells[columns["visitId"]] + "-" + cells[columns["detector"]]);
 
             // convert TAI to UTC
             double mjd_start_tai = std::stod(cells[columns["obsStartMJD"]]);
