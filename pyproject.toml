@@ -30,7 +30,7 @@ dependencies = [
     "astropy>=7.1.2",
     "astroquery>=0.4.11",
     "sbpy>=0.6.0",
-    "sqlalchemy>=2.0",
+    "sqlalchemy>=2.1",
     "cython>=3",
     "psycopg[binary,pool]>=3.0",
     "extension-helpers",
