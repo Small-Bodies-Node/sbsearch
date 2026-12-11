@@ -9,7 +9,7 @@ on:
         type: string
 
 env:
-  ABSEIL_TAG: "20220623.1"
+  ABSEIL_TAG: "20220623.2"
   S2_TAG: "v0.10.0"
 
 jobs:
