@@ -15,7 +15,7 @@ env:
 jobs:
   s2geometry:
     name: Build s2geometry library for CATCH testing
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout build script
         uses: actions/checkout@v7
