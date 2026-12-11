@@ -14,7 +14,7 @@ cd build
 # (it must be configured with -DCMAKE_POSITION_INDEPENDENT_CODE=ON)
 # We are using C++11, and the last version to support it is LTS 20220623.1
 if [ ! -e $S2PREFIX/lib/libabsl_base.a ]; then
-    ABSEIL_TAG=20220623.1
+    ABSEIL_TAG=20220623.2
     test ! -e ${ABSEIL_TAG}.tar.gz && wget https://github.com/abseil/abseil-cpp/archive/refs/tags/${ABSEIL_TAG}.tar.gz
     test ! -e abseil-cpp-${ABSEIL_TAG} && tar xzf ${ABSEIL_TAG}.tar.gz
 
