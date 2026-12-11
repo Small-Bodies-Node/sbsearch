@@ -20,6 +20,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Can't use env in the s2geometry workflow: keep PYTHON_VERSION synced with
+# jobs.s2geometry.with.python-version
 env:
   ARCH_ON_CI: "normal"
   IS_CRON: "false"
@@ -28,6 +30,8 @@ env:
 jobs:
   s2geometry:
     uses: ./.github/workflows/s2geometry-venv.yml
+    with:
+      python-version: "3.14"
   test:
     name: CI testing
     needs: [s2geometry]
