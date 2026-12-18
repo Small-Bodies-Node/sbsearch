@@ -3,11 +3,12 @@
 set -e
 
 PYTHON=python3
+PROMPT=sbsearch-v4
 DEV=0
 
-help() { echo "Usage: $0 [--python=<python3>] [--dev]" 1>&2; exit 1; }
+help() { echo "Usage: $0 [--python=<python3>] [--dev] [--prompt=<venv-prompt>] venv-location" 1>&2; exit 1; }
 
-PARSED=$(getopt -o "hp:d" --long "help,python:,dev" -- "$@")
+PARSED=$(getopt -o "hp:d" --long "help,python:,dev,prompt:" -- "$@")
 if [ $? -ne 0 ]; then
         echo 'Terminating...' >&2
         exit 1
@@ -23,6 +24,11 @@ while true; do
         ;;
         "-p"|"--python")
             PYTHON=$2
+            shift 2
+            continue
+        ;;
+        "--prompt")
+            PROMPT=$2
             shift 2
             continue
         ;;
@@ -42,8 +48,21 @@ while true; do
     esac
 done
 
-test ! -e .venv && $PYTHON -m venv .venv --prompt='sbsearch-v4'
-source .venv/bin/activate
+if [ -z "$1" ]; then
+    help
+    exit 1
+fi
+
+read -p "Set virtual environment to ${1}? [y/N] " -n 1
+if [[ $REPLY =~ ^[Yy]$ ]]; then
+    echo ""
+else
+    echo "Aborted."
+    exit 1
+fi
+
+test ! -e $1 && $PYTHON -m venv $1 --prompt=$PROMPT
+source $1/bin/activate
 python3 -m pip install -q -U pip setuptools wheel
 
 bash build_s2.sh ${VIRTUAL_ENV}
