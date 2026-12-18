@@ -118,6 +118,7 @@ Pipfile*
 temp/
 */version.py
 sofa/
+!src/sofa/
 
 # sqlite databases
 *.db
