@@ -51,7 +51,8 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(googletest)
 
 include_directories(
-    src/
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>"
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>"
     ${S2INCLUDE}
     ${PROJECT_BINARY_DIR}
     ${CMAKE_BINARY_DIR}
@@ -72,59 +73,74 @@ add_definitions(-Wno-deprecated-declarations)
 # this will help gcov find the compiled files
 set(CMAKE_CXX_OUTPUT_EXTENSION_REPLACE ON)
 
-add_custom_target(version
-  ${CMAKE_COMMAND} -D SRC=${CMAKE_SOURCE_DIR}/src/config.h.in
-                   -D DST=${CMAKE_SOURCE_DIR}/src/config.h
-                   -P ${CMAKE_SOURCE_DIR}/GenerateVersion.cmake
-  )
+set(CONFIG_H "${CMAKE_CURRENT_BINARY_DIR}/sbsearch/config.h")
+
+# add_custom_target(version
+#     OUTPUT "${CONFIG_H}"
+#     ${CMAKE_COMMAND} -D SRC=${CMAKE_SOURCE_DIR}/src/sbsearch/config.h.in
+#                      -D DST=${CONFIG_H}
+#                      -P ${CMAKE_SOURCE_DIR}/GenerateVersion.cmake
+#     DEPENDS
+#         ${CMAKE_CURRENT_SOURCE_DIR}/src/sbsearch/config.h.in
+#         ${CMAKE_CURRENT_SOURCE_DIR}/GenerateVersion.cmake
+#     VERBATIM
+# )
+
+include(${CMAKE_SOURCE_DIR}/GenerateVersion.cmake)
+
+configure_file(
+    ${CMAKE_SOURCE_DIR}/src/sbsearch/config.h.in
+    ${CONFIG_H}
+    @ONLY
+)
 
 add_library(sbsearch SHARED)
 
 target_sources(sbsearch PRIVATE
-    src/cli.cc
-    src/csv.cc
-    src/date.cc
-    src/env.cc
-    src/files.cc
-    src/found.cc
-    src/horizons.cc
-    src/intersection.cc
-    src/indexer.cc
-    src/json.cc
-    src/logging.cc
-    src/moving_target.cc
-    src/observation.cc
-    src/observatory.cc
-    src/orbital_elements.cc
-    src/polygons.cc
-    src/progress_widgets.cc
-    src/query_info.cc
-    src/table.cc
-    src/vertices.cc
-    src/ephemeris/ephemeris.cc
-    src/ephemeris/extrapolate.cc
-    src/ephemeris/interpolate.cc
-    src/ephemeris/parallax_offset.cc
-    src/ephemeris/split.cc
-    src/ephemeris/safe_sampler.cc
-    src/ephemeris/subsample.cc
-    src/sbsdb/add.cc
-    src/sbsdb/count.cc
-    src/sbsdb/get.cc
-    src/sbsdb/postgresql.cc
-    src/sbsdb/remove.cc
-    src/sbsdb/search.cc
-    src/sbsdb/update.cc
-    src/sbsdb/verify.cc
-    src/sbsearch/add.cc
-    src/sbsearch/fixed_target.cc
-    src/sbsearch/index.cc
+    src/sbsearch/cli.cc
+    src/sbsearch/csv.cc
+    src/sbsearch/date.cc
+    src/sbsearch/env.cc
+    src/sbsearch/files.cc
+    src/sbsearch/found.cc
+    src/sbsearch/horizons.cc
+    src/sbsearch/intersection.cc
+    src/sbsearch/indexer.cc
+    src/sbsearch/json.cc
+    src/sbsearch/logging.cc
     src/sbsearch/moving_target.cc
-    src/sbsearch/sbsearch.cc
-    src/sbsearch/update.cc
-    src/util/math.cc
-    src/util/spherical.cc
-    src/util/string.cc
+    src/sbsearch/observation.cc
+    src/sbsearch/observatory.cc
+    src/sbsearch/orbital_elements.cc
+    src/sbsearch/polygons.cc
+    src/sbsearch/progress_widgets.cc
+    src/sbsearch/query_info.cc
+    src/sbsearch/table.cc
+    src/sbsearch/vertices.cc
+    src/sbsearch/ephemeris/ephemeris.cc
+    src/sbsearch/ephemeris/extrapolate.cc
+    src/sbsearch/ephemeris/interpolate.cc
+    src/sbsearch/ephemeris/parallax_offset.cc
+    src/sbsearch/ephemeris/split.cc
+    src/sbsearch/ephemeris/safe_sampler.cc
+    src/sbsearch/ephemeris/subsample.cc
+    src/sbsearch/sbsdb/add.cc
+    src/sbsearch/sbsdb/count.cc
+    src/sbsearch/sbsdb/get.cc
+    src/sbsearch/sbsdb/postgresql.cc
+    src/sbsearch/sbsdb/remove.cc
+    src/sbsearch/sbsdb/search.cc
+    src/sbsearch/sbsdb/update.cc
+    src/sbsearch/sbsdb/verify.cc
+    src/sbsearch/sbsearch/add.cc
+    src/sbsearch/sbsearch/fixed_target.cc
+    src/sbsearch/sbsearch/index.cc
+    src/sbsearch/sbsearch/moving_target.cc
+    src/sbsearch/sbsearch/sbsearch.cc
+    src/sbsearch/sbsearch/update.cc
+    src/sbsearch/util/math.cc
+    src/sbsearch/util/spherical.cc
+    src/sbsearch/util/string.cc
     src/sofa/anp.c
     src/sofa/cal2jd.c
     src/sofa/dat.c
@@ -141,62 +157,58 @@ target_sources(sbsearch
     PUBLIC
     FILE_SET headers
     TYPE HEADERS
-    BASE_DIRS src/
+    BASE_DIRS
+        "${CMAKE_CURRENT_SOURCE_DIR}/src"
+        "${CMAKE_CURRENT_BINARY_DIR}"
     FILES
-        src/cli.h
-        src/config.h
-        src/constants.h
-        src/csv.h
-        src/date.h
-        src/env.h
-        src/ephemeris/ephemeris.h
-        src/ephemeris/extrapolate.h
-        src/ephemeris/interpolate.h
-        src/ephemeris/parallax_offset.h
-        src/ephemeris/safe_sampler.h
-        src/ephemeris/split.h
-        src/ephemeris/subsample.h
-        src/exceptions.h
-        src/files.h
-        src/found.h
-        src/horizons.h
-        src/indexer.h
-        src/intersection.h
-        src/json.h
-        src/logging.h
-        src/moving_target.h
-        src/observation.h
-        src/observatory.h
-        src/orbital_elements.h
-        src/polygons.h
-        src/polyline.h
-        src/progress_widgets.h
-        src/query_info.h
-        src/queue.h
-        src/sbsdb/add.h
-        src/sbsdb/count.h
-        src/sbsdb/get.h
-        src/sbsdb.h
-        src/sbsdb/postgresql.h
-        src/sbsdb/remove.h
-        src/sbsdb/search.h
-        src/sbsdb/update.h
-        src/sbsdb/verify.h
-        src/sbsearch.h
-        src/sbsearch_testing.h
-        src/table.h
-        src/tests/env.h
-        src/tests/horizons_test_data.h
-        src/tests/sbsdb/sbsdb_test.h
-        src/tests/test_db.h
-        src/util/math.h
-        src/util/optional.h
-        src/util/spherical.h
-        src/util/string.h
-        src/vertices.h
+        ${CONFIG_H}
+        src/sbsearch/cli.h
+        src/sbsearch/constants.h
+        src/sbsearch/csv.h
+        src/sbsearch/date.h
+        src/sbsearch/env.h
+        src/sbsearch/ephemeris/ephemeris.h
+        src/sbsearch/ephemeris/extrapolate.h
+        src/sbsearch/ephemeris/interpolate.h
+        src/sbsearch/ephemeris/parallax_offset.h
+        src/sbsearch/ephemeris/safe_sampler.h
+        src/sbsearch/ephemeris/split.h
+        src/sbsearch/ephemeris/subsample.h
+        src/sbsearch/exceptions.h
+        src/sbsearch/files.h
+        src/sbsearch/found.h
+        src/sbsearch/horizons.h
+        src/sbsearch/indexer.h
+        src/sbsearch/intersection.h
+        src/sbsearch/json.h
+        src/sbsearch/logging.h
+        src/sbsearch/moving_target.h
+        src/sbsearch/observation.h
+        src/sbsearch/observatory.h
+        src/sbsearch/orbital_elements.h
+        src/sbsearch/polygons.h
+        src/sbsearch/polyline.h
+        src/sbsearch/progress_widgets.h
+        src/sbsearch/query_info.h
+        src/sbsearch/queue.h
+        src/sbsearch/sbsdb/add.h
+        src/sbsearch/sbsdb/count.h
+        src/sbsearch/sbsdb/get.h
+        src/sbsearch/sbsdb.h
+        src/sbsearch/sbsdb/postgresql.h
+        src/sbsearch/sbsdb/remove.h
+        src/sbsearch/sbsdb/search.h
+        src/sbsearch/sbsdb/update.h
+        src/sbsearch/sbsdb/verify.h
+        src/sbsearch/sbsearch.h
+        src/sbsearch/sbsearch_testing.h
+        src/sbsearch/table.h
+        src/sbsearch/util/math.h
+        src/sbsearch/util/optional.h
+        src/sbsearch/util/spherical.h
+        src/sbsearch/util/string.h
+        src/sbsearch/vertices.h
 )
-
-add_dependencies(sbsearch version)
 
 set(SBSEARCHLIBS
     sbsearch
@@ -299,7 +311,7 @@ install(TARGETS
     sbs-query
 )
 
-install(TARGETS sbsearch FILE_SET headers DESTINATION include/sbsearch)
+install(TARGETS sbsearch FILE_SET headers)
 
 ################################################################
 # test binaries
