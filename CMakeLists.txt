@@ -78,7 +78,9 @@ add_custom_target(version
                    -P ${CMAKE_SOURCE_DIR}/GenerateVersion.cmake
   )
 
-add_library(sbsearch SHARED
+add_library(sbsearch SHARED)
+
+target_sources(sbsearch PRIVATE
     src/cli.cc
     src/csv.cc
     src/date.cc
@@ -134,6 +136,67 @@ add_library(sbsearch SHARED
     src/sofa/utctai.c
     src/sofa/utcut1.c
 )
+
+target_sources(sbsearch
+    PUBLIC
+    FILE_SET headers
+    TYPE HEADERS
+    BASE_DIRS src/
+    FILES
+        src/cli.h
+        src/config.h
+        src/constants.h
+        src/csv.h
+        src/date.h
+        src/env.h
+        src/ephemeris/ephemeris.h
+        src/ephemeris/extrapolate.h
+        src/ephemeris/interpolate.h
+        src/ephemeris/parallax_offset.h
+        src/ephemeris/safe_sampler.h
+        src/ephemeris/split.h
+        src/ephemeris/subsample.h
+        src/exceptions.h
+        src/expect.h
+        src/files.h
+        src/found.h
+        src/horizons.h
+        src/indexer.h
+        src/intersection.h
+        src/json.h
+        src/logging.h
+        src/moving_target.h
+        src/observation.h
+        src/observatory.h
+        src/orbital_elements.h
+        src/polygons.h
+        src/polyline.h
+        src/progress_widgets.h
+        src/query_info.h
+        src/queue.h
+        src/sbsdb/add.h
+        src/sbsdb/count.h
+        src/sbsdb/get.h
+        src/sbsdb.h
+        src/sbsdb/postgresql.h
+        src/sbsdb/remove.h
+        src/sbsdb/search.h
+        src/sbsdb/update.h
+        src/sbsdb/verify.h
+        src/sbsearch.h
+        src/sbsearch_testing.h
+        src/table.h
+        src/tests/env.h
+        src/tests/horizons_test_data.h
+        src/tests/sbsdb/sbsdb_test.h
+        src/tests/test_db.h
+        src/util/math.h
+        src/util/optional.h
+        src/util/spherical.h
+        src/util/string.h
+        src/vertices.h
+)
+
 add_dependencies(sbsearch version)
 
 set(SBSEARCHLIBS
@@ -236,6 +299,8 @@ install(TARGETS
     sbs-observatory
     sbs-query
 )
+
+install(TARGETS sbsearch FILE_SET headers DESTINATION include/sbsearch)
 
 ################################################################
 # test binaries
