@@ -3,13 +3,13 @@
 #include <ostream>
 #include <boost/json.hpp>
 
-#include "config.h"
-#include "found.h"
-#include "json.h"
-#include "observation.h"
-#include "table.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/interpolate.h"
+#include "sbsearch/config.h"
+#include "sbsearch/found.h"
+#include "sbsearch/json.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/table.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/interpolate.h"
 
 using namespace sbsearch::table;
 

@@ -3,10 +3,10 @@
 #include <vector>
 #include <boost/program_options.hpp>
 
-#include "cli.h"
-#include "config.h"
-#include "constants.h"
-#include "exceptions.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/config.h"
+#include "sbsearch/constants.h"
+#include "sbsearch/exceptions.h"
 #include "sbs-configure/arguments.h"
 
 using namespace sbsearch;

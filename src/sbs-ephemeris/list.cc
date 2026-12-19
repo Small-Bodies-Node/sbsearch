@@ -3,15 +3,15 @@
 #include <utility>
 #include <boost/json.hpp>
 
-#include "config.h"
-#include "json.h"
-#include "moving_target.h"
-#include "observatory.h"
-#include "sbsearch.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/parallax_offset.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
+#include "sbsearch/config.h"
+#include "sbsearch/json.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observatory.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/parallax_offset.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
 #include "sbs-ephemeris/arguments.h"
 #include "sbs-ephemeris/interpolate.h"
 

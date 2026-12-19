@@ -2,7 +2,7 @@
 #include <future>
 #include <thread>
 #include <gtest/gtest.h>
-#include "queue.h"
+#include "sbsearch/queue.h"
 
 namespace sbsearch::testing
 {

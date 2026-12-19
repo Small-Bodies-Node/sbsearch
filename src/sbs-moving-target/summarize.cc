@@ -4,11 +4,11 @@
 #include <string>
 #include <vector>
 
-#include "config.h"
-#include "date.h"
-#include "moving_target.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
 #include "sbs-moving-target/summarize.h"
 
 using namespace sbsearch;

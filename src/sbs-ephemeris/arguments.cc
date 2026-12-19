@@ -3,9 +3,9 @@
 #include <string>
 #include <boost/program_options.hpp>
 
-#include "config.h"
-#include "date.h"
-#include "cli.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/cli.h"
 #include "sbs-ephemeris/arguments.h"
 
 using namespace sbsearch;

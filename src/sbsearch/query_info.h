@@ -11,10 +11,10 @@
 #include <s2/s2polygon.h>
 #include <s2/s2point.h>
 
-#include "found.h"
-#include "observation.h"
-#include "vertices.h"
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/found.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/vertices.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::array;

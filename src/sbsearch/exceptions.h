@@ -3,7 +3,7 @@
 
 #include <stdexcept>
 #include <iostream>
-#include "logging.h"
+#include "sbsearch/logging.h"
 
 namespace sbsearch
 {

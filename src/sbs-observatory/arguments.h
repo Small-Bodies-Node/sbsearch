@@ -3,9 +3,9 @@
 
 #include <string>
 
-#include "cli.h"
-#include "config.h"
-#include "observatory.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/config.h"
+#include "sbsearch/observatory.h"
 
 using namespace sbsearch;
 using namespace sbsearch::cli;

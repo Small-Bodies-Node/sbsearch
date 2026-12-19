@@ -7,10 +7,10 @@
 #include <string_view>
 #include <boost/json.hpp>
 
-#include "exceptions.h"
-#include "json.h"
-#include "orbital_elements.h"
-#include "util/string.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/json.h"
+#include "sbsearch/orbital_elements.h"
+#include "sbsearch/util/string.h"
 
 #define FLOAT_PATTERN R"((?:\d*\.\d\d*|\d+)(?:[eE][+-]?\d+)?)"
 

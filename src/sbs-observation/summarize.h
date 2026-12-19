@@ -2,7 +2,7 @@
 #define SBS_SBSOBSERVATION_SUMMARY_H_
 
 #include "sbs-observation/arguments.h"
-#include "sbsearch.h"
+#include "sbsearch/sbsearch.h"
 
 namespace sbsearch::sbs_observation
 {

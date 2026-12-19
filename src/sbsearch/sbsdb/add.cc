@@ -3,18 +3,18 @@
 #include <unordered_set>
 #include <vector>
 
-#include "date.h"
-#include "exceptions.h"
-#include "found.h"
-#include "moving_target.h"
-#include "observation.h"
-#include "observatory.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/interpolate.h"
-#include "sbsdb/add.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
-#include "sbsdb/verify.h"
+#include "sbsearch/date.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/found.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/observatory.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/interpolate.h"
+#include "sbsearch/sbsdb/add.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
+#include "sbsearch/sbsdb/verify.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::endl;

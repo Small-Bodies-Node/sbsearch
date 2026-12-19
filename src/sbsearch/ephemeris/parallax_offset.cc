@@ -1,9 +1,9 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
-#include "observatory.h"
-#include "vertices.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/parallax_offset.h"
+#include "sbsearch/observatory.h"
+#include "sbsearch/vertices.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/parallax_offset.h"
 
 namespace sbsearch::ephemeris
 {

@@ -1,10 +1,10 @@
 #ifndef SBS_SBSFOUND_SUMMARY_H_
 #define SBS_SBSFOUND_SUMMARY_H_
 
-#include "config.h"
-#include "cli.h"
-#include "moving_target.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/sbsearch.h"
 
 using namespace sbsearch;
 

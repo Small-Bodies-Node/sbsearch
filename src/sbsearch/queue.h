@@ -7,7 +7,7 @@
 #include <queue>
 #include <set>
 
-#include "exceptions.h"
+#include "sbsearch/exceptions.h"
 
 using std::optional;
 

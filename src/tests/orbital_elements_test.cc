@@ -3,10 +3,10 @@
 #include <boost/json.hpp>
 #include <gtest/gtest.h>
 
-#include "config.h"
-#include "exceptions.h"
-#include "json.h"
-#include "orbital_elements.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/json.h"
+#include "sbsearch/orbital_elements.h"
 
 using namespace sbsearch;
 using std::optional;

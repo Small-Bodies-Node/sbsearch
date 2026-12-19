@@ -1,4 +1,4 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <optional>
 #include <sstream>
@@ -6,8 +6,8 @@
 #include <vector>
 #include <gtest/gtest.h>
 
-#include "exceptions.h"
-#include "table.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/table.h"
 
 using std::optional;
 using std::string;

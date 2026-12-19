@@ -1,8 +1,8 @@
 #ifndef SBS_PARALLAX_OFFSET_H_
 #define SBS_PARALLAX_OFFSET_H_
 
-#include "ephemeris/ephemeris.h"
-#include "observatory.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/observatory.h"
 
 namespace sbsearch::ephemeris
 {

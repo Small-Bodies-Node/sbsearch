@@ -1,4 +1,4 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <string>
 #include <vector>
@@ -7,16 +7,16 @@
 #include <s2/s2point.h>
 #include <s2/s2polygon.h>
 
-#include "constants.h"
-#include "exceptions.h"
-#include "indexer.h"
-#include "observation.h"
-#include "polygons.h"
-#include "query_info.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
-#include "vertices.h"
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/constants.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/indexer.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/query_info.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/vertices.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 using sbsearch::make_polygon;
 using sbsearch::ephemeris::Ephemeris;

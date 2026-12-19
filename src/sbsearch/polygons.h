@@ -10,8 +10,8 @@
 #include <vector>
 #include <s2/s2polygon.h>
 
-#include "ephemeris/ephemeris.h"
-#include "observation.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/observation.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::vector;

@@ -6,9 +6,9 @@
 #include <string>
 #include <vector>
 
-#include "cli.h"
-#include "date.h"
-#include "intersection.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/date.h"
+#include "sbsearch/intersection.h"
 
 using namespace sbsearch;
 using namespace sbsearch::cli;

@@ -4,16 +4,16 @@
 #include <vector>
 #include <curl/curl.h>
 
-#include "config.h"
-#include "cli.h"
-#include "json.h"
-#include "logging.h"
-#include "sbsearch.h"
-#include "sbsdb.h"
+#include "sbsearch/config.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/json.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/sbsdb.h"
 #include "sbs-query/arguments.h"
 #include "sbs-query/fixed_target.h"
 #include "sbs-query/moving_target.h"
-#include "util/string.h"
+#include "sbsearch/util/string.h"
 
 using namespace sbsearch;
 using namespace sbsearch::cli;

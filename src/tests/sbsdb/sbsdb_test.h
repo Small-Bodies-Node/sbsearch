@@ -3,7 +3,7 @@
 
 #include <gtest/gtest.h>
 
-#include "sbsdb/postgresql.h"
+#include "sbsearch/sbsdb/postgresql.h"
 
 using namespace sbsearch;
 using namespace sbsearch::sbsdb;

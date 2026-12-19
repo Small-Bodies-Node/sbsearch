@@ -1,14 +1,14 @@
 #ifndef SBSDB_SBSDB_H_
 #define SBSDB_SBSDB_H_
 
-#include "sbsdb/add.h"
-#include "sbsdb/count.h"
-#include "sbsdb/search.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
-#include "sbsdb/remove.h"
-#include "sbsdb/update.h"
-#include "sbsdb/verify.h"
+#include "sbsearch/sbsdb/add.h"
+#include "sbsearch/sbsdb/count.h"
+#include "sbsearch/sbsdb/search.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
+#include "sbsearch/sbsdb/remove.h"
+#include "sbsearch/sbsdb/update.h"
+#include "sbsearch/sbsdb/verify.h"
 
 #define SBSEARCH_DATABASE_VERSION "4.0"
 

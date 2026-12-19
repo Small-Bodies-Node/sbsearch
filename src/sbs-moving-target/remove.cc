@@ -2,13 +2,13 @@
 #include <string>
 #include <vector>
 
-#include "cli.h"
-#include "config.h"
-#include "date.h"
-#include "moving_target.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/moving_target.h"
 #include "sbs-moving-target/remove.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
 
 using namespace sbsearch;
 using sbsearch::SBSearch;

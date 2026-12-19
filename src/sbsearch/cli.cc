@@ -8,11 +8,11 @@
 #include <vector>
 #include <boost/program_options.hpp>
 
-#include "cli.h"
-#include "date.h"
-#include "env.h"
-#include "exceptions.h"
-#include "util/string.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/date.h"
+#include "sbsearch/env.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/util/string.h"
 
 namespace po = boost::program_options;
 using std::cerr;

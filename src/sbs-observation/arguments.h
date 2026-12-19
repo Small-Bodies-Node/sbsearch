@@ -6,8 +6,8 @@
 #include <string>
 #include <vector>
 
-#include "cli.h"
-#include "date.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/date.h"
 
 using namespace sbsearch::cli;
 using std::optional;

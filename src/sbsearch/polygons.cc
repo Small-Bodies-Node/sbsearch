@@ -17,15 +17,15 @@
 #include <s2/s2point.h>
 #include <s2/s2polygon.h>
 
-#include "config.h"
-#include "constants.h"
-#include "exceptions.h"
-#include "logging.h"
-#include "polygons.h"
-#include "vertices.h"
-#include "ephemeris/ephemeris.h"
-#include "util/math.h"
-#include "util/spherical.h"
+#include "sbsearch/config.h"
+#include "sbsearch/constants.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/vertices.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/util/math.h"
+#include "sbsearch/util/spherical.h"
 
 using sbsearch::ephemeris::Ephemeris;
 

@@ -3,15 +3,15 @@
 #include <unordered_set>
 #include <vector>
 
-#include "exceptions.h"
-#include "moving_target.h"
-#include "observation.h"
-#include "sbsdb/add.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
-#include "sbsdb/remove.h"
-#include "sbsdb/update.h"
-#include "sbsdb/verify.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/sbsdb/add.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
+#include "sbsearch/sbsdb/remove.h"
+#include "sbsearch/sbsdb/update.h"
+#include "sbsearch/sbsdb/verify.h"
 
 using std::endl;
 using std::string;

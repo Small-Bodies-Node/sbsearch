@@ -2,8 +2,8 @@
 #include <iostream>
 #include <string>
 
-#include "config.h"
-#include "logging.h"
+#include "sbsearch/config.h"
+#include "sbsearch/logging.h"
 
 using std::cout;
 

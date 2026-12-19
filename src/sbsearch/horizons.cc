@@ -1,4 +1,4 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <algorithm>
 #include <charconv>
@@ -15,15 +15,15 @@
 #include <boost/program_options.hpp>
 #include <curl/curl.h>
 
-#include "cli.h"
-#include "date.h"
-#include "ephemeris/ephemeris.h"
-#include "exceptions.h"
-#include "files.h"
-#include "horizons.h"
-#include "logging.h"
-#include "orbital_elements.h"
-#include "util/string.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/date.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/files.h"
+#include "sbsearch/horizons.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/orbital_elements.h"
+#include "sbsearch/util/string.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::endl;

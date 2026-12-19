@@ -6,9 +6,9 @@
 #include <type_traits>
 #include <vector>
 
-#include "exceptions.h"
-#include "table.h"
-#include "util/string.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/table.h"
+#include "sbsearch/util/string.h"
 
 using std::optional;
 using std::string;

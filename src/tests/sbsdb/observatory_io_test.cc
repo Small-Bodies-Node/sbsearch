@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "./sbsdb_test.h"
-#include "exceptions.h"
-#include "observatory.h"
-#include "sbsdb.h"
+#include "sbsearch/./sbsdb_test.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/observatory.h"
+#include "sbsearch/sbsdb.h"
 
 using namespace sbsearch;
 using namespace sbsearch::sbsdb;

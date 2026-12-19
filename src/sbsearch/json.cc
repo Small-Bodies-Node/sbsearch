@@ -4,10 +4,10 @@
 #include <vector>
 #include <boost/json.hpp>
 
-#include "config.h"
-#include "exceptions.h"
-#include "json.h"
-#include "util/string.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/json.h"
+#include "sbsearch/util/string.h"
 
 using namespace sbsearch;
 using std::string;

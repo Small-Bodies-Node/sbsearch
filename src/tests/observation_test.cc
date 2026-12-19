@@ -11,12 +11,12 @@
 #include <s2/s2region_term_indexer.h>
 #include <gtest/gtest.h>
 
-#include "config.h"
-#include "json.h"
-#include "observation.h"
-#include "polygons.h"
-#include "sbsearch_testing.h"
-#include "vertices.h"
+#include "sbsearch/config.h"
+#include "sbsearch/json.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/sbsearch_testing.h"
+#include "sbsearch/vertices.h"
 
 using sbsearch::Observation;
 using std::string;

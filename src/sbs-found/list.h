@@ -4,11 +4,11 @@
 #include <string>
 #include <vector>
 
-#include "config.h"
-#include "cli.h"
-#include "found.h"
-#include "moving_target.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/found.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/sbsearch.h"
 
 using std::string;
 using std::vector;

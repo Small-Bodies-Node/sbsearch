@@ -5,15 +5,15 @@
 #include <s2/s2latlng.h>
 #include <s2/s2point.h>
 
-#include "config.h"
-#include "date.h"
-#include "observation.h"
-#include "progress_widgets.h"
-#include "sbsearch.h"
-#include "sbsdb/postgresql.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/progress_widgets.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/sbsdb/postgresql.h"
 #include "sbs-query/arguments.h"
 #include "sbs-query/fixed_target.h"
-#include "util/string.h"
+#include "sbsearch/util/string.h"
 
 namespace sbsearch::sbs_query::fixed_target
 {

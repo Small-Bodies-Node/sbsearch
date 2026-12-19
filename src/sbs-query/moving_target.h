@@ -2,10 +2,10 @@
 #define SBS_SBSQUERY_MOVING_TARGET_H_
 
 #include <string>
-#include "config.h"
-#include "found.h"
-#include "observation.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/found.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/sbsearch.h"
 #include "sbs-query/arguments.h"
 
 using namespace sbsearch;

@@ -1,10 +1,10 @@
 #ifndef SBS_SBSEPHEMERIS_INTERPOLATE_H_
 #define SBS_SBSEPHEMERIS_INTERPOLATE_H_
 
-#include "config.h"
-#include "date.h"
-#include "ephemeris/ephemeris.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/sbsearch.h"
 
 using namespace sbsearch;
 using sbsearch::ephemeris::Ephemeris;

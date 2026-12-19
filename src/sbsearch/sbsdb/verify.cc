@@ -1,10 +1,10 @@
 #include <string_view>
 
-#include "exceptions.h"
-#include "moving_target.h"
-#include "observation.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
 
 using std::endl;
 using std::string_view;

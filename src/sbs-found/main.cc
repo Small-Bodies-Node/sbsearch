@@ -4,14 +4,14 @@
 #include <boost/json.hpp>
 #include <boost/program_options.hpp>
 
-#include "config.h"
-#include "date.h"
-#include "logging.h"
-#include "moving_target.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
-#include "cli.h"
-#include "table.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/table.h"
 #include "sbs-found/arguments.h"
 #include "sbs-found/list.h"
 #include "sbs-found/remove.h"

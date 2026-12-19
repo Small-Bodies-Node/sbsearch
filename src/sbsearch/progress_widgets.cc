@@ -6,9 +6,9 @@
 #include <string>
 #include <string_view>
 
-#include "config.h"
-#include "exceptions.h"
-#include "progress_widgets.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/progress_widgets.h"
 
 namespace sbsearch
 {

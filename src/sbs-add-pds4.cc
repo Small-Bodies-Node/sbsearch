@@ -4,13 +4,13 @@
 #include <string>
 #include <libxml++/libxml++.h>
 
-#include "config.h"
-#include "env.h"
-#include "logging.h"
-#include "observation.h"
-#include "progress_widgets.h"
-#include "sbsearch.h"
-#include "sbsdb/postgresql.h"
+#include "sbsearch/config.h"
+#include "sbsearch/env.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/progress_widgets.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/sbsdb/postgresql.h"
 
 #define TESTING false
 

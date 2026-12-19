@@ -1,11 +1,11 @@
 #ifndef SBS_SBSEPHEMERIS_ADD_H_
 #define SBS_SBSEPHEMERIS_ADD_H_
 
-#include "config.h"
-#include "date.h"
-#include "moving_target.h"
-#include "sbsearch.h"
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 #include "sbs-ephemeris/arguments.h"
 
 using namespace sbsearch;

@@ -2,8 +2,8 @@
 #include <string>
 #include <s2/s2latlng.h>
 
-#include "constants.h"
-#include "observatory.h"
+#include "sbsearch/constants.h"
+#include "sbsearch/observatory.h"
 #include "sofa/sofa.h"
 
 using std::atan2;

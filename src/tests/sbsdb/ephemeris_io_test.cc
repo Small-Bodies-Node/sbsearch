@@ -1,10 +1,10 @@
 #include <gtest/gtest.h>
 
-#include "sbsdb.h"
-#include "exceptions.h"
-#include "moving_target.h"
-#include "ephemeris/ephemeris.h"
-#include "./sbsdb_test.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/./sbsdb_test.h"
 
 using namespace sbsearch::sbsdb;
 using sbsearch::ephemeris::Ephemeris;

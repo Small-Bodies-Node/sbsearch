@@ -1,8 +1,8 @@
 #ifndef SBS_SBSEPHEMERIS_CLEAN_CACHE_H_
 #define SBS_SBSEPHEMERIS_CLEAN_CACHE_H_
 
-#include "config.h"
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/config.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 #include "sbs-ephemeris/arguments.h"
 
 using namespace sbsearch;

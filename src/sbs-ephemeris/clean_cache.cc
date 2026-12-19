@@ -3,8 +3,8 @@
 #include <filesystem>
 #include <string>
 
-#include "cli.h"
-#include "files.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/files.h"
 
 using namespace sbsearch;
 using namespace std::chrono_literals;

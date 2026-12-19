@@ -1,6 +1,6 @@
-#include "observation.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
 
 using sbsearch::sbsdb::Postgresql;
 

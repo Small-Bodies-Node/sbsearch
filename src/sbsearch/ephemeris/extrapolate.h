@@ -1,7 +1,7 @@
 #ifndef SBS_EPHEMERIS_EXTRAPOLATE_H_
 #define SBS_EPHEMERIS_EXTRAPOLATE_H_
 
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 namespace sbsearch::ephemeris
 {

@@ -6,7 +6,7 @@
 #include <vector>
 #include <gsl/gsl_interp.h>
 
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::optional;

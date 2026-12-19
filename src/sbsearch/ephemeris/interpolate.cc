@@ -3,13 +3,13 @@
 #include <valarray>
 #include <vector>
 
-#include "config.h"
-#include "exceptions.h"
-#include "vertices.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/interpolate.h"
-#include "util/math.h"
-#include "util/optional.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/vertices.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/interpolate.h"
+#include "sbsearch/util/math.h"
+#include "sbsearch/util/optional.h"
 
 using std::cerr;
 using std::endl;

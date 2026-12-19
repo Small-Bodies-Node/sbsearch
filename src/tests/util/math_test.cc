@@ -1,4 +1,4 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <algorithm>
 #include <cmath>
@@ -6,7 +6,7 @@
 #include <vector>
 #include <gtest/gtest.h>
 
-#include "util/math.h"
+#include "sbsearch/util/math.h"
 
 using std::vector;
 

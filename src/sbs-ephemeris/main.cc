@@ -3,12 +3,12 @@
 #include <vector>
 #include <curl/curl.h>
 
-#include "config.h"
-#include "ephemeris/ephemeris.h"
-#include "logging.h"
-#include "sbsearch.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
+#include "sbsearch/config.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
 #include "sbs-ephemeris/add.h"
 #include "sbs-ephemeris/arguments.h"
 #include "sbs-ephemeris/get.h"

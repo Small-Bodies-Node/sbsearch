@@ -1,8 +1,8 @@
 #include <cmath>
 #include <gtest/gtest.h>
 
-#include "constants.h"
-#include "util/spherical.h"
+#include "sbsearch/constants.h"
+#include "sbsearch/util/spherical.h"
 
 #define Deg(a) S1Angle::Degrees(a)
 

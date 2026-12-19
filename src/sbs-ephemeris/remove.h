@@ -1,8 +1,8 @@
 #ifndef SBS_SBSEPHEMERIS_REMOVE_H_
 #define SBS_SBSEPHEMERIS_REMOVE_H_
 
-#include "config.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/sbsearch.h"
 #include "sbs-ephemeris/arguments.h"
 
 using namespace sbsearch;

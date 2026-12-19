@@ -1,11 +1,11 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <set>
 #include <string>
 #include <vector>
 #include <gtest/gtest.h>
 
-#include "moving_target.h"
+#include "sbsearch/moving_target.h"
 
 using std::set;
 using std::string;

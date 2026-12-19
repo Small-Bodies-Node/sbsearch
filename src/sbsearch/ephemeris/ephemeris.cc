@@ -5,15 +5,15 @@
 #include <vector>
 #include <boost/json.hpp>
 
-#include "config.h"
-#include "date.h"
-#include "exceptions.h"
-#include "json.h"
-#include "moving_target.h"
-#include "table.h"
-#include "vertices.h"
-#include "ephemeris/ephemeris.h"
-#include "util/math.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/json.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/table.h"
+#include "sbsearch/vertices.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/util/math.h"
 
 using namespace sbsearch::table;
 

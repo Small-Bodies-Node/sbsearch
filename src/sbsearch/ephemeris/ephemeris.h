@@ -14,10 +14,10 @@
 #include <s2/s2region_term_indexer.h>
 #include <s2/s2region_union.h>
 
-#include "config.h"
-#include "date.h"
-#include "moving_target.h"
-#include "observatory.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observatory.h"
 
 using std::optional;
 using std::string;

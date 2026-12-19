@@ -3,11 +3,11 @@
 
 #include <string>
 
-#include "config.h"
-#include "date.h"
-#include "ephemeris/ephemeris.h"
-#include "moving_target.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/sbsearch.h"
 #include "sbs-ephemeris/arguments.h"
 
 using namespace sbsearch;

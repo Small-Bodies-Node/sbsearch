@@ -2,10 +2,10 @@
 #include <optional>
 #include <gtest/gtest.h>
 
-#include "observation.h"
-#include "sbsdb/add.h"
-#include "sbsdb/search.h"
-#include "./sbsdb_test.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/sbsdb/add.h"
+#include "sbsearch/sbsdb/search.h"
+#include "sbsearch/./sbsdb_test.h"
 
 using namespace sbsearch;
 using namespace sbsearch::sbsdb;

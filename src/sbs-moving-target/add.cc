@@ -2,12 +2,12 @@
 #include <string>
 #include <vector>
 
-#include "config.h"
-#include "logging.h"
-#include "moving_target.h"
+#include "sbsearch/config.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/moving_target.h"
 #include "sbs-moving-target/add.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
 
 using sbsearch::SBSearch;
 using std::cerr;

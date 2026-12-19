@@ -8,14 +8,14 @@
 #include <s2/s2polygon.h>
 #include <s2/s2point.h>
 
-#include "cli.h"
-#include "indexer.h"
-#include "logging.h"
-#include "observation.h"
-#include "polygons.h"
-#include "query_info.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/indexer.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/query_info.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
 
 using sbsearch::sbsdb::Postgresql;
 using std::endl;
