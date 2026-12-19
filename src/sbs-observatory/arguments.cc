@@ -2,8 +2,8 @@
 #include <string>
 #include <boost/program_options.hpp>
 
-#include "cli.h"
-#include "config.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/config.h"
 #include "sbs-observatory/arguments.h"
 
 using namespace sbsearch;

@@ -3,8 +3,8 @@
 
 #include <string_view>
 
-#include "moving_target.h"
-#include "observation.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observation.h"
 
 using std::string_view;
 

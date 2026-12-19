@@ -2,9 +2,9 @@
 #define SBS_SBSQUERY_FIXED_TARGET_H_
 
 #include <string>
-#include "config.h"
-#include "observation.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/sbsearch.h"
 #include "sbs-query/arguments.h"
 
 using namespace sbsearch;

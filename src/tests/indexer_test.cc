@@ -4,13 +4,13 @@
 #include <gtest/gtest.h>
 #include <s2/s2polygon.h>
 
-#include "constants.h"
-#include "indexer.h"
-#include "moving_target.h"
-#include "observation.h"
-#include "polygons.h"
-#include "vertices.h"
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/constants.h"
+#include "sbsearch/indexer.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/vertices.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 using sbsearch::Indexer;
 using sbsearch::ephemeris::Ephemeris;

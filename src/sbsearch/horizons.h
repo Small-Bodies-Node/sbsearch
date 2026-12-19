@@ -8,10 +8,10 @@
 #include <boost/program_options.hpp>
 #include <curl/curl.h>
 
-#include "date.h"
-#include "ephemeris/ephemeris.h"
-#include "moving_target.h"
-#include "orbital_elements.h"
+#include "sbsearch/date.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/orbital_elements.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::string;

@@ -7,12 +7,12 @@
 #include <string>
 #include <vector>
 
-#include "config.h"
-#include "exceptions.h"
-#include "json.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/interpolate.h"
-#include "observation.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/json.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/interpolate.h"
+#include "sbsearch/observation.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::optional;

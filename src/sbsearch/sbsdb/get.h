@@ -6,12 +6,12 @@
 #include <utility>
 #include <vector>
 
-#include "found.h"
-#include "indexer.h"
-#include "observation.h"
-#include "observatory.h"
-#include "moving_target.h"
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/found.h"
+#include "sbsearch/indexer.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/observatory.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::vector;

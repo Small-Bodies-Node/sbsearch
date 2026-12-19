@@ -1,9 +1,9 @@
 #ifndef SBS_SBSCONFIGURE_ARGUMENTS_H_
 #define SBS_SBSCONFIGURE_ARGUMENTS_H_
 
-#include "config.h"
-#include "indexer.h"
-#include "cli.h"
+#include "sbsearch/config.h"
+#include "sbsearch/indexer.h"
+#include "sbsearch/cli.h"
 
 using namespace sbsearch;
 using namespace sbsearch::cli;

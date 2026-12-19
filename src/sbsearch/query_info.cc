@@ -9,14 +9,14 @@
 #include <s2/s2polygon.h>
 #include <s2/s2point.h>
 
-#include "config.h"
-#include "found.h"
-#include "json.h"
-#include "query_info.h"
-#include "observation.h"
-#include "polygons.h"
-#include "vertices.h"
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/config.h"
+#include "sbsearch/found.h"
+#include "sbsearch/json.h"
+#include "sbsearch/query_info.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/vertices.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::set;

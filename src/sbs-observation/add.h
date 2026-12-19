@@ -5,9 +5,9 @@
 #include <utility>
 #include <boost/json.hpp>
 
-#include "csv.h"
-#include "observation.h"
-#include "sbsearch.h"
+#include "sbsearch/csv.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/sbsearch.h"
 #include "sbs-observation/arguments.h"
 
 namespace sbsearch::sbs_observation

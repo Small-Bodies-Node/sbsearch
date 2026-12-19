@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "./sbsdb_test.h"
-#include "sbsdb/get.h"
-#include "sbsdb/update.h"
-#include "indexer.h"
+#include "sbsearch/./sbsdb_test.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/update.h"
+#include "sbsearch/indexer.h"
 
 using namespace sbsearch;
 using namespace sbsearch::sbsdb;

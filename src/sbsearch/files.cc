@@ -9,10 +9,10 @@
 #include <string_view>
 #include <openssl/evp.h>
 
-#include "config.h"
-#include "exceptions.h"
-#include "files.h"
-#include "logging.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/files.h"
+#include "sbsearch/logging.h"
 
 using std::string;
 using std::string_view;

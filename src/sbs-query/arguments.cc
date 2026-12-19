@@ -3,8 +3,8 @@
 #include <vector>
 #include <boost/program_options.hpp>
 
-#include "config.h"
-#include "date.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
 #include "sbs-query/arguments.h"
 
 using namespace sbsearch;

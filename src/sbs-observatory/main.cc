@@ -2,14 +2,14 @@
 #include <string>
 #include <boost/program_options.hpp>
 
-#include "config.h"
-#include "logging.h"
-#include "observatory.h"
-#include "sbsearch.h"
-#include "sbsdb/add.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
-#include "sbsdb/remove.h"
+#include "sbsearch/config.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/observatory.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/sbsdb/add.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
+#include "sbsearch/sbsdb/remove.h"
 #include "sbs-observatory/arguments.h"
 #include "sbs-observatory/list.h"
 

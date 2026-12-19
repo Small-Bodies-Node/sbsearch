@@ -1,4 +1,4 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <chrono>
 #include <cmath>
@@ -7,22 +7,22 @@
 #include <random>
 #include <string>
 #include <vector>
-#include "s2/s1angle.h"
-#include "s2/s2point.h"
-#include "s2/s2latlng.h"
+#include "sbsearch/s2/s1angle.h"
+#include "sbsearch/s2/s2point.h"
+#include "sbsearch/s2/s2latlng.h"
 
-#include "date.h"
-#include "horizons.h"
-#include "indexer.h"
-#include "found.h"
-#include "logging.h"
-#include "moving_target.h"
-#include "observation.h"
-#include "sbsearch.h"
-#include "sbsdb.h"
-#include "test_db.h"
-#include "ephemeris/ephemeris.h"
-#include "polygons.h"
+#include "sbsearch/date.h"
+#include "sbsearch/horizons.h"
+#include "sbsearch/indexer.h"
+#include "sbsearch/found.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/test_db.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/polygons.h"
 
 #define N_COMETS 3
 #define FIXED_SEARCH true

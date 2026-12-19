@@ -1,8 +1,8 @@
 #include <string>
 
-#include "moving_target.h"
-#include "sbsdb/count.h"
-#include "sbsdb/postgresql.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/sbsdb/count.h"
+#include "sbsearch/sbsdb/postgresql.h"
 
 using std::string;
 

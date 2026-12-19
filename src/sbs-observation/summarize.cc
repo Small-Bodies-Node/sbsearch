@@ -3,13 +3,13 @@
 #include <string>
 #include <vector>
 
-#include "date.h"
-#include "logging.h"
-#include "progress_widgets.h"
-#include "sbsearch.h"
-#include "sbsdb/count.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
+#include "sbsearch/date.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/progress_widgets.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/sbsdb/count.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
 #include "sbs-observation/arguments.h"
 #include "sbs-observation/summarize.h"
 

@@ -4,13 +4,13 @@
 #include <vector>
 #include <boost/json.hpp>
 
-#include "config.h"
-#include "cli.h"
-#include "found.h"
-#include "json.h"
-#include "moving_target.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/found.h"
+#include "sbsearch/json.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
 #include "sbs-found/filter_sources.h"
 #include "sbs-found/list.h"
 

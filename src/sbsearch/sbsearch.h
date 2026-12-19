@@ -9,18 +9,18 @@
 #include <s2/s2point.h>
 #include <s2/s2polygon.h>
 
-#include "config.h"
-#include "exceptions.h"
-#include "found.h"
-#include "logging.h"
-#include "indexer.h"
-#include "intersection.h"
-#include "observation.h"
-#include "observatory.h"
-#include "query_info.h"
-#include "queue.h"
-#include "ephemeris/ephemeris.h"
-#include "sbsdb/search.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/found.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/indexer.h"
+#include "sbsearch/intersection.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/observatory.h"
+#include "sbsearch/query_info.h"
+#include "sbsearch/queue.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/sbsdb/search.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::optional;

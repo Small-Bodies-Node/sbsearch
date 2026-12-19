@@ -1,4 +1,4 @@
-#include "sbsearch_testing.h"
+#include "sbsearch/sbsearch_testing.h"
 
 #include <algorithm>
 #include <functional>

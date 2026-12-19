@@ -10,12 +10,12 @@
 #include <vector>
 #include <pqxx/pqxx>
 
-#include "exceptions.h"
-#include "found.h"
-#include "moving_target.h"
-#include "observation.h"
-#include "ephemeris/ephemeris.h"
-#include "util/string.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/found.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/util/string.h"
 
 using namespace sbsearch;
 using sbsearch::ephemeris::Ephemeris;

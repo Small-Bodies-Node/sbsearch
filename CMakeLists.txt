@@ -75,17 +75,7 @@ set(CMAKE_CXX_OUTPUT_EXTENSION_REPLACE ON)
 
 set(CONFIG_H "${CMAKE_CURRENT_BINARY_DIR}/sbsearch/config.h")
 
-# add_custom_target(version
-#     OUTPUT "${CONFIG_H}"
-#     ${CMAKE_COMMAND} -D SRC=${CMAKE_SOURCE_DIR}/src/sbsearch/config.h.in
-#                      -D DST=${CONFIG_H}
-#                      -P ${CMAKE_SOURCE_DIR}/GenerateVersion.cmake
-#     DEPENDS
-#         ${CMAKE_CURRENT_SOURCE_DIR}/src/sbsearch/config.h.in
-#         ${CMAKE_CURRENT_SOURCE_DIR}/GenerateVersion.cmake
-#     VERBATIM
-# )
-
+# get version number from git
 include(${CMAKE_SOURCE_DIR}/GenerateVersion.cmake)
 
 configure_file(

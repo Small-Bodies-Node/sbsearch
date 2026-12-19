@@ -36,14 +36,14 @@ magLim - mag - 5-sigma limiting magnitude
 #include <string>
 #include <boost/json.hpp>
 
-#include "csv.h"
-#include "logging.h"
-#include "observation.h"
-#include "progress_widgets.h"
-#include "sbsearch.h"
-#include "sbsdb/postgresql.h"
+#include "sbsearch/csv.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/progress_widgets.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/sbsdb/postgresql.h"
 #include "sofa/sofa.h"
-#include "util/string.h"
+#include "sbsearch/util/string.h"
 
 #define TESTING false
 

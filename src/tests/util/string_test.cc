@@ -6,9 +6,9 @@
 #include <s2/s2latlng_rect.h>
 #include <s2/s2point.h>
 
-#include "config.h"
-#include "exceptions.h"
-#include "util/string.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/util/string.h"
 
 using std::string;
 using std::string_view;

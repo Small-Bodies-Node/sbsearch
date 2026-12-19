@@ -2,16 +2,16 @@
 #include <string>
 #include <vector>
 
-#include "config.h"
-#include "constants.h"
-#include "env.h"
-#include "exceptions.h"
-#include "indexer.h"
-#include "logging.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/constants.h"
+#include "sbsearch/env.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/indexer.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/sbsearch.h"
 #include "sbs-configure/arguments.h"
-#include "sbsdb/postgresql.h"
-#include "cli.h"
+#include "sbsearch/sbsdb/postgresql.h"
+#include "sbsearch/cli.h"
 
 using namespace sbsearch;
 using namespace sbsearch::cli;

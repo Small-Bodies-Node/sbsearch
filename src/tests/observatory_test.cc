@@ -2,13 +2,13 @@
 #include <gtest/gtest.h>
 #include <s2/s2latlng.h>
 
-#include "config.h"
-#include "constants.h"
-#include "moving_target.h"
-#include "observatory.h"
-#include "vertices.h"
-#include "ephemeris/ephemeris.h"
-#include "util/string.h"
+#include "sbsearch/config.h"
+#include "sbsearch/constants.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observatory.h"
+#include "sbsearch/vertices.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/util/string.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::string;

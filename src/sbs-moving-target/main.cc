@@ -3,19 +3,19 @@
 #include <vector>
 #include <boost/program_options.hpp>
 
-#include "config.h"
-#include "date.h"
-#include "logging.h"
-#include "moving_target.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/moving_target.h"
 #include "sbs-moving-target/arguments.h"
 #include "sbs-moving-target/add.h"
 #include "sbs-moving-target/list.h"
 #include "sbs-moving-target/remove.h"
 #include "sbs-moving-target/summarize.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
-#include "table.h"
-#include "util/string.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/table.h"
+#include "sbsearch/util/string.h"
 
 using namespace sbsearch;
 using namespace sbsearch::table;

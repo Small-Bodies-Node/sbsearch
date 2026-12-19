@@ -3,7 +3,7 @@
 
 #include <string>
 
-#include "moving_target.h"
+#include "sbsearch/moving_target.h"
 
 using std::string;
 

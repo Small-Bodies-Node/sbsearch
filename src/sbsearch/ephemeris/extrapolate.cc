@@ -1,10 +1,10 @@
 #include <s2/s2edge_distances.h>
 
-#include "config.h"
-#include "vertices.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/extrapolate.h"
-#include "util/math.h"
+#include "sbsearch/config.h"
+#include "sbsearch/vertices.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/extrapolate.h"
+#include "sbsearch/util/math.h"
 
 namespace sbsearch::ephemeris
 {

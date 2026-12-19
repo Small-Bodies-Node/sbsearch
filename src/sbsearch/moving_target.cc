@@ -4,12 +4,12 @@
 #include <string_view>
 #include <vector>
 
-#include "config.h"
-#include "exceptions.h"
-#include "json.h"
-#include "moving_target.h"
-#include "orbital_elements.h"
-#include "util/string.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/json.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/orbital_elements.h"
+#include "sbsearch/util/string.h"
 
 using std::optional;
 using std::string;

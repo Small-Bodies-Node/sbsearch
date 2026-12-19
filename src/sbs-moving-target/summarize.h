@@ -3,9 +3,9 @@
 
 #include <optional>
 
-#include "config.h"
-#include "date.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/sbsearch.h"
 
 using namespace sbsearch;
 

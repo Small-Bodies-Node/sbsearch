@@ -4,13 +4,13 @@
 #include <s2/s2polygon.h>
 #include <s2/s2builderutil_s2polygon_layer.h>
 
-#include "config.h"
-#include "intersection.h"
-#include "observation.h"
-#include "polygons.h"
-#include "polyline.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/subsample.h"
+#include "sbsearch/config.h"
+#include "sbsearch/intersection.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/polyline.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/subsample.h"
 
 using namespace sbsearch;
 

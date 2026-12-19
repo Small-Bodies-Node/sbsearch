@@ -2,13 +2,13 @@
 #include <string>
 #include <string_view>
 
-#include "config.h"
-#include "logging.h"
-#include "observatory.h"
-#include "sbsearch.h"
-#include "table.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
+#include "sbsearch/config.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/observatory.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/table.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
 #include "sbs-observatory/list.h"
 
 using namespace sbsearch;

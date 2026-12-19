@@ -1,4 +1,4 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <cstdlib>
 #include <iostream>
@@ -6,22 +6,22 @@
 #include <string>
 #include <stdexcept>
 
-#include "s2/s1angle.h"
-#include "s2/s2latlng.h"
-#include "s2/s2latlng_rect.h"
+#include "sbsearch/s2/s1angle.h"
+#include "sbsearch/s2/s2latlng.h"
+#include "sbsearch/s2/s2latlng_rect.h"
 
-#include "exceptions.h"
-#include "indexer.h"
-#include "logging.h"
-#include "observation.h"
-#include "observatory.h"
-#include "progress_widgets.h"
-#include "sbsearch.h"
-#include "sbsdb/add.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
-#include "test_db.h"
-#include "util/string.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/indexer.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/observatory.h"
+#include "sbsearch/progress_widgets.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/sbsdb/add.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
+#include "sbsearch/test_db.h"
+#include "sbsearch/util/string.h"
 
 using namespace sbsearch;
 using std::cerr;

@@ -19,11 +19,11 @@
 #include <s2/s2point.h>
 #include <s2/s2polygon.h>
 
-#include "config.h"
-#include "constants.h"
-#include "logging.h"
-#include "polygons.h"
-#include "spherical.h"
+#include "sbsearch/config.h"
+#include "sbsearch/constants.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/util/spherical.h"
 #include "sofa/sofa.h"
 
 using std::atan2;

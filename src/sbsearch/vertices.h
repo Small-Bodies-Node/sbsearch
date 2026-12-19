@@ -9,7 +9,7 @@
 #include <s2/s2point.h>
 #include <s2/s2polygon.h>
 
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::string;

@@ -5,8 +5,8 @@
 #include <string_view>
 #include <vector>
 
-#include "config.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/sbsearch.h"
 
 using namespace sbsearch;
 

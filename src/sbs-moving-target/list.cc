@@ -2,13 +2,13 @@
 #include <string>
 #include <vector>
 
-#include "config.h"
-#include "moving_target.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
-#include "table.h"
+#include "sbsearch/config.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/table.h"
 #include "sbs-moving-target/list.h"
-#include "util/string.h"
+#include "sbsearch/util/string.h"
 
 using namespace sbsearch;
 using namespace sbsearch::table;

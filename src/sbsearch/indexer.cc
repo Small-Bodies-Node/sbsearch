@@ -1,4 +1,4 @@
-#include "indexer.h"
+#include "sbsearch/indexer.h"
 
 #include <set>
 #include <string>
@@ -8,9 +8,9 @@
 #include <s2/s2lax_polyline_shape.h>
 #include <s2/s2point_vector_shape.h>
 
-#include "ephemeris/ephemeris.h"
-#include "observation.h"
-#include "polygons.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/polygons.h"
 
 using sbsearch::Indexer;
 using sbsearch::ephemeris::Ephemeris;

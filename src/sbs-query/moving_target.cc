@@ -5,21 +5,21 @@
 #include <vector>
 #include <boost/json.hpp>
 
-#include "config.h"
-#include "date.h"
-#include "files.h"
-#include "horizons.h"
-#include "logging.h"
-#include "moving_target.h"
-#include "progress_widgets.h"
-#include "queue.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/split.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/files.h"
+#include "sbsearch/horizons.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/progress_widgets.h"
+#include "sbsearch/queue.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/split.h"
+#include "sbsearch/sbsearch.h"
 #include "sbs-ephemeris/get.h"
 #include "sbs-query/moving_target.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
 
 using namespace sbsearch;
 using std::cerr;

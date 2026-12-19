@@ -2,13 +2,13 @@
 #include <string>
 #include <pqxx/pqxx>
 
-#include "config.h"
-#include "exceptions.h"
-#include "logging.h"
-#include "observation.h"
-#include "ephemeris/ephemeris.h"
-#include "sbsdb/postgresql.h"
-#include "util/string.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/sbsdb/postgresql.h"
+#include "sbsearch/util/string.h"
 
 using std::endl;
 

@@ -6,10 +6,10 @@
 #include <vector>
 #include <boost/program_options.hpp>
 
-#include "date.h"
-#include "ephemeris/ephemeris.h"
-#include "env.h"
-#include "sbsearch.h"
+#include "sbsearch/date.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/env.h"
+#include "sbsearch/sbsearch.h"
 #include "sofa/sofa.h"
 
 namespace po = boost::program_options;

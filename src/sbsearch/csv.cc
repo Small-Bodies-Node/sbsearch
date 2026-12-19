@@ -4,10 +4,10 @@
 #include <string>
 #include <vector>
 
-#include "csv.h"
-#include "exceptions.h"
-#include "observation.h"
-#include "util/string.h"
+#include "sbsearch/csv.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/util/string.h"
 
 using sbsearch::util::strip;
 using std::string;

@@ -8,10 +8,10 @@
 #include <vector>
 #include <boost/program_options.hpp>
 
-#include "config.h"
-#include "exceptions.h"
-#include "date.h"
-#include "util/string.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/date.h"
+#include "sbsearch/util/string.h"
 #include "sofa/sofa.h"
 
 using std::string;

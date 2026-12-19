@@ -1,9 +1,9 @@
 #include <algorithm>
 
-#include "config.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/interpolate.h"
-#include "ephemeris/subsample.h"
+#include "sbsearch/config.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/interpolate.h"
+#include "sbsearch/ephemeris/subsample.h"
 
 namespace sbsearch::ephemeris
 {

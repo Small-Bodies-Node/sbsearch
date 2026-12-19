@@ -1,9 +1,9 @@
 #include <mutex>
 #include <shared_mutex>
 
-#include "ephemeris/safe_sampler.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/subsample.h"
+#include "sbsearch/ephemeris/safe_sampler.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/subsample.h"
 
 namespace sbsearch::ephemeris
 {

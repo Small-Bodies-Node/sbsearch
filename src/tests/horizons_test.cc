@@ -1,4 +1,4 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <chrono>
 #include <filesystem>
@@ -6,11 +6,11 @@
 #include <thread>
 #include <gtest/gtest.h>
 
-#include "date.h"
-#include "files.h"
-#include "horizons.h"
-#include "moving_target.h"
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/date.h"
+#include "sbsearch/files.h"
+#include "sbsearch/horizons.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 #include "tests/horizons_test_data.h"
 #include "tests/env.h"
 

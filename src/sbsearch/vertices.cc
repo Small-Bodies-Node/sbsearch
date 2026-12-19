@@ -8,10 +8,10 @@
 #include <s2/s2point.h>
 #include <s2/s2polygon.h>
 
-#include "config.h"
-#include "exceptions.h"
-#include "logging.h"
-#include "util/string.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/util/string.h"
 
 using std::string;
 using std::string_view;

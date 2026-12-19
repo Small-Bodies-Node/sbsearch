@@ -1,4 +1,4 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <algorithm>
 #include <array>
@@ -8,8 +8,8 @@
 #include <gsl/gsl_interp.h>
 #include <s2/s2edge_crosser.h>
 
-#include "util/math.h"
-#include "util/optional.h"
+#include "sbsearch/util/math.h"
+#include "sbsearch/util/optional.h"
 
 #include <iostream>
 #include <iterator>

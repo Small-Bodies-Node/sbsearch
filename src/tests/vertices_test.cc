@@ -1,4 +1,4 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <stdexcept>
 #include <string>
@@ -7,7 +7,7 @@
 #include <s2/s2latlng_rect.h>
 #include <s2/s2point.h>
 
-#include "vertices.h"
+#include "sbsearch/vertices.h"
 
 using std::string;
 using std::vector;

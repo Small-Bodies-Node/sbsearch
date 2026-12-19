@@ -5,7 +5,7 @@
 #include <map>
 #include <string>
 #include <vector>
-#include "observation.h"
+#include "sbsearch/observation.h"
 
 using std::string;
 using std::vector;

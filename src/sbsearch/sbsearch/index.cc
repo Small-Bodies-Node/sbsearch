@@ -8,16 +8,16 @@
 #include <s2/s2polygon.h>
 #include <s2/s2region_term_indexer.h>
 
-#include "cli.h"
-#include "indexer.h"
-#include "logging.h"
-#include "observation.h"
-#include "progress_widgets.h"
-#include "queue.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
-#include "polygons.h"
-#include "vertices.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/indexer.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/progress_widgets.h"
+#include "sbsearch/queue.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/vertices.h"
 
 using sbsearch::sbsdb::Postgresql;
 using std::endl;

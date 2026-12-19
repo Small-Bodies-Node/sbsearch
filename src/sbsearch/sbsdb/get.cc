@@ -6,16 +6,16 @@
 #include <utility>
 #include <vector>
 
-#include "exceptions.h"
-#include "found.h"
-#include "indexer.h"
-#include "moving_target.h"
-#include "observation.h"
-#include "observatory.h"
-#include "ephemeris/ephemeris.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
-#include "sbsdb/verify.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/found.h"
+#include "sbsearch/indexer.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/observatory.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
+#include "sbsearch/sbsdb/verify.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::endl;

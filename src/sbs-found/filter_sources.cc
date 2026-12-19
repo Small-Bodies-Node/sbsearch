@@ -3,8 +3,8 @@
 #include <string>
 #include <vector>
 
-#include "config.h"
-#include "found.h"
+#include "sbsearch/config.h"
+#include "sbsearch/found.h"
 
 using namespace sbsearch;
 

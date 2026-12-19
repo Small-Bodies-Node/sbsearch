@@ -1,11 +1,11 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <sstream>
 #include <string>
 #include <gtest/gtest.h>
 
-#include "date.h"
-#include "exceptions.h"
+#include "sbsearch/date.h"
+#include "sbsearch/exceptions.h"
 
 using std::string;
 

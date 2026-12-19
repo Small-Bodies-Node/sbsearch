@@ -8,8 +8,8 @@
 #include <vector>
 #include <boost/json.hpp>
 
-#include "date.h"
-#include "util/string.h"
+#include "sbsearch/date.h"
+#include "sbsearch/util/string.h"
 
 using std::optional;
 using std::string;

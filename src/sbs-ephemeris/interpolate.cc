@@ -1,10 +1,10 @@
 #include <iostream>
 #include <utility>
 
-#include "config.h"
-#include "date.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/interpolate.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/interpolate.h"
 #include "sbs-ephemeris/interpolate.h"
 
 using namespace sbsearch;

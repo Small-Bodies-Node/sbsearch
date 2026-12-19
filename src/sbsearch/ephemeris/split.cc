@@ -1,8 +1,8 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
-#include "ephemeris/ephemeris.h"
-#include "polyline.h"
-#include "ephemeris/split.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/polyline.h"
+#include "sbsearch/ephemeris/split.h"
 
 namespace sbsearch::ephemeris
 {

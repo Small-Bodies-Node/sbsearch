@@ -1,4 +1,4 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <iterator>
 #include <string>
@@ -6,12 +6,12 @@
 #include <boost/json.hpp>
 #include <gtest/gtest.h>
 
-#include "date.h"
-#include "found.h"
-#include "json.h"
-#include "observation.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/interpolate.h"
+#include "sbsearch/date.h"
+#include "sbsearch/found.h"
+#include "sbsearch/json.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/interpolate.h"
 
 using sbsearch::Observation;
 using sbsearch::ephemeris::Ephemeris;

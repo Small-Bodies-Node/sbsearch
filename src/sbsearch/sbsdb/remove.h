@@ -6,11 +6,11 @@
 #include <string_view>
 #include <vector>
 
-#include "found.h"
-#include "moving_target.h"
-#include "observation.h"
-#include "observatory.h"
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/found.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/observatory.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::string;

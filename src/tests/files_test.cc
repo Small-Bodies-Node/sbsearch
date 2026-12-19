@@ -6,9 +6,9 @@
 #include <string>
 #include <gtest/gtest.h>
 
-#include "config.h"
-#include "files.h"
-#include "logging.h"
+#include "sbsearch/config.h"
+#include "sbsearch/files.h"
+#include "sbsearch/logging.h"
 
 #define DATE_PATTERN "20[0-9][0-9]-[01][0-9]-[0-3][0-9] [012][0-9]:[0-5][0-9]:[0-5][0-9]"
 

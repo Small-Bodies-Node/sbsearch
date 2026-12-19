@@ -5,10 +5,10 @@
 #include <boost/json.hpp>
 #include <boost/system.hpp>
 
-#include "exceptions.h"
-#include "logging.h"
-#include "sbsearch.h"
-#include "sbsdb/postgresql.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/sbsdb/postgresql.h"
 #include "sbs-observation/add.h"
 #include "sbs-observation/arguments.h"
 #include "sbs-observation/summarize.h"

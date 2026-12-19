@@ -2,7 +2,7 @@
 #define SBS_EPHEMERIS_SPLIT_H_
 
 #include <vector>
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 using std::vector;
 

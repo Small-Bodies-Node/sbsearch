@@ -3,9 +3,9 @@
 #include <vector>
 #include <boost/program_options.hpp>
 
-#include "cli.h"
-#include "config.h"
-#include "date.h"
+#include "sbsearch/cli.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
 #include "sbs-moving-target/arguments.h"
 
 using namespace sbsearch;

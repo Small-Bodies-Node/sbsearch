@@ -2,11 +2,11 @@
 #include <string>
 #include <vector>
 
-#include "config.h"
-#include "found.h"
-#include "moving_target.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/found.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
 #include "sbs-found/remove.h"
 
 using namespace sbsearch;

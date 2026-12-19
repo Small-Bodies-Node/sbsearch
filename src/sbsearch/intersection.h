@@ -4,8 +4,8 @@
 #include <optional>
 #include <s2/s2cap.h>
 #include <s2/s2polygon.h>
-#include "observation.h"
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 using sbsearch::ephemeris::Ephemeris;
 

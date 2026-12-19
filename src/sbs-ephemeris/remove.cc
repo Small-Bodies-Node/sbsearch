@@ -5,13 +5,13 @@
 #include <boost/program_options.hpp>
 #include <curl/curl.h>
 
-#include "config.h"
-#include "exceptions.h"
-#include "moving_target.h"
-#include "sbsearch.h"
-#include "sbsdb/get.h"
-#include "sbsdb/postgresql.h"
-#include "sbsdb/remove.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/postgresql.h"
+#include "sbsearch/sbsdb/remove.h"
 #include "sbs-ephemeris/arguments.h"
 
 using namespace sbsearch;

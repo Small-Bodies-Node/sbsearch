@@ -2,8 +2,8 @@
 #include <sstream>
 #include <gtest/gtest.h>
 
-#include "config.h"
-#include "progress_widgets.h"
+#include "sbsearch/config.h"
+#include "sbsearch/progress_widgets.h"
 
 namespace sbsearch::testing
 {

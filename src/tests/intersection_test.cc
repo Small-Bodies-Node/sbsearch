@@ -4,9 +4,9 @@
 #include <s2/s2latlng.h>
 #include <s2/s2polygon.h>
 
-#include "intersection.h"
-#include "polygons.h"
-#include "vertices.h"
+#include "sbsearch/intersection.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/vertices.h"
 
 using std::vector;
 

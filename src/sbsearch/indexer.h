@@ -7,8 +7,8 @@
 #include <s2/s2region_term_indexer.h>
 #include <s2/s2shape_index_buffered_region.h>
 
-#include "ephemeris/ephemeris.h"
-#include "observation.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/observation.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::string;

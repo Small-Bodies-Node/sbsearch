@@ -1,10 +1,10 @@
 #include <string>
 
-#include "exceptions.h"
-#include "observation.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
-#include "ephemeris/ephemeris.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using sbsearch::sbsdb::Postgresql;

@@ -12,9 +12,9 @@
 #include <s2/s2polygon.h>
 #include <s2/s2text_format.h>
 
-#include "config.h"
-#include "polygons.h"
-#include "vertices.h"
+#include "sbsearch/config.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/vertices.h"
 
 using std::ceil;
 using std::floor;

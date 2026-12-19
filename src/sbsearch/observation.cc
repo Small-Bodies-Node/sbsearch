@@ -1,4 +1,4 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <algorithm>
 #include <cinttypes>
@@ -12,14 +12,14 @@
 #include <s2/s2polygon.h>
 #include <s2/s2latlng.h>
 
-#include "date.h"
-#include "json.h"
-#include "observation.h"
-#include "exceptions.h"
-#include "polygons.h"
-#include "table.h"
-#include "vertices.h"
-#include "util/optional.h"
+#include "sbsearch/date.h"
+#include "sbsearch/json.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/table.h"
+#include "sbsearch/vertices.h"
+#include "sbsearch/util/optional.h"
 
 using namespace sbsearch::table;
 using std::string;

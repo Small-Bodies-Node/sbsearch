@@ -8,13 +8,13 @@
 #include <utility>
 #include <vector>
 
-#include "config.h"
-#include "intersection.h"
-#include "logging.h"
-#include "observation.h"
-#include "sbsdb/search.h"
-#include "sbsdb/postgresql.h"
-#include "util/string.h"
+#include "sbsearch/config.h"
+#include "sbsearch/intersection.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/sbsdb/search.h"
+#include "sbsearch/sbsdb/postgresql.h"
+#include "sbsearch/util/string.h"
 
 using namespace std::chrono_literals;
 using std::endl;

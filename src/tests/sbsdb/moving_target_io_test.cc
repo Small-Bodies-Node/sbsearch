@@ -2,12 +2,12 @@
 #include <vector>
 #include <gtest/gtest.h>
 
-#include "./sbsdb_test.h"
-#include "sbsdb.h"
-#include "exceptions.h"
-#include "moving_target.h"
-#include "observation.h"
-#include "observatory.h"
+#include "sbsearch/./sbsdb_test.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/moving_target.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/observatory.h"
 
 using namespace sbsearch;
 using namespace sbsearch::sbsdb;

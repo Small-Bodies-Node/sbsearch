@@ -1,4 +1,4 @@
-#include "config.h"
+#include "sbsearch/config.h"
 
 #include <chrono>
 #include <fstream>
@@ -21,15 +21,15 @@
 #include <s2/s2text_format.h>
 #include <s2/s2region.h>
 
-#include "constants.h"
-#include "intersection.h"
-#include "json.h"
-#include "polygons.h"
-#include "vertices.h"
-#include "ephemeris/ephemeris.h"
-#include "ephemeris/subsample.h"
-#include "util/string.h"
-#include "util/spherical.h"
+#include "sbsearch/constants.h"
+#include "sbsearch/intersection.h"
+#include "sbsearch/json.h"
+#include "sbsearch/polygons.h"
+#include "sbsearch/vertices.h"
+#include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/ephemeris/subsample.h"
+#include "sbsearch/util/string.h"
+#include "sbsearch/util/spherical.h"
 
 using namespace sbsearch;
 using namespace sbsearch::util;

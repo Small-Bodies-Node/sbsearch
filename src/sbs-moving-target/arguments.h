@@ -4,9 +4,9 @@
 #include <string>
 #include <vector>
 
-#include "config.h"
-#include "date.h"
-#include "cli.h"
+#include "sbsearch/config.h"
+#include "sbsearch/date.h"
+#include "sbsearch/cli.h"
 
 using namespace sbsearch;
 using namespace sbsearch::cli;

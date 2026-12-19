@@ -4,15 +4,15 @@
 #include <vector>
 #include <boost/json.hpp>
 
-#include "csv.h"
-#include "logging.h"
-#include "observation.h"
-#include "progress_widgets.h"
-#include "sbsearch.h"
+#include "sbsearch/csv.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/observation.h"
+#include "sbsearch/progress_widgets.h"
+#include "sbsearch/sbsearch.h"
 #include "sbs-observation/add.h"
 #include "sbs-observation/arguments.h"
-#include "sbsdb/postgresql.h"
-#include "util/string.h"
+#include "sbsearch/sbsdb/postgresql.h"
+#include "sbsearch/util/string.h"
 
 using namespace sbsearch::cli;
 using std::cerr;

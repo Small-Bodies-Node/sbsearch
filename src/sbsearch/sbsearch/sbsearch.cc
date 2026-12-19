@@ -2,12 +2,12 @@
 #include <s2/s2cell_id.h>
 #include <s2/s2region_term_indexer.h>
 
-#include "config.h"
-#include "exceptions.h"
-#include "indexer.h"
-#include "logging.h"
-#include "sbsdb.h"
-#include "sbsearch.h"
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
+#include "sbsearch/indexer.h"
+#include "sbsearch/logging.h"
+#include "sbsearch/sbsdb.h"
+#include "sbsearch/sbsearch.h"
 
 using sbsearch::sbsdb::Postgresql;
 using std::string;
