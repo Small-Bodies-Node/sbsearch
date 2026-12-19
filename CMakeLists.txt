@@ -157,7 +157,6 @@ target_sources(sbsearch
         src/ephemeris/split.h
         src/ephemeris/subsample.h
         src/exceptions.h
-        src/expect.h
         src/files.h
         src/found.h
         src/horizons.h
