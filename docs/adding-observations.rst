@@ -11,15 +11,22 @@ When adding many observations, it may be faster to drop the observations indices
 
 If adding many observations over several files, use the `sbs-configure` to drop and rebuild the indices:
 
-$ sbs-configure --drop
-Current index setup:
-  Maximum spatial cells: 8
-  Minimum spatial level: 4 (5.22542 deg)
-  Maximum spatial level: 12 (0.0204118 deg)
+.. code:: bash
 
-Dropping observations indices.
-$ sbs-observations add observations1.csv
-$ sbs-observations add observations2.csv
-$ sbs-observations add observations3.csv
-$ sbs-configure --reindex
+    $ sbs-configure --drop
+    Current index setup:
+      Maximum spatial cells: 8
+      Minimum spatial level: 4 (5.22542 deg)
+      Maximum spatial level: 12 (0.0204118 deg)
+    
+    Dropping observations indices.
+    $ sbs-observations add observations1.csv
+    $ sbs-observations add observations2.csv
+    $ sbs-observations add observations3.csv
+    $ sbs-configure --reindex
 
+
+Adding observations with custom code
+------------------------------------
+
+You might also consider adding observations with custom code, which can be useful for complex data sources, or to avoid formatting the source data twice.  See extras/sbs-add-lsst for an example.
