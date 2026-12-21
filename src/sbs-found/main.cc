@@ -1,7 +1,6 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include <boost/json.hpp>
 #include <boost/program_options.hpp>
 
 #include "sbsearch/config.h"
@@ -20,7 +19,6 @@
 using namespace sbsearch;
 using namespace sbsearch::cli;
 using namespace sbsearch::table;
-namespace json = boost::json;
 
 using std::cerr;
 using std::cout;
