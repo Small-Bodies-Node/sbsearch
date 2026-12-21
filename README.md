@@ -6,66 +6,11 @@ Search for specific small Solar System bodies in astronomical surveys.
 
 v4 is a complete re-write, replacing most Python code with C++. The code is conceptually similar to but incompatible with previous versions.
 
-## Requirements
+## Documentation
 
-- g++
-- Python 3.8+
-- [s2geometry](s2geometry.io)
-- CMake >=3.10
-- Boost (program_options, json, filesystem) >=1.81
-- [Standards of Fundamental Astronomy (SOFA)](http://www.iausofa.org/)
-- libcurl4 (e.g., libcurl4-gnutls-dev)
-- openssl
-- libgtest
-- Cython
-- [SQLAlchemy](https://www.sqlalchemy.org/) 1.3
-- PostgresSQL. A database dialect for SQLAlchemy may also be needed, e.g., psycopg.
-- astropy 4+
-- [astroquery](https://astroquery.readthedocs.io/en/latest/) 0.4.7
-- [sbpy](https://github.com/NASA-Planetary-Science/sbpy) 0.3
-
-Optional packages:
-
-- pytest, coverage, testing.postgresql and submodules for running the tests
-- pytest, coverage, testing.postgresql and submodules for running the tests
-
-## Building
-
-### Single-script build
-
-The script `build_venv.sh` builds S2 and sbsearch within a new virtual environment under the `.venv` directory:
-
-```bash
-BOOST_ROOT=/path/to/boost build_venv.sh
-```
-
-Here, we have specified the path to the Boost root directory. If a specific
-version of python is needed use the `--python` option. To build a development
-environment, use the `--dev` option.
-
-### Manual build
-
-sbsearch and s2geometry should be compiled with the same C++ standard. For
-s2geometry, the `build_s2.sh` script may be used:
-
-```bash
-build_s2.sh /path/to/s2installation
-```
-
-Then compile sbsearch, using the path to the S2 installation (e.g., the same as used in the `_build_s2` script):
-
-```bash
-mkdir build
-cd build
-cmake -DCMAKE_PREFIX_PATH=/path/to/s2installation ..
-make -j$(nproc)
-```
-
-Another possibly useful option is `-DBOOST_ROOT=/path/to/boost`
+See docs/index.rst.
 
 ## Usage
-
-### Survey-specific metadata
 
 `sbsearch` is intended to be used as a software dependency. It is up to the user to add survey specific metadata. A few columns are already defined, e.g., mjd_start, mjd_stop, filter, seeing, airmass, and maglimit. See the `Observation` class in `sbsearch.model.core.py` for all attributes. To add other metadata and survey specific parameters (name, observatory location), subclass the `Observation` object for your survey, and define the necessary attributes. The file `sbsearch.model.example_survey.py` should be used as an example. The [`catch`](https://github.com/Small-Bodies-Node/catch) program may also be referenced as an example.
 `sbsearch` is intended to be used as a software dependency. It is up to the user to add survey specific metadata. A few columns are already defined, e.g., mjd_start, mjd_stop, filter, seeing, airmass, and maglimit. See the `Observation` class in `sbsearch.model.core.py` for all attributes. To add other metadata and survey specific parameters (name, observatory location), subclass the `Observation` object for your survey, and define the necessary attributes. The file `sbsearch.model.example_survey.py` should be used as an example. The [`catch`](https://github.com/Small-Bodies-Node/catch) program may also be referenced as an example.

@@ -5,12 +5,15 @@ Installation
 
 Requirements:
 
-* cmake
+* cmake >=3.22
 * g++
 * libpqxx 7.8+
-* Boost C++
-  - Boost.Json
-  - Boost.Program_options
+* libcurl4
+* openssl
+* libgtest
+* Boost C++ >= 1.81
+    * Boost.Json
+    * Boost.Program_options
 * Python
 * Postgresql
 
