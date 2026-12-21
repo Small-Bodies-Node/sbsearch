@@ -200,7 +200,15 @@ namespace sbsearch
         for (unsigned char i = 0; i < threads(); i++)
         {
             workers[i].join();
-            founds.append(results[i].get());
+            try
+            {
+                founds.append(results[i].get());
+            }
+            catch (const std::exception &e)
+            {
+                cli::message::write(e.what(), console, Logger::error());
+                throw e;
+            }
         }
 
         // save found items to query_info?
