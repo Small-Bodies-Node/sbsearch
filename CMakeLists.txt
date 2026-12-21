@@ -383,20 +383,15 @@ set_target_properties(
 )
 
 ############# Examples
-add_custom_target(examples
-    DEPENDS sbs-add-lsst
+add_executable(add-zchecker
+    extras/add-zchecker.cc
 )
-
-add_executable(sbs-add-lsst
-    src/sbs-add-lsst.cc
-    src/sofa/taiutc.c
-)
-target_link_libraries(sbs-add-lsst
+target_link_libraries(add-zchecker
     ${SBSEARCHLIBS}
 )
 
 set_target_properties(
-    sbs-add-lsst
+    add-zchecker
     PROPERTIES
     EXCLUDE_FROM_ALL TRUE
 )
