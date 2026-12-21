@@ -7,7 +7,7 @@
 #include "sbsearch/ephemeris/ephemeris.h"
 #include "sbsearch/sbsdb/add.h"
 #include "sbsearch/sbsdb/get.h"
-#include "sbsearch/./sbsdb_test.h"
+#include "tests/sbsdb/sbsdb_test.h"
 
 using namespace sbsearch;
 using namespace sbsearch::sbsdb;

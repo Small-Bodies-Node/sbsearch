@@ -2,7 +2,7 @@
 #include <vector>
 #include <gtest/gtest.h>
 
-#include "sbsearch/./sbsdb_test.h"
+#include "tests/sbsdb/sbsdb_test.h"
 #include "sbsearch/sbsdb.h"
 #include "sbsearch/exceptions.h"
 #include "sbsearch/moving_target.h"

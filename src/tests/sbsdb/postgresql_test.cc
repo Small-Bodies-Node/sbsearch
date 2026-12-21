@@ -1,7 +1,7 @@
 #include <optional>
 #include <gtest/gtest.h>
 
-#include "sbsearch/./sbsdb_test.h"
+#include "tests/sbsdb/sbsdb_test.h"
 #include "sbsearch/sbsdb/postgresql.h"
 
 using namespace sbsearch;

@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "sbsearch/./sbsdb_test.h"
+#include "tests/sbsdb/sbsdb_test.h"
 #include "sbsearch/sbsdb/get.h"
 #include "sbsearch/sbsdb/update.h"
 #include "sbsearch/indexer.h"

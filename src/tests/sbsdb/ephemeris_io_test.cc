@@ -4,7 +4,7 @@
 #include "sbsearch/exceptions.h"
 #include "sbsearch/moving_target.h"
 #include "sbsearch/ephemeris/ephemeris.h"
-#include "sbsearch/./sbsdb_test.h"
+#include "tests/sbsdb/sbsdb_test.h"
 
 using namespace sbsearch::sbsdb;
 using sbsearch::ephemeris::Ephemeris;
