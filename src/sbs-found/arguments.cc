@@ -113,7 +113,7 @@ namespace sbsearch::sbs_found
                      << "Remove found results.\n\n"
                      << remove_action << "\n\n"
                      << "* --start and --stop are required"
-                     << "* --source is not supported";
+                     << "* --source is not supported\n";
             }
             else if (args.action == "summarize")
             {

@@ -18,7 +18,8 @@ namespace sbsearch
          * @brief Environment variable manager.
          *
          * Reads parameters from the shell's environment, or from a .env file,
-         * the latter taking precedence.
+         * the shell environment takes precedence.  The current directory and
+         * each parent directory will be searched until the .env is found.
          *
          * Supported variables:
          *   - SBS_DATABASE: the database URL
