@@ -7,7 +7,7 @@
 #include "sbsearch/logging.h"
 #include "sbsearch/progress_widgets.h"
 #include "sbsearch/sbsearch.h"
-#include "sbsearch/sbsdb/count.h"
+#include "sbsearch/sbsdb/bin.h"
 #include "sbsearch/sbsdb/get.h"
 #include "sbsearch/sbsdb/postgresql.h"
 #include "sbs-observation/arguments.h"
@@ -52,27 +52,18 @@ namespace sbsearch::sbs_observation
              << Date(mjd_start).iso() << " to " << Date(mjd_stop).iso()
              << ", " << step << " day step size.\n\n";
 
-        ProgressPercent progress(sources.size() * n_bins);
         for (string_view source : sources)
         {
-            vector<int> count(n_bins, 0);
-            for (int bin = 0; bin < (n_bins - 1); bin++)
-            {
-                count[bin] = sbsdb::count::observations(sbs.db(),
-                                                        source,
-                                                        mjd_start + bin * step,
-                                                        mjd_start + (bin + 1) * step);
-                progress.update();
-                cerr << "    \r";
-                progress.status(false);
-            }
-            cerr << "\r            \n";
-
+            const auto &[edges, count] = sbsdb::bin::observations_by_date(sbs.db(), source, mjd_start, mjd_stop, n_bins);
             string h(n_bins, '-');
-            std::transform(count.begin(), count.end(), h.begin(), [](auto i)
+            std::transform(std::next(count.begin()), std::prev(count.end()), h.begin(), [](auto i)
                            { return (i > 0) ? '+' : '-'; });
 
-            cout << ((source == "") ? "all sources" : source) << "  " << std::accumulate(count.begin(), count.end(), 0) << "  " << h << "\n\n";
+            cout << ((source == "") ? "all sources" : source)
+                 << "  "
+                 << std::accumulate(std::next(count.begin()), std::prev(count.end()), 0)
+                 << "  "
+                 << h << "\n\n";
         }
     }
 
