@@ -115,6 +115,7 @@ target_sources(sbsearch PRIVATE
     src/sbsearch/ephemeris/safe_sampler.cc
     src/sbsearch/ephemeris/subsample.cc
     src/sbsearch/sbsdb/add.cc
+    src/sbsearch/sbsdb/bin.cc
     src/sbsearch/sbsdb/count.cc
     src/sbsearch/sbsdb/get.cc
     src/sbsearch/sbsdb/postgresql.cc
@@ -182,6 +183,7 @@ target_sources(sbsearch
         src/sbsearch/query_info.h
         src/sbsearch/queue.h
         src/sbsearch/sbsdb/add.h
+        src/sbsearch/sbsdb/bin.h
         src/sbsearch/sbsdb/count.h
         src/sbsearch/sbsdb/get.h
         src/sbsearch/sbsdb.h

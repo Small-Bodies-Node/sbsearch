@@ -66,6 +66,19 @@ namespace sbsearch::sbsdb::testing
         EXPECT_EQ(count::observations(&db, "test source", 0, 10), 1);
         EXPECT_EQ(count::observations(&db, "another test source", 0, 10), 1);
 
+        // bin by date
+        auto [edges1, count1] = bin::observations_by_date(&db, 0, 5, 5);
+        vector<double> a = {0, 1, 2, 3, 4, 5};
+        EXPECT_EQ(edges1, a);
+        vector<int> b = {0, 1, 0, 0, 0, 1, 0};
+        EXPECT_EQ(count1, b);
+
+        // only bin "test source"
+        auto [edges2, count2] = bin::observations_by_date(&db, "test source", 0, 5, 5);
+        EXPECT_EQ(edges2, a);
+        vector<int> c = {0, 1, 0, 0, 0, 0, 0};
+        EXPECT_EQ(count2, c);
+
         // remove an observation and try to get it from the database.
         auto ids = obs.observation_ids();
         remove::observations(&db, obs);
