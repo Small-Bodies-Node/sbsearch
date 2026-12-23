@@ -50,7 +50,7 @@ namespace sbsearch::sbs_found
 
         options_description remove_options("Options for remove action");
         remove_options.add_options()(
-            "--force", bool_switch(&args.force), "do not prompt for confirmation");
+            "force", bool_switch(&args.force), "do not prompt for confirmation");
 
         options_description general = get_common_options((CommonArguments *)&args);
 
