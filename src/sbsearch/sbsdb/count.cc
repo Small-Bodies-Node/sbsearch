@@ -40,7 +40,26 @@ namespace sbsearch::sbsdb::count
             mjd_stop);
     };
 
+    /** Postgresql specializations follow */
+
+    template <>
+    int64_t observations(Postgresql *db, const double mjd_start, const double mjd_stop)
+    {
+        return db->get_one<int64_t>(
+            "SELECT COUNT(*) FROM observations WHERE mjd_range <@ numrange($1, $2, '[]')",
+            mjd_start,
+            mjd_stop);
+    }
+
+    template <>
+    int64_t observations(Postgresql *db, string_view source, const double mjd_start, const double mjd_stop)
+    {
+        return db->get_one<int64_t>(
+            "SELECT COUNT(*) FROM observations WHERE source = $1 AND mjd_range <@ numrange($2, $3, '[]')",
+            source,
+            mjd_start,
+            mjd_stop);
+    };
+
     template int64_t ephemeris(Postgresql *, const MovingTarget &, const double, const double);
-    template int64_t observations(Postgresql *, const double, const double);
-    template int64_t observations(Postgresql *, string_view, const double, const double);
 }
