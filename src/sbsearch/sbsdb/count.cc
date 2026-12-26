@@ -84,5 +84,5 @@ namespace sbsearch::sbsdb::count
 
     template int64_t ephemeris(Postgresql *, const MovingTarget &, const double, const double);
     template int64_t observations(Postgresql *, const double, const double, const bool);
-    template int64_t observations(Postgresql *, string_view source const double, const double, const bool);
+    template int64_t observations(Postgresql *, string_view, const double, const double, const bool);
 }

@@ -231,11 +231,6 @@ namespace sbsearch::sbsdb::add
             string range;
             for (auto it = observations_.begin(); it < observations_.end(); it++)
             {
-                range = "[" +
-                        util::dtos(it->mjd_start()) +
-                        "," +
-                        util::dtos(it->mjd_stop()) +
-                        ")";
                 it->mjd_added(Date::now().mjd());
                 int64_t observation_id = db->template get_one<int64_t>(
                     R"(
@@ -245,14 +240,13 @@ namespace sbsearch::sbsdb::add
                             product_id,
                             mjd_start,
                             mjd_stop,
-                            mjd_range,
                             fov,
                             center,
                             terms,
                             meta,
                             mjd_added
                         )
-                        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+                        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
                         RETURNING observation_id
                     )",
                     it->source(),
@@ -260,7 +254,6 @@ namespace sbsearch::sbsdb::add
                     it->product_id(),
                     it->mjd_start(),
                     it->mjd_stop(),
-                    range,
                     it->fov(),
                     it->center(),
                     it->terms(),

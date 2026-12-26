@@ -28,7 +28,7 @@ namespace sbsearch::sbsdb::search
     // temporary database table, and returning the length of the table after
     // searching.
     //
-    // The table is named search_observaitons_results and must be explicitly
+    // The table is named search_observations_results and must be explicitly
     // dropped when no longer needed.  Get the results with results() and this
     // will be done automatically.
     //

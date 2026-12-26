@@ -10,11 +10,16 @@
 #include <s2/s2cell_id.h>
 
 #include "sbsearch/indexer.h"
+#include "sbsearch/progress_widgets.h"
 #include "sbsearch/queue.h"
 #include "sbsearch/sbsearch.h"
 #include "sbsearch/sbsdb/bin.h"
+#include "sbsearch/sbsdb/count.h"
+#include "sbsearch/sbsdb/get.h"
 #include "sbsearch/sbsdb/postgresql.h"
 
+using namespace sbsearch;
+using std::map;
 using std::pair;
 using std::string;
 using std::string_view;
@@ -78,10 +83,10 @@ namespace sbsearch::sbsdb::bin
         options.min_spatial_level(level);
         options.max_spatial_level(level);
 
-        map<string, int> cell_count;
-        auto n = sbsdb::count::observations(&db_, 0, 100000);
+        map<string, int> cells;
+        auto n = sbsdb::count::observations(db, 0, 100000);
         if (n == 0)
-            return cell_count;
+            return cells;
 
         ProgressPercent widget(n);
         widget.status(false);
@@ -111,56 +116,29 @@ namespace sbsearch::sbsdb::bin
                 workers.emplace_back(std::move(task), std::ref(queue), options);
 
             // queue up the next chunk of ids and terms
-            for (auto next : sbsdb::get::all_observations_fov(&db_, chunk, offset))
+            for (auto next : sbsdb::get::all_observations_fov(db, chunk, offset))
                 queue.put(next);
             queue.finish();
 
             // join threads, save results to the database
-            for (unsigned int i = 0; i < threads(); i++)
+            for (unsigned int i = 0; i < threads; i++)
             {
                 workers[i].join();
-                auto [ids, terms] = results[i].get();
-                for (auto const &term : terms)
-                    cell_count[term]++;
+                auto [ids, all_terms] = results[i].get();
+                for (auto const &terms : all_terms)
+                    for (auto const &term : terms)
+                        cells[term]++;
             }
 
-            offset += count;
-            widget += count;
+            offset += row_count;
+            widget += row_count;
             widget.status(false);
-        } while (count > 0);
+        } while (row_count > 0);
 
-        for (int i = 0; i < 6; i++)
-        {
-            S2CellId begin = S2CellId::FromFace(i).child_begin();
-            S2CellId end = S2CellId::FromFace(i).child_end();
-
-            for (S2CellId cell = begin; cell != end; cell = cell.next())
-                cells.push_back(cell);
-        }
-
-        def cell_sky_coverage(fovs, level):
-    counter = Counter()
-    indexer = s2.S2RegionTermIndexer()
-    indexer.set_fixed_level(level)
-
-    tri = ProgressTriangle(1, logger)
-    for region in fovs:
-        terms = indexer.GetIndexTerms(region, "")
-        counter.update(terms)
-        tri.update()
-
-    cells = []
-    count = []
-    fov = []
-    for cell, n in counter.items():
-        cells.append(cell)
-        count.append(n)
-        ra, dec = np.degrees(term_to_cell_vertices(cell))
-        fov.append(radec_to_fov(ra, dec))
-
-    return np.array(cells), np.array(count), np.array(fov)
+        return cells;
     }
 
     template pair<vector<double>, vector<int>> observations_by_date(Postgresql *, const double, const double, const int);
     template pair<vector<double>, vector<int>> observations_by_date(Postgresql *, string_view source, const double, const double, const int);
+    template map<string, int> observations_by_s2level(Postgresql *, const double, const double, const int, const int);
 }

@@ -214,29 +214,38 @@ namespace sbsearch::testing
     {
         S2Point point;
         Observations matches;
-
-        // point is observed
         point = S2LatLng::FromDegrees(3.5, 1.5).ToPoint();
-        matches = sbs.search_observations(point);
-        EXPECT_EQ(matches.size(), 1);
+        {
+            SCOPED_TRACE("Point is observed");
+            matches = sbs.search_observations(point);
+            EXPECT_EQ(matches.size(), 1);
+        }
 
-        // and within the time period
-        matches = sbs.search_observations(point, {.mjd_start = 59252, .mjd_stop = 59252.021});
-        EXPECT_EQ(matches.size(), 1);
+        {
+            SCOPED_TRACE("Point is also within a time period");
+            matches = sbs.search_observations(point, {.mjd_start = 59252, .mjd_stop = 59252.021});
+            EXPECT_EQ(matches.size(), 1);
+        }
 
-        // point is observed, but not within the time period
-        matches = sbs.search_observations(point, {.mjd_start = 59252.02});
-        EXPECT_EQ(matches.size(), 0);
-        matches = sbs.search_observations(point, {.mjd_stop = 59252});
-        EXPECT_EQ(matches.size(), 0);
+        {
+            SCOPED_TRACE("Point is observed, but not within the time period");
+            matches = sbs.search_observations(point, {.mjd_start = 59252.02});
+            EXPECT_EQ(matches.size(), 0);
+            matches = sbs.search_observations(point, {.mjd_stop = 59252});
+            EXPECT_EQ(matches.size(), 0);
+        }
 
-        // point is never observed
         point = S2LatLng::FromDegrees(4.001, 1.5).ToPoint();
-        matches = sbs.search_observations(point);
-        EXPECT_EQ(matches.size(), 0);
+        {
+            SCOPED_TRACE("Point is never observed");
+            matches = sbs.search_observations(point);
+            EXPECT_EQ(matches.size(), 0);
+        }
 
-        // invalid time range
-        EXPECT_THROW(sbs.search_observations(point, {.mjd_start = 59252.01, .mjd_stop = 59252.00}), std::runtime_error);
+        {
+            SCOPED_TRACE("Invalid time range");
+            EXPECT_THROW(sbs.search_observations(point, {.mjd_start = 59252.01, .mjd_stop = 59252.00}), std::runtime_error);
+        }
     }
 
     TEST_F(SBSearchTest, SearchObservationsByPolygon)

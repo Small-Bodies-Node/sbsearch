@@ -33,15 +33,15 @@ namespace sbsearch::sbsdb::search
             // accessible to other connections (psql and sqlite behaviors). We
             // are using "IF NOT EXISTS" so that multiple calls can append new
             // results.
-            db->template execute("CREATE TEMPORARY TABLE IF NOT EXISTS search_observaitons_results (LIKE observations)");
+            db->template execute("CREATE TEMPORARY TABLE IF NOT EXISTS search_observations_results (LIKE observations)");
 
             // Query database with terms, but not too many at once
             vector<string> query_subset;
             query_subset.reserve(maximum_query_terms);
 
-            string statement = "INSERT INTO search_observaitons_results SELECT * FROM observations WHERE";
+            string statement = "INSERT INTO search_observations_results SELECT * FROM observations WHERE";
             if constexpr (std::is_same_v<DB, Postgresql> == true)
-                statement += " terms && $1 AND mjd_range && numrange($2, $3)";
+                statement += " terms && $1 AND floatrange(mjd_start, mjd_stop, '[)'::text) && floatrange($2, $3)";
             else // Sqlite
                 statement = " terms MATCH $1 AND mjd_start < $3 AND mjd_stop > $2";
 
@@ -96,7 +96,7 @@ namespace sbsearch::sbsdb::search
             throw err;
         }
 
-        int64_t n = db->template get_one<int>("SELECT COUNT(DISTINCT(observation_id)) FROM search_observaitons_results");
+        int64_t n = db->template get_one<int>("SELECT COUNT(DISTINCT(observation_id)) FROM search_observations_results");
         Logger::debug() << "Searched for " << query_terms.size() << " query terms and collected " << n << " approximate matches." << endl;
 
         if (use_transaction)
@@ -108,10 +108,10 @@ namespace sbsearch::sbsdb::search
     template <typename DB>
     Observations results(DB *db)
     {
-        auto matches = Observations(db->template get_all_observations("search_observaitons_results"));
+        auto matches = Observations(db->template get_all_observations("search_observations_results"));
 
         // Done with the temporary table
-        db->template execute("DROP TABLE search_observaitons_results");
+        db->template execute("DROP TABLE search_observations_results");
 
         return matches;
     }
