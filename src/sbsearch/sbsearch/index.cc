@@ -67,13 +67,9 @@ namespace sbsearch
         indexer_ = Indexer(options);
 
         auto n = sbsdb::count::observations(&db_, 0, 100000);
-        if (n == 0)
-        {
-            cli::message::info("No observations to re-index.");
-            return;
-        }
-
         cli::message::info("Re-indexing " + std::to_string(n) + " observations.");
+        if (n == 0)
+            return;
 
         db_.drop_observations_indices();
 

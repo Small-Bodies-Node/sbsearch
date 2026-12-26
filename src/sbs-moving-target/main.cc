@@ -64,4 +64,10 @@ int main(int argc, char *argv[])
         cerr << "\nError: " << e.what() << "\n";
         return 1;
     }
+    catch (const char *msg)
+    {
+        cerr << "\nError: " << msg << "\n";
+        return 1;
+    }
+    return 0;
 }

@@ -261,13 +261,13 @@ target_link_libraries(sbs-moving-target
     ${SBSEARCHLIBS}
 )
 
-add_executable(sbs-observation
-    src/sbs-observation/add.cc
-    src/sbs-observation/arguments.cc
-    src/sbs-observation/main.cc
-    src/sbs-observation/summarize.cc
+add_executable(sbs-observations
+    src/sbs-observations/add.cc
+    src/sbs-observations/arguments.cc
+    src/sbs-observations/main.cc
+    src/sbs-observations/summarize.cc
 )
-target_link_libraries(sbs-observation
+target_link_libraries(sbs-observations
     ${SBSEARCHLIBS}
 )
 
@@ -298,7 +298,7 @@ install(TARGETS
     sbs-configure
     sbs-found
     sbs-moving-target
-    sbs-observation
+    sbs-observations
     sbs-observatory
     sbs-query
 )
