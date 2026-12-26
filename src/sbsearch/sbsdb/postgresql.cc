@@ -515,6 +515,9 @@ ANALYZE;
         CREATE INDEX IF NOT EXISTS idx_observations_mjd_start
         ON observations(mjd_start);
 
+        CREATE INDEX IF NOT EXISTS idx_observations_mjd_stop
+        ON observations(mjd_stop);
+
         CREATE INDEX IF NOT EXISTS idx_observations_mjd_range
         ON observations USING GIST (floatrange(mjd_start, mjd_stop, '[)'));
 
