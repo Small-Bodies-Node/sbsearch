@@ -34,16 +34,12 @@ namespace sbsearch::sbsdb::count
      *
      * @param mjd_stop The end modified Julian date.
      *
-     * @param fast Use a faster but less precise count only using the
-     * observation start times.
-     *
      * @return int
      */
     template <typename DB>
     int64_t observations(DB *db,
                          const double mjd_start,
-                         const double mjd_stop,
-                         const bool fast = true);
+                         const double mjd_stop);
 
     /**
      * @brief Count observations within a time range for a single source.
@@ -56,17 +52,13 @@ namespace sbsearch::sbsdb::count
      *
      * @param mjd_stop The end modified Julian date.
      *
-     * @param fast Use a faster but less precise count only using the
-     * observation start times.
-     *
      * @return int
      */
     template <typename DB>
     int64_t observations(DB *db,
                          string_view source,
                          const double mjd_start,
-                         const double mjd_stop,
-                         const bool fast = true);
+                         const double mjd_stop);
 }
 
 #endif // SBSDB_COUNT_H_
