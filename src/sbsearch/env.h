@@ -35,6 +35,6 @@ namespace sbsearch
         Environment();
     };
 
-    static Environment ENV;
+    inline Environment ENV;
 }
 #endif // ENV_H_
