@@ -7,6 +7,7 @@
 #include "sbsearch/config.h"
 #include "sbsearch/constants.h"
 #include "sbsearch/exceptions.h"
+#include "sbsearch/sbsdb/configuration.h"
 #include "sbs-configure/arguments.h"
 
 using namespace sbsearch;
@@ -19,13 +20,12 @@ using std::vector;
 
 namespace sbsearch::sbs_configure
 {
-    Arguments get_arguments(int argc, char *argv[], Indexer::Options current_options)
+    Arguments get_arguments(int argc, char *argv[], sbsdb::Configuration default_config)
     {
         namespace po = boost::program_options;
 
         Arguments args;
-        args.indexer_options = current_options;
-        args.reconfigured = false;
+        args.config = default_config;
 
         po::options_description options("Options");
         options.add_options()(
@@ -37,6 +37,9 @@ namespace sbsearch::sbs_configure
             "max-spatial-resolution", po::value<double>(), "set maximum spatial level to this angular scale, arcmin")(
             "min-spatial-level", po::value<int>(), "minimum spatial level")(
             "max-spatial-level", po::value<int>(), "maximum spatial level")(
+            "start", po::value<Date>(), "observations start date")(
+            "stop", po::value<Date>(), "observations stop date")(
+            "size", po::value<int>(), "observations partition size (days)")(
             "threads", po::value<unsigned int>(&args.threads)->default_value(2), "number of threads for re-indexing");
 
         po::options_description general = get_common_options((CommonArguments *)&args);
@@ -68,31 +71,47 @@ namespace sbsearch::sbs_configure
 
         if (vm.count("max-spatial-index-cells"))
         {
-            args.indexer_options.max_spatial_index_cells(vm["max-spatial-index-cells"].as<int>());
-            args.reconfigured = true;
+            args.config.indexer.max_spatial_index_cells(vm["max-spatial-index-cells"].as<int>());
+            args.reindex = true;
         }
         if (vm.count("min-spatial-resolution"))
         {
-            args.indexer_options.min_spatial_resolution(vm["min-spatial-resolution"].as<double>() * ARCMIN);
-            args.reconfigured = true;
+            args.config.indexer.min_spatial_resolution(vm["min-spatial-resolution"].as<double>() * ARCMIN);
+            args.reindex = true;
         }
         if (vm.count("max-spatial-resolution"))
         {
-            args.indexer_options.max_spatial_resolution(vm["max-spatial-resolution"].as<double>() * ARCMIN);
-            args.reconfigured = true;
+            args.config.indexer.max_spatial_resolution(vm["max-spatial-resolution"].as<double>() * ARCMIN);
+            args.reindex = true;
         }
         if (vm.count("min-spatial-level"))
         {
-            args.indexer_options.min_spatial_level(vm["min-spatial-level"].as<int>());
-            args.reconfigured = true;
+            args.config.indexer.min_spatial_level(vm["min-spatial-level"].as<int>());
+            args.reindex = true;
         }
         if (vm.count("max-spatial-level"))
         {
-            args.indexer_options.max_spatial_level(vm["max-spatial-level"].as<int>());
-            args.reconfigured = true;
+            args.config.indexer.max_spatial_level(vm["max-spatial-level"].as<int>());
+            args.reindex = true;
+        }
+        if (vm.count("start"))
+        {
+            args.config.partition.mjd_start = vm["start"].as<Date>().mjd();
+            args.repartition = true;
+        }
+        if (vm.count("stop"))
+        {
+            args.config.partition.mjd_stop = vm["stop"].as<Date>().mjd();
+            args.repartition = true;
+        }
+        if (vm.count("size"))
+        {
+            args.config.partition.size = vm["size"].as<int>();
+            args.repartition = true;
         }
 
-        args.indexer_options.verify();
+        args.config.indexer.verify();
+        args.config.partition.verify();
 
         if ((args.threads < 1) || (args.threads > MAX_THREADS))
             throw CliError("number of threads must be between 1 and " + std::to_string(MAX_THREADS));

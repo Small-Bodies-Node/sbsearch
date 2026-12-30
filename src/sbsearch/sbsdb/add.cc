@@ -270,7 +270,7 @@ namespace sbsearch::sbsdb::add
             cerr << err.what() << endl;
             Logger::error() << err.what() << endl;
             if (use_transaction)
-                db->template begin();
+                db->template rollback();
             throw err;
         }
     }
@@ -297,7 +297,7 @@ namespace sbsearch::sbsdb::add
             cerr << err.what() << endl;
             Logger::error() << err.what() << endl;
             if (use_transaction)
-                db->template begin();
+                db->template rollback();
             throw err;
         }
 

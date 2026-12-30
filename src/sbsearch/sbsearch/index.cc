@@ -62,7 +62,7 @@ namespace sbsearch
     template <typename SBSDB>
     void SBSearch<SBSDB>::reindex_database_terms(const Indexer::Options &options)
     {
-        sbsdb::update::indexer_options(&db_, options);
+        sbsdb::update::configuration(&db_, options);
         Logger::warning() << "Database configuration has been updated." << endl;
         indexer_ = Indexer(options);
 
@@ -75,6 +75,7 @@ namespace sbsearch
 
         const int chunk = 10000;
 
+        cli::message::info("Generating spatial index terms...");
         ProgressPercent widget(n);
         widget.status(false);
 
@@ -120,7 +121,6 @@ namespace sbsearch
             widget.status(false);
         } while (count > 0);
 
-        std::cout << "\nCreating observation indices." << endl;
         db_.create_observations_indices();
         Logger::info() << "\n\nRe-indexed " << widget.count() << " observations." << endl;
     }

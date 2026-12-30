@@ -51,7 +51,7 @@ namespace sbsearch
             bool operator!=(const Options &other) const;
 
             // Some simple checks on the parameters.
-            bool verify();
+            bool verify() const;
 
         private:
             int max_spatial_index_cells_ = 30;

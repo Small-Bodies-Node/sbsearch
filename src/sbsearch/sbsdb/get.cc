@@ -13,6 +13,7 @@
 #include "sbsearch/observation.h"
 #include "sbsearch/observatory.h"
 #include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/sbsdb/configuration.h"
 #include "sbsearch/sbsdb/get.h"
 #include "sbsearch/sbsdb/postgresql.h"
 #include "sbsearch/sbsdb/verify.h"
@@ -249,21 +250,28 @@ namespace sbsearch::sbsdb::get
     }
 
     template <typename DB>
-    Indexer::Options indexer_options(DB *db)
+    sbsdb::Configuration configuration(DB *db)
     {
-        Indexer::Options options;
+        sbsdb::Configuration config;
 
-        options.max_spatial_index_cells(
+        config.indexer.max_spatial_index_cells(
             db->template get_one<int>(
                 "SELECT value FROM configuration WHERE parameter='max_spatial_index_cells'"));
-        options.max_spatial_level(
+        config.indexer.max_spatial_level(
             db->template get_one<int>(
                 "SELECT value FROM configuration WHERE parameter='max_spatial_level'"));
-        options.min_spatial_level(
+        config.indexer.min_spatial_level(
             db->template get_one<int>(
                 "SELECT value FROM configuration WHERE parameter='min_spatial_level'"));
 
-        return options;
+        config.partition.mjd_start = db->template get_one<int>(
+            "SELECT value FROM configuration WHERE parameter='partition_mjd_start'");
+        config.partition.mjd_stop = db->template get_one<int>(
+            "SELECT value FROM configuration WHERE parameter='partition_mjd_stop'");
+        config.partition.size = db->template get_one<int>(
+            "SELECT value FROM configuration WHERE parameter='partition_size'");
+
+        return config;
     }
 
     template <typename DB>
@@ -393,7 +401,7 @@ namespace sbsearch::sbsdb::get
     template Founds found(Postgresql *, const double, const double);
     template Founds found(Postgresql *, const MovingTarget &, const double, const double);
     template Founds found(Postgresql *, const Observation &);
-    template Indexer::Options indexer_options(Postgresql *);
+    template Configuration configuration(Postgresql *);
     template MovingTarget moving_target(Postgresql *, const int64_t);
     template MovingTarget moving_target(Postgresql *, string_view, const bool);
     template Observations observations(Postgresql *, const vector<optional<int64_t>> &);

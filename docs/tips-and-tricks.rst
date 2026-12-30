@@ -1,6 +1,16 @@
 Tips and tricks
 ===============
 
+Postgresql settings
+-------------------
+
+With larger data sets (>10M?), sbsearch will `benefit from having more memory <https://techcommunity.microsoft.com/blog/adforpostgresql/optimizing-query-performance-with-work-mem/4196408>`_ for some operations.  For example:
+
+.. code-block:: sql
+
+    ALTER DATABASE sbsearch SET work_mem = '64MB';
+
+
 Horizons and comet orbits
 -------------------------
 

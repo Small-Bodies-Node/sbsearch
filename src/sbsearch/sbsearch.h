@@ -20,6 +20,7 @@
 #include "sbsearch/query_info.h"
 #include "sbsearch/queue.h"
 #include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/sbsdb/configuration.h"
 #include "sbsearch/sbsdb/search.h"
 
 using sbsearch::ephemeris::Ephemeris;
@@ -108,6 +109,7 @@ namespace sbsearch
             int log_level = sbsearch::LogLevel::INFO;
             bool create = false;
             unsigned int threads = 2;
+            sbsdb::Configuration config;
         };
 
         // constructor

@@ -336,7 +336,7 @@ add_executable(sbs-test
     src/tests/vertices_test.cc
     src/tests/sbsdb/ephemeris_io_test.cc
     src/tests/sbsdb/found_io_test.cc
-    src/tests/sbsdb/indexer_options_io_test.cc
+    src/tests/sbsdb/configuration_io_test.cc
     src/tests/sbsdb/moving_target_io_test.cc
     src/tests/sbsdb/observations_io_test.cc
     src/tests/sbsdb/observatory_io_test.cc

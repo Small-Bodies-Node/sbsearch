@@ -1,5 +1,6 @@
 #include "sbsearch/config.h"
 
+#include <iostream>
 #include <string>
 #include <vector>
 #include <gtest/gtest.h>
@@ -31,22 +32,24 @@ namespace sbsearch::testing
         void SetUp() override
         {
             sbs.db()->execute(R"(
-            DROP TABLE IF EXISTS observation_terms_index;
             DROP TABLE IF EXISTS configuration;
             DROP TABLE IF EXISTS found;
             DROP TABLE IF EXISTS ephemerides;
             DROP TABLE IF EXISTS observatories;
             DROP TABLE IF EXISTS moving_targets;
             DROP TABLE IF EXISTS observations;
+            DROP TABLE IF EXISTS observations_product_id_registry;
         )");
-            sbs.db()->setup_tables();
+            config.indexer.max_spatial_index_cells(8);
+            config.indexer.max_spatial_resolution(10 * DEG);
+            config.indexer.min_spatial_resolution(1 * ARCMIN);
+            config.partition.mjd_start = 0;
+            config.partition.mjd_stop = 100000;
+            config.partition.size = 50000;
 
-            Indexer::Options options;
-            options.max_spatial_index_cells(8);
-            options.max_spatial_resolution(10 * DEG);
-            options.min_spatial_resolution(1 * ARCMIN);
+            sbs.db()->setup_tables(config);
 
-            sbs.reindex_database_terms(options);
+            sbs.reindex_database_terms(config.indexer);
             sbs.add_observations(observations);
             sbsdb::add::moving_target(sbs.db(), encke);
             sbsdb::add::observatory(sbs.db(), ztf);
@@ -57,6 +60,7 @@ namespace sbsearch::testing
         }
 
         Date setup_time;
+        sbsdb::Configuration config;
         SBSearch<sbsdb::Postgresql> sbs{"postgres:///sbsearch_test", {.log_level = LogLevel::DEBUG}};
         Observations observations{{Observation("test source", "I41", "a", 59252.01, 59252.019, "1:3, 2:3, 2:4, 1:4"),
                                    Observation("test source", "I41", "b", 59252.02, 59252.029, "2:3, 3:3, 3:4, 2:4")}};

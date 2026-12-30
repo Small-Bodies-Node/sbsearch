@@ -56,7 +56,7 @@ namespace sbsearch
         return !((*this) == other);
     }
 
-    bool Indexer::Options::verify()
+    bool Indexer::Options::verify() const
     {
         return ((min_spatial_level_ > 0) &&
                 (min_spatial_level_ <= max_spatial_level_) &&

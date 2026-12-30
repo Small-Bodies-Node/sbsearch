@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 
+#include "sbsearch/cli.h"
 #include "sbsearch/config.h"
 #include "sbsearch/constants.h"
 #include "sbsearch/env.h"
@@ -9,9 +10,10 @@
 #include "sbsearch/indexer.h"
 #include "sbsearch/logging.h"
 #include "sbsearch/sbsearch.h"
-#include "sbs-configure/arguments.h"
+#include "sbsearch/sbsdb/configuration.h"
+#include "sbsearch/sbsdb/get.h"
 #include "sbsearch/sbsdb/postgresql.h"
-#include "sbsearch/cli.h"
+#include "sbs-configure/arguments.h"
 
 using namespace sbsearch;
 using namespace sbsearch::cli;
@@ -23,6 +25,24 @@ using std::vector;
 
 namespace sbsearch::sbs_configure
 {
+    void print_indexer_options(const Indexer::Options &options)
+    {
+        cout << "  Maximum spatial cells: " << options.max_spatial_index_cells()
+             << "\n  Minimum spatial level: " << options.min_spatial_level()
+             << " (" << options.max_spatial_resolution() / DEG << " deg)"
+             << "\n  Maximum spatial level: " << options.max_spatial_level()
+             << " (" << options.min_spatial_resolution() / DEG << " deg)" << endl;
+    }
+
+    void print_partition_options(const sbsdb::Configuration::PartitionOptions &options)
+    {
+        cout << "  Start date: " << options.mjd_start
+             << " (" << Date(options.mjd_start).iso().substr(0, 10) << ")"
+             << "\n  Stop date: " << options.mjd_stop
+             << " (" << Date(options.mjd_stop).iso().substr(0, 10) << ")"
+             << "\n  Size: " << options.size << " days" << endl;
+    }
+
     template <typename DB>
     void sbs_configure(int argc, char **argv)
     {
@@ -30,49 +50,68 @@ namespace sbsearch::sbs_configure
 
         SBSearch<DB> sbs(args.database, {args.log_file,
                                          args.log_level(),
-                                         args.create,
+                                         false,
                                          args.threads});
         Logger::info() << "SBSearch database configuration tool." << std::endl;
-
-        Indexer::Options previous_options = sbs.indexer_options();
-
-        // now get the indexer options, using the previous values as the default
-        args = get_arguments(argc, argv, previous_options);
-
-        cout << "\nCurrent index setup:"
-             << "\n  Maximum spatial cells: " << previous_options.max_spatial_index_cells()
-             << "\n  Minimum spatial level: "
-             << previous_options.min_spatial_level()
-             << " (" << previous_options.max_spatial_resolution() / DEG << " deg)"
-             << "\n  Maximum spatial level: "
-             << previous_options.max_spatial_level()
-             << " (" << previous_options.min_spatial_resolution() / DEG << " deg)"
-             << "\n\n";
 
         if (args.drop_indices)
         {
             cout << "Dropping observations indices." << endl;
             sbs.drop_observations_indices();
+            return;
         }
 
-        if (args.reconfigured)
+        auto exists = sbs.db()->tables_exist();
+        bool unconfigured = !exists["configuration"];
+
+        sbsdb::Configuration current_config;
+        if (unconfigured && !args.create)
+            cout << "Database is unconfigured.  Re-run with --create when ready." << endl;
+        else if (!unconfigured)
+            current_config = sbsdb::get::configuration(sbs.db());
+
+        // now get the user's arguments, using the previous configuration (if
+        // any) as the default
+        args = get_arguments(argc, argv, current_config);
+
+        if (unconfigured && !args.create)
         {
-            cout << "\nNew index setup:"
-                 << "\n  Maximum spatial cells: " << args.indexer_options.max_spatial_index_cells()
-                 << "\n  Minimum spatial level: "
-                 << args.indexer_options.min_spatial_level()
-                 << " (" << args.indexer_options.max_spatial_resolution() / DEG << " deg)"
-                 << "\n  Maximum spatial level: "
-                 << args.indexer_options.max_spatial_level()
-                 << " (" << args.indexer_options.min_spatial_resolution() / DEG << " deg)"
-                 << "\n\n";
+            cout << "\nRequested configuration:\n";
+            print_indexer_options(args.config.indexer);
+            print_partition_options(args.config.partition);
+            cout << "\n";
+            return;
         }
 
-        if (args.reindex || args.reconfigured)
+        cout << "\nCurrent configuration:\n";
+        print_indexer_options(current_config.indexer);
+        print_partition_options(current_config.partition);
+        cout << "\n";
+
+        if (!(args.reindex || args.repartition || args.create))
+            return;
+
+        cout << "\nNew configuration:\n";
+        if (args.reindex || args.create)
+            print_indexer_options(current_config.indexer);
+
+        if (args.repartition || args.create)
         {
-            cout << "Re-indexing..." << endl;
-            sbs.reindex_database_terms(args.indexer_options);
+            print_partition_options(current_config.partition);
+            cout << "\n";
+            if (!args.create)
+                throw SBSException("Repartitioning is not yet implemented.");
         }
+
+        cout << "\n";
+        if (!cli::confirm("Continue?"))
+            return;
+
+        if (args.create)
+            sbs.db()->setup_tables(args.config);
+
+        if (args.reindex || args.create)
+            sbs.reindex_database_terms(args.config.indexer);
     }
 }
 

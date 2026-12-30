@@ -57,6 +57,13 @@ namespace sbsearch::sbsdb::testing
         EXPECT_EQ(retrieved[0].terms(), vector<string>({"a", "b", "c"}));
         EXPECT_EQ(count::observations(&db, 0, 10), 1);
 
+        // we cannot add a duplicate product id, here the date should place it
+        // on another table partition
+        obs = Observations({"test source", "X05", "product", 50'002, 50'003, "0:0, 0:2, 2:2"});
+        obs[0].terms(vector<string>({"asdf", "fdsa"}));
+        obs[0].center("2");
+        EXPECT_THROW(add::observations(&db, obs), std::exception);
+
         // add a different source
         obs = Observations{{"another test source", "T05", "d", 4, 5, "0:0, 0:1, 1:1", {"d", "e", "f"}, {}, "e"}};
         add::observations(&db, obs);

@@ -2,6 +2,7 @@
 #define SBSEARCH_CONFIG_H_
 
 #define SBSEARCH_VERSION "@SBSEARCH_VERSION@"
+#define SBSEARCH_DATABASE_VERSION "4.0"
 
 // For refinement splitting and ephemeris getting from the database.
 // Time in days, arc in degrees.  15 days and 0.5 degrees seems to be

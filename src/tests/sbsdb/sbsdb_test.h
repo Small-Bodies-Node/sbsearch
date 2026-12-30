@@ -16,17 +16,21 @@ namespace sbsearch::sbsdb::testing
         void SetUp() override
         {
             db.execute(R"(
-                DROP TABLE IF EXISTS observation_terms_index;
                 DROP TABLE IF EXISTS configuration;
                 DROP TABLE IF EXISTS found;
                 DROP TABLE IF EXISTS ephemerides;
                 DROP TABLE IF EXISTS observatories;
                 DROP TABLE IF EXISTS moving_targets;
                 DROP TABLE IF EXISTS observations;
+                DROP TABLE IF EXISTS observations_product_id_registry;
             )");
-            db.setup_tables();
+            config.partition.mjd_start = 0;
+            config.partition.mjd_stop = 100'000;
+            config.partition.size = 50'000;
+            db.setup_tables(config);
         }
 
+        sbsdb::Configuration config;
         Postgresql db{"dbname=sbsearch_test"};
     };
 }

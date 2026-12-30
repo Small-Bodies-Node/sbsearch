@@ -23,7 +23,27 @@ namespace sbsearch::sbsdb::update
      * @param options The options to write.
      */
     template <typename DB>
-    void indexer_options(DB *db, const Indexer::Options &options);
+    void configuration(DB *db, const Indexer::Options &options);
+
+    /**
+     * @brief Write partition options to the database.
+     *
+     * @param db An sbsearch database instance.
+     *
+     * @param options The options to write.
+     */
+    template <typename DB>
+    void configuration(DB *db, const Configuration::PartitionOptions &options);
+
+    /**
+     * @brief Write configuration to the database.
+     *
+     * @param db An sbsearch database instance.
+     *
+     * @param config The configuration to write.
+     */
+    template <typename DB>
+    void configuration(DB *db, const Configuration &config);
 
     /**
      * @brief Update a moving target in the database.

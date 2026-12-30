@@ -2,6 +2,7 @@
 #include <gtest/gtest.h>
 
 #include "tests/sbsdb/sbsdb_test.h"
+#include "sbsearch/sbsdb/configuration.h"
 #include "sbsearch/sbsdb/postgresql.h"
 
 using namespace sbsearch;
@@ -14,14 +15,14 @@ namespace sbsearch::sbsdb::testing
 
     TEST_F(SBSearchDatabaseTest, SetupTables)
     {
-        EXPECT_EQ(db.get_one<int>("SELECT COUNT(*) FROM configuration"), 4);
+        EXPECT_EQ(db.get_one<int>("SELECT COUNT(*) FROM configuration"), 7);
         EXPECT_EQ(db.get_one<int>("SELECT COUNT(*) FROM ephemerides"), 0);
         EXPECT_EQ(db.get_one<int>("SELECT COUNT(*) FROM found"), 0);
         EXPECT_EQ(db.get_one<int>("SELECT COUNT(*) FROM moving_targets"), 0);
         EXPECT_EQ(db.get_one<int>("SELECT COUNT(*) FROM observations"), 0);
         EXPECT_EQ(db.get_one<int>("SELECT COUNT(*) FROM observatories"), 0);
 
-        EXPECT_NO_THROW(db.setup_tables());
+        EXPECT_NO_THROW(db.setup_tables(config));
     }
 
     TEST_F(SBSearchDatabaseTest, SelectFromMissingTable)

@@ -2,11 +2,13 @@
 #define SBSDB_POSTGRESQL_H_
 
 #include <iostream>
+#include <map>
 #include <optional>
 #include <string>
 #include <sstream>
 #include <string_view>
 #include <tuple>
+#include <utility>
 #include <vector>
 #include <pqxx/pqxx>
 
@@ -15,10 +17,12 @@
 #include "sbsearch/moving_target.h"
 #include "sbsearch/observation.h"
 #include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/sbsdb/configuration.h"
 #include "sbsearch/util/string.h"
 
 using namespace sbsearch;
 using sbsearch::ephemeris::Ephemeris;
+using std::map;
 using std::optional;
 using std::string;
 using std::string_view;
@@ -47,6 +51,7 @@ namespace sbsearch::sbsdb
         template <typename... Targs>
         void execute(string_view statement, Targs... args)
         {
+            // std::cerr << statement << std::endl;
             const int nargs = sizeof...(args);
 
             if (nargs == 0)
@@ -215,19 +220,61 @@ namespace sbsearch::sbsdb
 
         /**
          * @brief Set up database tables.
-         *
          */
-        void setup_tables();
+        void setup_tables(const Configuration &config);
+
+        /**
+         * @brief Set up configuration table.
+         */
+        void setup_configuration_table(const Configuration &config);
+
+        /**
+         * @brief Set up observations table.
+         */
+        void setup_observations_table();
+
+        /**
+         * @brief Set up configuration table.
+         */
+        void setup_observations_partitions(const Configuration &config);
+
+        /**
+         * @brief Set up moving_targets table.
+         */
+        void setup_moving_targets_table();
+
+        /**
+         * @brief Set up observatories table.
+         */
+        void setup_observatories_table();
+
+        /**
+         * @brief Set up ephemerides table.
+         */
+        void setup_ephemerides_table();
+
+        /**
+         * @brief Set up found table.
+         */
+        void setup_found_table();
+
+        /**
+         * @brief List current (not expected) observations table partitions.
+         */
+        vector<string> list_observations_partitions();
+
+        /**
+         * @brief Test for database table existence.
+         */
+        map<string, bool> tables_exist();
 
         /**
          * @brief Drop observations indices.
-         *
          */
         void drop_observations_indices();
 
         /**
          * @brief Create observations indices.
-         *
          */
         void create_observations_indices();
 

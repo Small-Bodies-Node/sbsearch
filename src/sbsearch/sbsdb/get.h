@@ -12,6 +12,7 @@
 #include "sbsearch/observatory.h"
 #include "sbsearch/moving_target.h"
 #include "sbsearch/ephemeris/ephemeris.h"
+#include "sbsearch/sbsdb/configuration.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::vector;
@@ -132,14 +133,14 @@ namespace sbsearch::sbsdb::get
     Founds found(DB *db, const Observation &observation);
 
     /**
-     * @brief Get the indexer options from the database.
+     * @brief Get the configuration values from the database.
      *
      * @param db An sbsearch database instance.
      *
-     * @return Indexer::Options
+     * @return Configuration
      */
     template <typename DB>
-    Indexer::Options indexer_options(DB *db);
+    Configuration configuration(DB *db);
 
     /**
      * @brief Get a moving target by unique moving target ID.

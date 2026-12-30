@@ -2,6 +2,7 @@
 #define SBSDB_SBSDB_H_
 
 #include "sbsearch/sbsdb/add.h"
+#include "sbsearch/sbsdb/configuration.h"
 #include "sbsearch/sbsdb/bin.h"
 #include "sbsearch/sbsdb/count.h"
 #include "sbsearch/sbsdb/search.h"

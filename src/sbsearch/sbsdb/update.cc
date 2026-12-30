@@ -7,6 +7,7 @@
 #include "sbsearch/moving_target.h"
 #include "sbsearch/observation.h"
 #include "sbsearch/sbsdb/add.h"
+#include "sbsearch/sbsdb/configuration.h"
 #include "sbsearch/sbsdb/get.h"
 #include "sbsearch/sbsdb/postgresql.h"
 #include "sbsearch/sbsdb/remove.h"
@@ -20,7 +21,7 @@ using std::vector;
 namespace sbsearch::sbsdb::update
 {
     template <typename DB>
-    void indexer_options(DB *db, const Indexer::Options &options)
+    void configuration(DB *db, const Indexer::Options &options)
     {
         Logger::info() << "Writing indexer configuration to database." << endl;
 
@@ -34,6 +35,30 @@ namespace sbsearch::sbsdb::update
                 "UPDATE configuration SET value = $1 WHERE parameter = $2",
                 parameter.second,
                 parameter.first);
+    }
+
+    template <typename DB>
+    void configuration(DB *db, const Configuration::PartitionOptions &options)
+    {
+        Logger::info() << "Writing partition options to database." << endl;
+
+        const vector<std::pair<string, int>> parameters{
+            {"partition_mjd_start", options.mjd_start},
+            {"partition_mjd_stop", options.mjd_stop},
+            {"partition_size", options.size},
+        };
+
+        for (auto const &parameter : parameters)
+            db->template execute("UPDATE configuration SET value = $1 WHERE parameter = $2",
+                                 parameter.second,
+                                 parameter.first);
+    }
+
+    template <typename DB>
+    void configuration(DB *db, const Configuration &config)
+    {
+        configuration(db, config.indexer);
+        configuration(db, config.partition);
     }
 
     template <typename DB>
@@ -155,7 +180,9 @@ namespace sbsearch::sbsdb::update
                         << (updated == 1 ? "" : "s") << "." << endl;
     }
 
-    template void indexer_options(Postgresql *, const Indexer::Options &);
+    template void configuration(Postgresql *, const Indexer::Options &);
+    template void configuration(Postgresql *, const Configuration::PartitionOptions &);
+    template void configuration(Postgresql *, const Configuration &);
     template void moving_target(Postgresql *, MovingTarget &);
     template void observations(Postgresql *, Observations &);
     template void observations(Postgresql *, const vector<int64_t> &, const vector<vector<string>> &);

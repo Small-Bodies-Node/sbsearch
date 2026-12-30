@@ -35,6 +35,7 @@ namespace sbsearch
             path = path.parent_path();
         }
         path /= ".env";
+        std::cerr << path << endl;
 
         if (!fs::exists(path))
             return;
