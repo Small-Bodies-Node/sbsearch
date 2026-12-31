@@ -26,6 +26,16 @@ namespace sbsearch::sbsdb::count
     int64_t ephemeris(DB *db, const MovingTarget &target, const double mjd_start = 0, const double mjd_stop = 100000);
 
     /**
+     * @brief Count observations.
+     *
+     * @param db The sbsearch database.
+     *
+     * @return int
+     */
+    template <typename DB>
+    int64_t observations(DB *db);
+
+    /**
      * @brief Count observations within a time range.
      *
      * @param db The sbsearch database.

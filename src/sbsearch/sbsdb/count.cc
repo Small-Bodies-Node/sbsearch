@@ -22,6 +22,12 @@ namespace sbsearch::sbsdb::count
     }
 
     template <typename DB>
+    int64_t observations(DB *db)
+    {
+        return db->template get_one<int64_t>("SELECT COUNT(*) FROM observations;");
+    };
+
+    template <typename DB>
     int64_t observations(DB *db,
                          const double mjd_start,
                          const double mjd_stop)
@@ -53,6 +59,7 @@ namespace sbsearch::sbsdb::count
     };
 
     template int64_t ephemeris(Postgresql *, const MovingTarget &, const double, const double);
+    template int64_t observations(Postgresql *);
     template int64_t observations(Postgresql *, const double, const double);
     template int64_t observations(Postgresql *, string_view, const double, const double);
 }
