@@ -4,11 +4,11 @@ set -e
 
 PYTHON=python3
 PROMPT=sbsearch-v4
-DEV=0
+DEBUG=0
 
-help() { echo "Usage: $0 [--python=<python3>] [--dev] [--prompt=<venv-prompt>] venv-location" 1>&2; exit 1; }
+help() { echo "Usage: $0 [--python=<python3>] [--debug] [--prompt=<venv-prompt>] venv-location" 1>&2; exit 1; }
 
-PARSED=$(getopt -o "hp:d" --long "help,python:,dev,prompt:" -- "$@")
+PARSED=$(getopt -o "hp:d" --long "help,python:,debug,prompt:" -- "$@")
 if [ $? -ne 0 ]; then
         echo 'Terminating...' >&2
         exit 1
@@ -32,8 +32,8 @@ while true; do
             shift 2
             continue
         ;;
-        "-d"|"--dev")
-            DEV=1
+        "-d"|"--debug")
+            DEBUG=1
             shift
             continue
         ;;
@@ -69,7 +69,7 @@ bash build_s2.sh ${VIRTUAL_ENV}
 
 # export LDFLAGS="-L${VIRTUAL_ENV}/lib -Wl,-rpath=${VIRTUAL_ENV}/lib"
 # export CXXFLAGS="-I${VIRTUAL_ENV}/include"
-# if [ $DEV -eq 0 ]; then
+# if [ $DEBUG -eq 0 ]; then
 #     python3 -m pip install -e .[recommended]
 # else
 #     python3 -m pip install -e .[recommended,test,docs]
@@ -81,7 +81,7 @@ cd build
 test ! -e sbsearch && mkdir sbsearch
 cd sbsearch
 
-test ${DEV} -eq 1 && CMAKE_OPTIONS=-DCMAKE_BUILD_TYPE=debug
+test ${DEBUG} -eq 1 && CMAKE_OPTIONS=-DCMAKE_BUILD_TYPE=debug
 cmake ../.. -DCMAKE_PREFIX_PATH=${VIRTUAL_ENV} -DCMAKE_INSTALL_PREFIX=${VIRTUAL_ENV} ${CMAKE_OPTIONS}
 make -j$(nproc)
 make install
