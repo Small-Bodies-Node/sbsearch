@@ -2,7 +2,9 @@
 
 #include "sbsearch/sbsdb.h"
 #include "sbsearch/exceptions.h"
+#include "sbsearch/found.h"
 #include "sbsearch/moving_target.h"
+#include "sbsearch/observation.h"
 #include "sbsearch/ephemeris/ephemeris.h"
 #include "tests/sbsdb/sbsdb_test.h"
 

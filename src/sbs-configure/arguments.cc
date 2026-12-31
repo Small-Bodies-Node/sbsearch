@@ -6,6 +6,7 @@
 #include "sbsearch/cli.h"
 #include "sbsearch/config.h"
 #include "sbsearch/constants.h"
+#include "sbsearch/date.h"
 #include "sbsearch/exceptions.h"
 #include "sbsearch/sbsdb/configuration.h"
 #include "sbs-configure/arguments.h"

@@ -6,11 +6,18 @@
 #include <string_view>
 #include <vector>
 
-#include "sbsearch/found.h"
-#include "sbsearch/moving_target.h"
-#include "sbsearch/observation.h"
-#include "sbsearch/observatory.h"
-#include "sbsearch/ephemeris/ephemeris.h"
+// forward declarations
+namespace sbsearch
+{
+    class Found;
+    class MovingTarget;
+    class Observation;
+    class Observatory;
+    namespace ephemeris
+    {
+        class Ephemeris;
+    }
+}
 
 using sbsearch::ephemeris::Ephemeris;
 using std::string;

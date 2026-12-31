@@ -15,10 +15,21 @@
 #include "sbsearch/exceptions.h"
 #include "sbsearch/found.h"
 #include "sbsearch/moving_target.h"
-#include "sbsearch/observation.h"
-#include "sbsearch/ephemeris/ephemeris.h"
-#include "sbsearch/sbsdb/configuration.h"
 #include "sbsearch/util/string.h"
+
+// forward declarations
+namespace sbsearch
+{
+    class Observation;
+    namespace ephemeris
+    {
+        class Ephemeris;
+    }
+    namespace sbsdb
+    {
+        class Configuration;
+    }
+}
 
 using namespace sbsearch;
 using sbsearch::ephemeris::Ephemeris;

@@ -359,8 +359,7 @@ target_compile_options(sbs-test PUBLIC
 )
 target_link_libraries(sbs-test
     ${SBSEARCHLIBS}
-    gtest
-    gtest_main
+    GTest::gtest
     -lgcov
 )
 

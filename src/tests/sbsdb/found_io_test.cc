@@ -1,12 +1,14 @@
 #include <optional>
 #include <gtest/gtest.h>
 
-#include "sbsearch/sbsdb/remove.h"
+#include "sbsearch/found.h"
 #include "sbsearch/moving_target.h"
 #include "sbsearch/observation.h"
 #include "sbsearch/ephemeris/ephemeris.h"
 #include "sbsearch/sbsdb/add.h"
+#include "sbsearch/sbsdb/configuration.h"
 #include "sbsearch/sbsdb/get.h"
+#include "sbsearch/sbsdb/remove.h"
 #include "tests/sbsdb/sbsdb_test.h"
 
 using namespace sbsearch;

@@ -7,8 +7,15 @@
 #include <s2/s2region_term_indexer.h>
 #include <s2/s2shape_index_buffered_region.h>
 
-#include "sbsearch/ephemeris/ephemeris.h"
-#include "sbsearch/observation.h"
+// forward declarations
+namespace sbsearch
+{
+    class Observation;
+    namespace ephemeris
+    {
+        class Ephemeris;
+    }
+}
 
 using sbsearch::ephemeris::Ephemeris;
 using std::string;

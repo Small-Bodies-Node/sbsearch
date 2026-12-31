@@ -8,7 +8,11 @@
 #include <utility>
 #include <vector>
 
-#include "sbsearch/observation.h"
+// forward declarations
+namespace sbsearch
+{
+    class Observations;
+}
 
 using std::optional;
 using std::string;

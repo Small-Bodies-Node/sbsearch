@@ -10,8 +10,15 @@
 #include <vector>
 #include <s2/s2polygon.h>
 
-#include "sbsearch/ephemeris/ephemeris.h"
-#include "sbsearch/observation.h"
+// forward declarations
+namespace sbsearch
+{
+    class Observation;
+    namespace ephemeris
+    {
+        class Ephemeris;
+    }
+}
 
 using sbsearch::ephemeris::Ephemeris;
 using std::vector;

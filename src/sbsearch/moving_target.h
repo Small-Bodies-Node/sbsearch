@@ -9,6 +9,12 @@
 
 #include "sbsearch/orbital_elements.h"
 
+// forward declarations
+namespace sbsearch
+{
+    class MovingTarget;
+}
+
 using std::optional;
 using std::set;
 using std::string;

@@ -13,6 +13,7 @@
 #include "sbsearch/indexer.h"
 #include "sbsearch/logging.h"
 #include "sbsearch/observation.h"
+#include "sbsearch/observatory.h"
 #include "sbsearch/polyline.h"
 #include "sbsearch/progress_widgets.h"
 #include "sbsearch/query_info.h"

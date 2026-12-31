@@ -4,10 +4,19 @@
 #include <optional>
 #include <s2/s2cap.h>
 #include <s2/s2polygon.h>
-#include "sbsearch/observation.h"
-#include "sbsearch/ephemeris/ephemeris.h"
+
+// forward declarations
+namespace sbsearch
+{
+    class Observation;
+    namespace ephemeris
+    {
+        class Ephemeris;
+    }
+}
 
 using sbsearch::ephemeris::Ephemeris;
+using std::optional;
 
 namespace sbsearch
 {

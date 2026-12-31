@@ -2,9 +2,14 @@
 #define SBS_EPHEMERIS_SPLIT_H_
 
 #include <vector>
-#include "sbsearch/ephemeris/ephemeris.h"
 
 using std::vector;
+
+// forward declarations
+namespace sbsearch::ephemeris
+{
+    class Ephemeris;
+}
 
 namespace sbsearch::ephemeris
 {

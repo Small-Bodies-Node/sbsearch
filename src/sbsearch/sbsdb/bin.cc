@@ -10,6 +10,7 @@
 #include <s2/s2cell_id.h>
 
 #include "sbsearch/indexer.h"
+#include "sbsearch/observation.h"
 #include "sbsearch/progress_widgets.h"
 #include "sbsearch/queue.h"
 #include "sbsearch/sbsearch.h"

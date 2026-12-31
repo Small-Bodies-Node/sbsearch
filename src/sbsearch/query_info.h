@@ -11,10 +11,20 @@
 #include <s2/s2polygon.h>
 #include <s2/s2point.h>
 
-#include "sbsearch/found.h"
-#include "sbsearch/observation.h"
 #include "sbsearch/vertices.h"
-#include "sbsearch/ephemeris/ephemeris.h"
+
+// forward declarations
+namespace sbsearch
+{
+    class Observation;
+    class Observations;
+    class Found;
+    class Founds;
+    namespace ephemeris
+    {
+        class Ephemeris;
+    }
+}
 
 using sbsearch::ephemeris::Ephemeris;
 using std::array;

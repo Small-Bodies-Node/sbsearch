@@ -6,6 +6,7 @@
 #include "sbsearch/cli.h"
 #include "sbsearch/config.h"
 #include "sbsearch/date.h"
+#include "sbsearch/sbsearch.h"
 #include "sbs-moving-target/arguments.h"
 
 using namespace sbsearch;

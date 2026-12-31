@@ -2,7 +2,7 @@
 #define SBS_EPHEMERIS_SAMPLER_H_
 
 #include <shared_mutex>
-#include "sbsearch/moving_target.h"
+
 #include "sbsearch/ephemeris/ephemeris.h"
 
 namespace sbsearch::ephemeris

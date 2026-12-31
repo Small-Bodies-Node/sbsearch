@@ -9,19 +9,27 @@
 #include <s2/s2point.h>
 #include <s2/s2polygon.h>
 
-#include "sbsearch/config.h"
 #include "sbsearch/exceptions.h"
-#include "sbsearch/found.h"
-#include "sbsearch/logging.h"
 #include "sbsearch/indexer.h"
 #include "sbsearch/intersection.h"
 #include "sbsearch/observation.h"
-#include "sbsearch/observatory.h"
 #include "sbsearch/query_info.h"
-#include "sbsearch/queue.h"
-#include "sbsearch/ephemeris/ephemeris.h"
 #include "sbsearch/sbsdb/configuration.h"
 #include "sbsearch/sbsdb/search.h"
+
+// forward declarations
+namespace sbsearch
+{
+    class Found;
+    class Founds;
+    template <typename T>
+    class Queue;
+
+    namespace ephemeris
+    {
+        class Ephemeris;
+    }
+}
 
 using sbsearch::ephemeris::Ephemeris;
 using std::optional;

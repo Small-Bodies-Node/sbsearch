@@ -3,7 +3,11 @@
 
 #include <string>
 
-#include "sbsearch/moving_target.h"
+// forward declarations
+namespace sbsearch
+{
+    class MovingTarget;
+}
 
 using std::string;
 

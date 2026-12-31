@@ -9,9 +9,8 @@
 #include <curl/curl.h>
 
 #include "sbsearch/date.h"
-#include "sbsearch/ephemeris/ephemeris.h"
 #include "sbsearch/moving_target.h"
-#include "sbsearch/orbital_elements.h"
+#include "sbsearch/ephemeris/ephemeris.h"
 
 using sbsearch::ephemeris::Ephemeris;
 using std::string;

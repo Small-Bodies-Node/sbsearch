@@ -1,8 +1,6 @@
 #ifndef DATE_H_
 #define DATE_H_
 
-#include "sbsearch/config.h"
-
 #include <iostream>
 #include <optional>
 #include <string>

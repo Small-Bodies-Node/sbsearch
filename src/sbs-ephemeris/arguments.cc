@@ -5,6 +5,7 @@
 
 #include "sbsearch/config.h"
 #include "sbsearch/date.h"
+#include "sbsearch/exceptions.h"
 #include "sbsearch/cli.h"
 #include "sbs-ephemeris/arguments.h"
 

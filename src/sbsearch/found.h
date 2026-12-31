@@ -7,9 +7,6 @@
 #include <string>
 #include <vector>
 
-#include "sbsearch/config.h"
-#include "sbsearch/exceptions.h"
-#include "sbsearch/json.h"
 #include "sbsearch/ephemeris/ephemeris.h"
 #include "sbsearch/ephemeris/interpolate.h"
 #include "sbsearch/observation.h"

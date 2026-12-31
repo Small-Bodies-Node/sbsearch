@@ -3,8 +3,12 @@
 
 #include <string_view>
 
-#include "sbsearch/moving_target.h"
-#include "sbsearch/observation.h"
+// forward declarations
+namespace sbsearch
+{
+    class MovingTarget;
+    class Observation;
+}
 
 using std::string_view;
 

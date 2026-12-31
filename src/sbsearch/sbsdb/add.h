@@ -4,11 +4,20 @@
 #include <cinttypes>
 #include <vector>
 
-#include "sbsearch/found.h"
-#include "sbsearch/observation.h"
-#include "sbsearch/observatory.h"
-#include "sbsearch/moving_target.h"
-#include "sbsearch/ephemeris/ephemeris.h"
+// forward declarations
+namespace sbsearch
+{
+    class Found;
+    class Founds;
+    class Observation;
+    class Observations;
+    class Observatory;
+    class MovingTarget;
+    namespace ephemeris
+    {
+        class Ephemeris;
+    }
+}
 
 using sbsearch::ephemeris::Ephemeris;
 using std::vector;

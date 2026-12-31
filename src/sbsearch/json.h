@@ -6,8 +6,6 @@
 #include <string_view>
 #include <boost/json.hpp>
 
-#include "sbsearch/config.h"
-
 using std::optional;
 using std::string_view;
 

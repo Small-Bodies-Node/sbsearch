@@ -3,6 +3,8 @@
 #include <vector>
 #include <boost/program_options.hpp>
 
+#include "sbsearch/config.h"
+#include "sbsearch/exceptions.h"
 #include "sbs-observations/arguments.h"
 
 using namespace sbsearch;

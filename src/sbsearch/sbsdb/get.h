@@ -6,13 +6,25 @@
 #include <utility>
 #include <vector>
 
-#include "sbsearch/found.h"
-#include "sbsearch/indexer.h"
-#include "sbsearch/observation.h"
-#include "sbsearch/observatory.h"
-#include "sbsearch/moving_target.h"
-#include "sbsearch/ephemeris/ephemeris.h"
-#include "sbsearch/sbsdb/configuration.h"
+// forward declarations
+namespace sbsearch
+{
+    class Found;
+    class Founds;
+    class Indexer;
+    class Observation;
+    class Observatory;
+    typedef std::map<std::string, Observatory> Observatories;
+    class MovingTarget;
+    namespace ephemeris
+    {
+        class Ephemeris;
+    }
+    namespace sbsdb
+    {
+        class Configuration;
+    }
+}
 
 using sbsearch::ephemeris::Ephemeris;
 using std::vector;

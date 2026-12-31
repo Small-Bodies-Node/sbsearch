@@ -5,7 +5,12 @@
 #include <map>
 #include <string>
 #include <vector>
-#include "sbsearch/observation.h"
+
+// forward declarations
+namespace sbsearch
+{
+    class Observation;
+}
 
 using std::string;
 using std::vector;

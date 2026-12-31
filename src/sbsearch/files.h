@@ -5,8 +5,6 @@
 #include <string>
 #include <string_view>
 
-#include "sbsearch/config.h"
-
 using std::string;
 using std::string_view;
 

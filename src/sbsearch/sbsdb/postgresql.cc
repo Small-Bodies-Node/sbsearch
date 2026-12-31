@@ -11,6 +11,7 @@
 #include "sbsearch/expects.h"
 #include "sbsearch/logging.h"
 #include "sbsearch/observation.h"
+#include "sbsearch/observatory.h"
 #include "sbsearch/ephemeris/ephemeris.h"
 #include "sbsearch/sbsdb/configuration.h"
 #include "sbsearch/sbsdb/postgresql.h"

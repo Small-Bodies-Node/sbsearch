@@ -1,10 +1,10 @@
-#include "sbsearch/config.h"
-
 #include <sstream>
 #include <string>
 #include <gtest/gtest.h>
 
+#include "sbsearch/config.h"
 #include "sbsearch/csv.h"
+#include "sbsearch/observation.h"
 
 using std::string;
 

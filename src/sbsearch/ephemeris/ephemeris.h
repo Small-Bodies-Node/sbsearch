@@ -10,14 +10,13 @@
 #include <string>
 #include <vector>
 #include <boost/json.hpp>
+#include <s2/s2latlng.h>
 #include <s2/s2point.h>
 #include <s2/s2region_term_indexer.h>
 #include <s2/s2region_union.h>
 
-#include "sbsearch/config.h"
 #include "sbsearch/date.h"
 #include "sbsearch/moving_target.h"
-#include "sbsearch/observatory.h"
 
 using std::optional;
 using std::string;
@@ -25,6 +24,12 @@ using std::tuple;
 using std::unique_ptr;
 using std::vector;
 namespace json = boost::json;
+
+// Forward declarations
+namespace sbsearch
+{
+    class Observatory;
+}
 
 namespace sbsearch::ephemeris
 {

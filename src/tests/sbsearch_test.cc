@@ -12,6 +12,7 @@
 #include "sbsearch/exceptions.h"
 #include "sbsearch/indexer.h"
 #include "sbsearch/observation.h"
+#include "sbsearch/observatory.h"
 #include "sbsearch/polygons.h"
 #include "sbsearch/query_info.h"
 #include "sbsearch/sbsdb.h"

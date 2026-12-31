@@ -21,6 +21,7 @@
 #include "sbsearch/constants.h"
 #include "sbsearch/exceptions.h"
 #include "sbsearch/logging.h"
+#include "sbsearch/observation.h"
 #include "sbsearch/polygons.h"
 #include "sbsearch/vertices.h"
 #include "sbsearch/ephemeris/ephemeris.h"

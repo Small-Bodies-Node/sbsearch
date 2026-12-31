@@ -1,21 +1,19 @@
 #ifndef CLI_H_
 #define CLI_H_
 
+#include <set>
 #include <sstream>
 #include <string>
 #include <vector>
 #include <boost/program_options.hpp>
 
-#include "sbsearch/date.h"
-#include "sbsearch/ephemeris/ephemeris.h"
 #include "sbsearch/env.h"
-#include "sbsearch/sbsearch.h"
-#include "sofa/sofa.h"
+#include "sbsearch/logging.h"
 
 namespace po = boost::program_options;
 
-using sbsearch::ephemeris::Ephemeris;
 using std::string;
+using std::string_view;
 using std::vector;
 
 namespace sbsearch

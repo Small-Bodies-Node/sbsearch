@@ -2,6 +2,7 @@
 #define SBS_POLYLINE_H_
 
 #include <s2/s2polyline.h>
+
 #include "sbsearch/ephemeris/ephemeris.h"
 
 using sbsearch::ephemeris::Ephemeris;

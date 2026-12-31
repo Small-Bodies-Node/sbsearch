@@ -5,6 +5,7 @@
 
 #include "sbsearch/config.h"
 #include "sbsearch/date.h"
+#include "sbsearch/exceptions.h"
 #include "sbs-query/arguments.h"
 
 using namespace sbsearch;
