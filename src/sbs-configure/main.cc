@@ -36,11 +36,14 @@ namespace sbsearch::sbs_configure
 
     void print_partition_options(const sbsdb::Configuration::PartitionOptions &options)
     {
+        int span = options.mjd_stop - options.mjd_start;
+        int n_partitions = span / options.size + static_cast<int>(span % options.size > 0);
+
         cout << "  Start date: " << options.mjd_start
              << " (" << Date(options.mjd_start).iso().substr(0, 10) << ")"
              << "\n  Stop date: " << options.mjd_stop
              << " (" << Date(options.mjd_stop).iso().substr(0, 10) << ")"
-             << "\n  Size: " << options.size << " days" << endl;
+             << "\n  Size: " << options.size << " days (" << n_partitions << " partitions)" << endl;
     }
 
     template <typename DB>
