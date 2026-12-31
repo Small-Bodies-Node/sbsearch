@@ -96,11 +96,11 @@ namespace sbsearch::sbs_configure
 
         cout << "\nNew configuration:\n";
         if (args.reindex || args.create)
-            print_indexer_options(current_config.indexer);
+            print_indexer_options(args.config.indexer);
 
         if (args.repartition || args.create)
         {
-            print_partition_options(current_config.partition);
+            print_partition_options(args.config.partition);
             cout << "\n";
             if (!args.create)
                 throw SBSException("Repartitioning is not yet implemented.");
