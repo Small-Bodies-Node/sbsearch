@@ -31,15 +31,35 @@ namespace sbsearch::testing
     protected:
         void SetUp() override
         {
+            ConfigureTables();
+            AddData();
+            setup_time = Date::now();
+        }
+
+        void TearDown() override
+        {
+            TruncateTables();
+        }
+
+        ~SBSearchTest() override
+        {
+            TruncateTables();
+        }
+
+        void TruncateTables()
+        {
             sbs.db()->execute(R"(
-            DROP TABLE IF EXISTS configuration;
-            DROP TABLE IF EXISTS found;
-            DROP TABLE IF EXISTS ephemerides;
-            DROP TABLE IF EXISTS observatories;
-            DROP TABLE IF EXISTS moving_targets;
-            DROP TABLE IF EXISTS observations;
-            DROP TABLE IF EXISTS observations_product_id_registry;
-        )");
+                TRUNCATE TABLE found RESTART IDENTITY;
+                TRUNCATE TABLE ephemerides RESTART IDENTITY;
+                TRUNCATE TABLE observatories RESTART IDENTITY;
+                TRUNCATE TABLE moving_targets RESTART IDENTITY;
+                TRUNCATE TABLE observations RESTART IDENTITY;
+                TRUNCATE TABLE observations_product_id_registry RESTART IDENTITY;
+            )");
+        }
+
+        void ConfigureTables()
+        {
             config.indexer.max_spatial_index_cells(8);
             config.indexer.max_spatial_resolution(10 * DEG);
             config.indexer.min_spatial_resolution(1 * ARCMIN);
@@ -48,15 +68,16 @@ namespace sbsearch::testing
             config.partition.size = 50000;
 
             sbs.db()->setup_tables(config);
+        }
 
+        void AddData()
+        {
             sbs.reindex_database_terms(config.indexer);
             sbs.add_observations(observations);
             sbsdb::add::moving_target(sbs.db(), encke);
             sbsdb::add::observatory(sbs.db(), ztf);
             sbsdb::add::observatory(sbs.db(), rubin);
             sbsdb::add::observatory(sbs.db(), ldt);
-
-            setup_time = Date::now();
         }
 
         Date setup_time;
