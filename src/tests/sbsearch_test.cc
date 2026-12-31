@@ -32,13 +32,9 @@ namespace sbsearch::testing
         void SetUp() override
         {
             ConfigureTables();
+            TruncateTables();
             AddData();
             setup_time = Date::now();
-        }
-
-        void TearDown() override
-        {
-            TruncateTables();
         }
 
         ~SBSearchTest() override
