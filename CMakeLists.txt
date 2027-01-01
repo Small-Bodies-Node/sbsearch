@@ -203,6 +203,7 @@ target_sources(sbsearch
         src/sbsearch/util/spherical.h
         src/sbsearch/util/string.h
         src/sbsearch/vertices.h
+        src/sbsearch/units.h
 )
 
 set(SBSEARCHLIBS
@@ -336,6 +337,7 @@ add_executable(sbs-test
     src/tests/progress_widgets_test.cc
     src/tests/sbsearch_test.cc
     src/tests/test.cc
+    src/tests/units_test.cc
     src/tests/vertices_test.cc
     src/tests/sbsdb/ephemeris_io_test.cc
     src/tests/sbsdb/found_io_test.cc

@@ -2,6 +2,7 @@
 #include <gtest/gtest.h>
 
 #include "sbsearch/constants.h"
+#include "sbsearch/units.h"
 #include "sbsearch/util/spherical.h"
 
 #define Deg(a) S1Angle::Degrees(a)
@@ -104,5 +105,13 @@ namespace sbsearch::util
         EXPECT_NEAR(e[2].lng().radians(), -0.1, 1e-8);
         EXPECT_NEAR(e[3].lat().radians(), 0.05, 1e-8);
         EXPECT_NEAR(e[3].lng().radians(), 0, 1e-8);
+    }
+
+    TEST(UtilSphericalTests, NormalizeAngle)
+    {
+        EXPECT_EQ(normalize_angle(-730, u::deg), 350);
+        EXPECT_EQ(normalize_angle(-30, u::deg), 330);
+        EXPECT_EQ(normalize_angle(30, u::deg), 30);
+        EXPECT_EQ(normalize_angle(380, u::deg), 20);
     }
 }

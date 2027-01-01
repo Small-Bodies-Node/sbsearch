@@ -35,6 +35,8 @@ using std::string;
 using std::tan;
 using std::vector;
 
+namespace u = sbsearch::units;
+
 namespace sbsearch::util
 {
     double ahav(const double x)
@@ -204,5 +206,12 @@ namespace sbsearch::util
         // Meeus 1998, Astronomical Algorithms, p116
         S1Angle dra = b.lng() - a.lng();
         return atan2(sin(dra), cos(a.lat()) * tan(b.lat()) - sin(a.lat()) * cos(dra));
+    }
+
+    double normalize_angle(double a, u::Angular unit)
+    {
+        double max = u::value(unit);
+        double r = std::remainder(a, max);
+        return (r < 0) ? (r + max) : r;
     }
 }

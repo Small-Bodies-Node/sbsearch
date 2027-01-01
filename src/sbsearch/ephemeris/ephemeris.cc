@@ -10,12 +10,15 @@
 #include "sbsearch/exceptions.h"
 #include "sbsearch/json.h"
 #include "sbsearch/moving_target.h"
+#include "sbsearch/util/spherical.h"
 #include "sbsearch/table.h"
+#include "sbsearch/units.h"
 #include "sbsearch/vertices.h"
 #include "sbsearch/ephemeris/ephemeris.h"
 #include "sbsearch/util/math.h"
 
 using namespace sbsearch::table;
+namespace u = sbsearch::units;
 
 using std::optional;
 using std::string;
@@ -144,7 +147,10 @@ namespace sbsearch::ephemeris
 
     vector<double> Ephemeris::ra() const
     {
-        return get_data_vector<vector<double>>(&Point::ra);
+        vector<double> ra = get_data_vector<vector<double>>(&Point::ra);
+        std::transform(ra.begin(), ra.end(), ra.begin(), [](const double &a)
+                       { return util::normalize_angle(a, u::deg); });
+        return ra;
     }
 
     vector<double> Ephemeris::dec() const

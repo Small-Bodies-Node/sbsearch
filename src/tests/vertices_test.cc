@@ -1,5 +1,3 @@
-#include "sbsearch/config.h"
-
 #include <stdexcept>
 #include <string>
 #include <gtest/gtest.h>

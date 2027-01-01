@@ -9,6 +9,10 @@
 #include <s2/s2point.h>
 #include <s2/s2polygon.h>
 
+#include "sbsearch/units.h"
+
+namespace u = sbsearch::units;
+
 using std::string;
 using std::vector;
 
@@ -65,6 +69,9 @@ namespace sbsearch::util
     // calculate the position angle (angle from North) from point a to point b
     double position_angle(const S2Point &a, const S2Point &b);
     double position_angle(const S2LatLng &a, const S2LatLng &b);
+
+    // normalize angle to between 0 and 360
+    double normalize_angle(double a, u::Angular unit);
 }
 
 #endif // SBSEARCH_UTIL_SPHERICAL_H_
