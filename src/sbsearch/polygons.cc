@@ -147,8 +147,8 @@ namespace sbsearch
             polygons.emplace_back(
                 util::circumscribe_ellipse(
                     S2LatLng(eph.vertex(i)),
-                    a[i] * u::convert(u::arcsec, u::deg),
-                    b[i] * u::convert(u::arcsec, u::deg),
+                    a[i] * u::convert(u::arcsec, u::rad),
+                    b[i] * u::convert(u::arcsec, u::rad),
                     theta[i] * u::convert(u::deg, u::rad),
                     eph.data()[i].mu_theta * u::convert(u::deg, u::rad)));
 
