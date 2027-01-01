@@ -24,11 +24,13 @@
 #include "sbsearch/observation.h"
 #include "sbsearch/polygons.h"
 #include "sbsearch/vertices.h"
+#include "sbsearch/units.h"
 #include "sbsearch/ephemeris/ephemeris.h"
 #include "sbsearch/util/math.h"
 #include "sbsearch/util/spherical.h"
 
 using sbsearch::ephemeris::Ephemeris;
+namespace u = sbsearch::units;
 
 namespace sbsearch
 {
@@ -145,10 +147,10 @@ namespace sbsearch
             polygons.emplace_back(
                 util::circumscribe_ellipse(
                     S2LatLng(eph.vertex(i)),
-                    a[i] * ARCSEC,
-                    b[i] * ARCSEC,
-                    theta[i] * DEG,
-                    eph.data()[i].mu_theta * DEG));
+                    a[i] * u::convert(u::arcsec, u::deg),
+                    b[i] * u::convert(u::arcsec, u::deg),
+                    theta[i] * u::convert(u::deg, u::rad),
+                    eph.data()[i].mu_theta * u::convert(u::deg, u::rad)));
 
         // polygons between ephemeris points
         std::vector<S2Point> vertices(4);

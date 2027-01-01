@@ -10,6 +10,7 @@
 #include "sbsearch/indexer.h"
 #include "sbsearch/logging.h"
 #include "sbsearch/sbsearch.h"
+#include "sbsearch/units.h"
 #include "sbsearch/sbsdb/configuration.h"
 #include "sbsearch/sbsdb/get.h"
 #include "sbsearch/sbsdb/postgresql.h"
@@ -17,6 +18,7 @@
 
 using namespace sbsearch;
 using namespace sbsearch::cli;
+namespace u = sbsearch::units;
 using std::cerr;
 using std::cout;
 using std::endl;
@@ -29,9 +31,9 @@ namespace sbsearch::sbs_configure
     {
         cout << "  Maximum spatial cells: " << options.max_spatial_index_cells()
              << "\n  Minimum spatial level: " << options.min_spatial_level()
-             << " (" << options.max_spatial_resolution() / DEG << " deg)"
+             << " (" << options.max_spatial_resolution() * u::convert(u::rad, u::deg) << " deg)"
              << "\n  Maximum spatial level: " << options.max_spatial_level()
-             << " (" << options.min_spatial_resolution() / DEG << " deg)" << endl;
+             << " (" << options.min_spatial_resolution() * u::convert(u::rad, u::deg) << " deg)" << endl;
     }
 
     void print_partition_options(const sbsdb::Configuration::PartitionOptions &options)

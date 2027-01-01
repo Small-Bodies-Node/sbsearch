@@ -4,8 +4,10 @@
 
 #include "sbsearch/constants.h"
 #include "sbsearch/observatory.h"
+#include "sbsearch/units.h"
 #include "sofa/sofa.h"
 
+namespace u = sbsearch::units;
 using std::atan2;
 using std::cos;
 using std::sin;
@@ -17,7 +19,7 @@ namespace sbsearch
     {
         // Good to 10 arcsec at 1 Lunar distance.
         const double era = iauEra00(2400000.5, mjd);
-        double ha = std::fmod(era + longitude * DEG - coords.lng().radians(), 2 * PI);
+        double ha = std::fmod(era + longitude * u::convert(u::deg, u::rad) - coords.lng().radians(), 2 * PI);
         if (ha < 0)
             ha += 2 * PI;
 
